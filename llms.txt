@@ -4,6 +4,8 @@
 
 hoa. is an independent, unofficial project. TypeSafe makes Jev and the System One API; it did not write hoa. and does not endorse or support it. Calling Jev needs your own TypeSafe API key. hoa. is not an official A2A SDK either.
 
+TypeSafe AI: [typesafe.ai](https://typesafe.ai) · Jev docs: [docs.typesafe.ai](https://docs.typesafe.ai/introduction) · models and pricing: [docs.typesafe.ai/models](https://docs.typesafe.ai/models.md) · API keys: [console.typesafe.ai](https://console.typesafe.ai/)
+
 The facade crate `hoa` has no default features: name what you link. Features: `jev`, `a2a`, `a2a-client`, `a2a-server`, `interop`, `http1`, `sse`, `tracing`, `recorded` (`Connector::recorded`: one recorded response, no socket, to benchmark or test without a model), `http2` and `grpc` (placeholders; no HTTP/2 or gRPC code yet), `simd-json` (placeholder; scalar decoder only), and `experimental-box` (outside the SemVer guarantee). No feature of one family (Jev or A2A) compiles a crate of the other; `interop` joins them.
 
 ```toml
