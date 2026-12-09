@@ -1,6 +1,6 @@
 # hoa.
 
-> hoa. is a set of small Rust crates for TypeSafe's Jev model (through its System One API) and the A2A (Agent2Agent) protocol. A program asks a model a question and gets a typed answer back: a Noul (the probability that a statement is true), a Choice or a Score. A2A messages, tasks and signed agent cards are typed too. Version 0.1.1, MIT OR Apache-2.0, MSRV Rust 1.99.
+> hoa. is a set of small Rust crates for TypeSafe's Jev model (through its System One API) and the A2A (Agent2Agent) protocol. A program asks a model a question and gets a typed answer back: a Noul (the probability that a statement is true), a Choice or a Score. A2A messages, tasks and signed agent cards are typed too. Version 0.1.2, MIT OR Apache-2.0, MSRV Rust 1.99.
 
 hoa. is an independent, unofficial project. TypeSafe makes Jev and the System One API; it did not write hoa. and does not endorse or support it. Calling Jev needs your own TypeSafe API key. hoa. is not an official A2A SDK either.
 
