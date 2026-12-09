@@ -1,0 +1,34 @@
+# hoa.
+
+> hoa. is a set of small Rust crates for Jev typed inference and the A2A (Agent2Agent) protocol. A program asks a model a question and gets a typed answer back: a Noul (the probability that a statement is true), a Choice or a Score. A2A messages, tasks and signed agent cards are typed too. Version 0.1.0, MIT OR Apache-2.0, MSRV Rust 1.99.
+
+The facade crate `hoa` has no default features: name what you link. Features: `jev`, `a2a`, `a2a-client`, `a2a-server`, `interop`, `http1`, `sse`, `tracing`, `http2` and `grpc` (placeholders; no HTTP/2 or gRPC code yet), `simd-json` (placeholder; scalar decoder only), and `experimental-box` (outside the SemVer guarantee). No feature of one family (Jev or A2A) compiles a crate of the other; `interop` joins them.
+
+```toml
+[dependencies]
+hoa = { version = "0.1", features = ["jev"] }
+```
+
+## Crates
+
+- [hoa](https://crates.io/crates/hoa): optional facade, selected by feature
+- [hoa-core](https://crates.io/crates/hoa-core): probabilities, limits, certainty; no dependencies on other HOA crates
+- [hoa-codec](https://crates.io/crates/hoa-codec): SSE framing
+- [hoa-jev-types](https://crates.io/crates/hoa-jev-types): Jev requests, responses and typed answers, validated against the pinned contract
+- [hoa-a2a-types](https://crates.io/crates/hoa-a2a-types): A2A objects, task lifecycle, agent cards (JWS/JCS)
+- [hoa-transport](https://crates.io/crates/hoa-transport): credentials, limits, pooling, retry, deadlines, HTTP/1.1 over tokio, hyper and rustls
+- [hoa-a2a-server](https://crates.io/crates/hoa-a2a-server): embeddable A2A handlers; links no runtime
+- [hoa-jev-client](https://crates.io/crates/hoa-jev-client): Jev client
+- [hoa-a2a-client](https://crates.io/crates/hoa-a2a-client): A2A client
+- [hoa-interop](https://crates.io/crates/hoa-interop): Jev inference carried over A2A (envelopes, artifacts, adapters)
+
+## Docs
+
+- [API documentation](https://docs.rs/hoa)
+- [Source](https://github.com/copyleftdev/hoa-rs)
+- [Compatibility notes](https://github.com/copyleftdev/hoa-rs/blob/main/docs/compatibility.md): every feature and what it brings
+- [Known limitations](https://github.com/copyleftdev/hoa-rs/blob/main/docs/known-limitations.md)
+
+## Optional
+
+- [Site](https://copyleftdev.github.io/hoa-rs/): the architecture drawn tier by tier

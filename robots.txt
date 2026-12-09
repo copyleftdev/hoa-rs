@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://copyleftdev.github.io/hoa-rs/sitemap.xml
