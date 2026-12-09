@@ -1,8 +1,8 @@
 # hoa
 
-hoa is a set of Rust crates for two protocols: the System One API, which TypeSafe serves its Jev model through, and the [A2A](https://a2a-protocol.org) agent protocol, version 1.0. The crates cover types, validators, codecs, transport and limits. What to do with an answer is left to your code.
+hoa is a set of Rust crates for two protocols: the System One API, which [TypeSafe AI](https://typesafe.ai) serves its [Jev](https://docs.typesafe.ai/introduction) model through, and the [A2A](https://a2a-protocol.org) agent protocol, version 1.0. The crates cover types, validators, codecs, transport and limits. What to do with an answer is left to your code.
 
-hoa is an independent open-source project. TypeSafe didn't write it and doesn't endorse or support it, and it isn't an official A2A SDK either. Jev, System One and TypeSafe are TypeSafe's names, used here only to say what hoa talks to. Calling Jev needs your own TypeSafe API key.
+hoa is an independent open-source project. TypeSafe didn't write it and doesn't endorse or support it, and it isn't an official A2A SDK either. Jev, System One and TypeSafe are TypeSafe's names, used here only to say what hoa talks to. Calling Jev needs your own TypeSafe API key, from [console.typesafe.ai](https://console.typesafe.ai/). Jev's models and prices are on [docs.typesafe.ai/models](https://docs.typesafe.ai/models).
 
 The two sides work on their own. With the Jev crates, a program sends typed questions and gets typed answers back: Choice, Score, Noul, and the experimental Box. With the A2A crates it reads agent cards and sends or serves messages, tasks and streams. `hoa-interop` carries a Jev inference over A2A when you want both.
 
