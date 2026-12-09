@@ -1,4 +1,4 @@
 :HL["/hoa-rs/_next/static/chunks/1d-ywtj9p7m7k.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"YOviQ64mEMgzcI7cKb-6A","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"eSRHm6ziNUthoe1wReCqH","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
