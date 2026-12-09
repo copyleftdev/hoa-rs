@@ -112,7 +112,7 @@ dependencies = [
 
 [[package]]
 name = "hoa"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "hoa-a2a-client",
  "hoa-a2a-server",
@@ -127,7 +127,7 @@ dependencies = [
 
 [[package]]
 name = "hoa-a2a-client"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "aws-lc-rs",
  "hoa-a2a-types",
@@ -139,7 +139,7 @@ dependencies = [
 
 [[package]]
 name = "hoa-a2a-server"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "hoa-a2a-types",
  "hoa-codec",
@@ -149,28 +149,28 @@ dependencies = [
 
 [[package]]
 name = "hoa-a2a-types"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "hoa-core",
 ]
 
 [[package]]
 name = "hoa-codec"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "hoa-core",
 ]
 
 [[package]]
 name = "hoa-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "stats_alloc",
 ]
 
 [[package]]
 name = "hoa-interop"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "hoa-a2a-client",
  "hoa-a2a-server",
@@ -185,7 +185,7 @@ dependencies = [
 
 [[package]]
 name = "hoa-jev-client"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "hoa-codec",
  "hoa-core",
@@ -197,14 +197,14 @@ dependencies = [
 
 [[package]]
 name = "hoa-jev-types"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "hoa-core",
 ]
 
 [[package]]
 name = "hoa-transport"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "hoa-codec",
  "hoa-core",

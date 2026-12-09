@@ -20,7 +20,7 @@ Requirements the kit could not decide, by its own classification:
 
 ## a2a-itk
 
-Revision `604239c697f0`, run 2026-12-09, status **passed**. Peers: python_v10 (a2a-python `30c76b0d25a1`), rust_v10 (a2a-rs `083fda015eb4`).
+Revision `604239c697f0`, run 2026-12-09, status **passed**. Peers: python_v10 (a2a-python `30c76b0d25a1`), rust_v10 (a2a-rs `5276da29e476`).
 
 | Scenario | Behaviour | Streaming | Protocols | Passed |
 |---|---|---|---|---|

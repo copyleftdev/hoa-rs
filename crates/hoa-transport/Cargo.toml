@@ -11,6 +11,10 @@ readme.workspace = true
 keywords.workspace = true
 categories.workspace = true
 
+# docs.rs documents every feature, as `make check` does.
+[package.metadata.docs.rs]
+all-features = true
+
 [package.metadata.hoa]
 family = "shared"
 kind = "runtime"

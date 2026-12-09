@@ -2,7 +2,7 @@
 //! RFC-0012, RFC-0013).
 //!
 //! The transport-independent core is the error map, the retry classifier, the executor state
-//! machine, the connection pool's bookkeeping and the timeout classes. [`http1`] (feature
+//! machine, the connection pool's bookkeeping and the timeout classes. The `http1` module (feature
 //! `http1`) drives them over HTTP/1.1 with tokio and rustls. Every bound is the caller's: there
 //! are no default limits or timeouts (OQ-09).
 //!
