@@ -1,11 +1,12 @@
 [package]
 name = "hoa"
-description = "Optional facade over the HOA crates, selected by feature."
+description = "Optional facade over the hoa crates for Jev and A2A, selected by feature. Independent; not affiliated with TypeSafe."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+homepage.workspace = true
 readme.workspace = true
 keywords.workspace = true
 categories.workspace = true
@@ -41,6 +42,9 @@ sse = ["dep:hoa-codec"]
 grpc = ["dep:hoa-transport"]
 interop = ["jev", "a2a", "dep:hoa-interop"]
 tracing = ["dep:hoa-transport", "hoa-transport/tracing"]
+# `hoa::transport::Connector::recorded`: one recorded response and no socket, to measure or test
+# code without waiting on a model (RFC-0019).
+recorded = ["dep:hoa-transport", "hoa-transport/recorded"]
 simd-json = ["dep:hoa-codec"]
 experimental-box = ["jev", "hoa-jev-types/experimental-box"]
 

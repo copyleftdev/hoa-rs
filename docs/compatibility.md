@@ -1,6 +1,6 @@
 # Compatibility
 
-What HOA 0.1.0 works with.
+What HOA 0.1 works with.
 
 ## Upstream contracts
 
@@ -49,6 +49,7 @@ The facade crate `hoa` has no default features. Each feature builds and passes i
 | `http1` | the HTTP/1.1 adapter of `hoa-transport` |
 | `sse` | `hoa::codec` (SSE framing) |
 | `tracing` | events through the `tracing` crate. When it is off, no tracing crate is compiled. |
+| `recorded` | `hoa::transport::Connector::recorded`: one recorded HTTP/1.1 response, no socket, for benchmarks and tests. Implies the HTTP/1.1 adapter. |
 | `http2`, `grpc` | `hoa::transport` only; no HTTP/2 or gRPC code yet |
 | `simd-json` | `hoa::codec` only; no SIMD decoder |
 | `experimental-box` | Jev Box questions and answers. Experimental, outside the SemVer guarantee. |

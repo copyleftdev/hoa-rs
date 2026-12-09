@@ -1,8 +1,10 @@
 # hoa
 
-Composable Rust primitives for Jev's System One API and the [A2A](https://a2a-protocol.org) protocol: types, validators, codecs, transport and limits. No framework and no orchestration. Policy stays with you.
+hoa is a set of Rust crates for two protocols: the System One API, which TypeSafe serves its Jev model through, and the [A2A](https://a2a-protocol.org) agent protocol, version 1.0. The crates cover types, validators, codecs, transport and limits. What to do with an answer is left to your code.
 
-HOA gives Rust programs typed access to Jev's judgments (Choice, Score, Noul, and experimental Box) and to A2A 1.0 (agent cards, messages, tasks, streams). Each family is usable on its own, and an optional adapter carries a Jev inference through A2A.
+hoa is an independent open-source project. TypeSafe didn't write it and doesn't endorse or support it, and it isn't an official A2A SDK either. Jev, System One and TypeSafe are TypeSafe's names, used here only to say what hoa talks to. Calling Jev needs your own TypeSafe API key.
+
+The two sides work on their own. With the Jev crates, a program sends typed questions and gets typed answers back: Choice, Score, Noul, and the experimental Box. With the A2A crates it reads agent cards and sends or serves messages, tasks and streams. `hoa-interop` carries a Jev inference over A2A when you want both.
 
 ```toml
 [dependencies]
@@ -19,12 +21,15 @@ let request = validate_request(
 assert!(request.is_ok());
 ```
 
-## What it guarantees
+## What it promises
 
-- **Refuse what the contract forbids.** Requests and responses are validated against the pinned Jev contract and the A2A 1.0 specification, before sending and after receiving. A refusal names its rule.
-- **Represent, never interpret.** Probabilities, model identity and usage leave HOA exactly as they arrived: no clamping, no normalization, no thresholds. HOA never ranks or routes on an answer.
-- **Say how sure it is that a request ran.** Every call reports its execution certainty: not transmitted, unknown, rejected, accepted or completed, derived only from what the attempt observed. The retry classifier never resends a call that may already have run, unless the call is idempotent or you opted it in, so a retry does not bill an inference twice behind your back.
-- **Bound everything external.** Body sizes, nesting depth, stream events, connections and deadlines all take a bound, and you choose it: HOA has no hidden default limits or timeouts. A permit is taken before memory is allocated. There is no unbounded queue, and nothing is dropped silently.
+Requests and responses are checked against the pinned Jev contract and the A2A 1.0 specification, before sending and after receiving. When hoa refuses something, the error names the rule it broke.
+
+Answers come back exactly as they arrived. hoa doesn't clamp or normalize probabilities, model identity or usage, apply thresholds, or rank and route on an answer.
+
+Every call reports how sure hoa is that the request ran: not transmitted, unknown, rejected, accepted or completed, based only on what the attempt observed. The retry classifier won't resend a call that may already have run unless the call is idempotent or you opted it in, so a retry can't bill an inference twice without you knowing.
+
+Everything that comes from outside has a bound, and you set it: body size, nesting depth, stream events, connections and deadlines. There are no hidden default limits or timeouts. A permit is taken before memory is allocated, no queue is unbounded, and nothing is dropped silently.
 
 ## Crates
 
@@ -35,27 +40,29 @@ assert!(request.is_ok());
 | [`hoa-codec`](https://docs.rs/hoa-codec) | Bounded, incremental strict JSON and SSE decoding and encoding. |
 | [`hoa-transport`](https://docs.rs/hoa-transport) | Connection pool, executor, deadlines, permits, the retry classifier and an HTTP/1.1 adapter. |
 | [`hoa-jev-types`](https://docs.rs/hoa-jev-types) | Jev System One questions, answers, requests and responses, validated against the pinned contract. |
-| [`hoa-jev-client`](https://docs.rs/hoa-jev-client) | Jev System One execution over the HOA transport. |
+| [`hoa-jev-client`](https://docs.rs/hoa-jev-client) | Jev System One calls over the hoa transport. |
 | [`hoa-a2a-types`](https://docs.rs/hoa-a2a-types) | A2A 1.0 objects, validation and the task lifecycle validator. |
 | [`hoa-a2a-client`](https://docs.rs/hoa-a2a-client) | A2A 1.0 client operations, including Agent Card signature verification. |
-| [`hoa-a2a-server`](https://docs.rs/hoa-a2a-server) | Embeddable A2A 1.0 JSON-RPC handlers; you own HTTP and persistence. |
+| [`hoa-a2a-server`](https://docs.rs/hoa-a2a-server) | Embeddable A2A 1.0 JSON-RPC handlers. You own HTTP and persistence. |
 | [`hoa-interop`](https://docs.rs/hoa-interop) | Jev inference envelopes and adapters over A2A. |
 
 Every crate is `#![forbid(unsafe_code)]`, and each one's front page on docs.rs has a worked example.
 
 ## Status
 
-0.1.0 is the first release and is pre-1.0. A breaking change takes a minor version bump, and a SemVer check refuses one that lacks it.
+hoa is pre-1.0. Until 1.0, a breaking change takes a minor version bump, and a SemVer check refuses a release that breaks the API without one.
 
-- [Compatibility](docs/compatibility.md): the pinned protocol versions, the bindings, the toolchain and the features.
-- [Known limitations](docs/known-limitations.md): what HOA does not do yet, such as HTTP/2, gRPC and push notifications.
-- [Conformance](docs/conformance.md): a snapshot of the A2A kits' results (a2a-tck and a2a-itk against the official Rust and Python SDKs) and of the live Jev run, all recorded on the sources of this release.
+- [Compatibility](docs/compatibility.md) lists the pinned protocol versions, the bindings, the toolchain and the features.
+- [Known limitations](docs/known-limitations.md) covers what hoa doesn't do yet, such as HTTP/2, gRPC and push notifications.
+- [Conformance](docs/conformance.md) is a snapshot of the A2A test kits' results (a2a-tck, and a2a-itk against the official Rust and Python SDKs) and of the live Jev run, all recorded on the sources of this release.
+
+The project site, with the architecture drawn tier by tier, is at [copyleftdev.github.io/hoa-rs](https://copyleftdev.github.io/hoa-rs/).
 
 ## Development
 
-HOA is developed in a private repository that also holds its specification, research and run records. This repository is generated from it for each release, so a pull request here is ported there by hand. Issues are welcome.
+hoa is developed in a private repository that also holds its specification, research and run records. This repository is generated from it at each release, so a pull request here gets ported over by hand. Issues are welcome.
 
-`make check` runs the formatting and lint checks, the tests and the documentation build. It needs Rust 1.99 (pinned in `rust-toolchain.toml`), and `cmake` and a C compiler for AWS-LC.
+`make check` runs the formatting and lint checks, the tests and the documentation build. It needs Rust 1.99 (pinned in `rust-toolchain.toml`), plus `cmake` and a C compiler for AWS-LC.
 
 ## License
 

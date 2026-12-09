@@ -1,5 +1,8 @@
 //! Optional facade over the HOA crates (RFC-0002). Each module exists only with its feature.
 //!
+//! HOA is an independent project. It is not an official A2A SDK, and TypeSafe, which makes Jev
+//! and its System One API, didn't write it and doesn't endorse or support it.
+//!
 //! There are no default features: name the families you link. `jev` brings the Jev types and
 //! client; `a2a`, `a2a-client` and `a2a-server` bring A2A; `interop` joins the two. A feature of
 //! one family never compiles a crate of the other. Each crate's own page has a worked example;
@@ -49,14 +52,16 @@ pub mod a2a {
 }
 
 /// Transport: credentials, limits, targets, connectors, pooling, retry and deadlines. With
-/// `http1` (and so with `jev` or `a2a-client`), its async HTTP/1.1 adapter too.
+/// `http1` (and so with `jev` or `a2a-client`), its async HTTP/1.1 adapter too; with `recorded`,
+/// `Connector::recorded`, which answers one recorded response and opens no socket.
 #[cfg(any(
     feature = "jev",
     feature = "a2a-client",
     feature = "http1",
     feature = "http2",
     feature = "grpc",
-    feature = "tracing"
+    feature = "tracing",
+    feature = "recorded"
 ))]
 pub use hoa_transport as transport;
 

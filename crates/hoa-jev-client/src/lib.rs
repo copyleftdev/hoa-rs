@@ -1,5 +1,9 @@
 //! Jev System One execution over the HOA transport (RFC-0005, RFC-0009).
 //!
+//! This is an independent, unofficial crate. TypeSafe makes Jev and its System One API; it
+//! didn't write this crate and doesn't endorse or support it. Calling Jev needs your own
+//! TypeSafe API key.
+//!
 //! [`JevClient::infer`] validates the request first, so a refused request is never sent. It
 //! sends the exact bytes it validated, and returns either the validated [`Response`], which
 //! keeps the selector, the returned model, the usage and the raw bytes, or a [`JevError`]. The

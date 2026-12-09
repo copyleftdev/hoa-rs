@@ -27,4 +27,4 @@ What HOA does not do. Each entry is tracked in HOA's development repository and 
 
 ## Release
 
-- 0.1.0 is pre-1.0: a breaking change takes a minor bump. 1.0 waits for every release item to cite a run of its sources, including a benchmark run on a quiet machine.
+- 0.1 is pre-1.0: a breaking change takes a minor bump. 1.0 waits for every release item to cite a run of its sources, including a benchmark run on a quiet machine.

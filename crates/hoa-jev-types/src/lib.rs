@@ -1,6 +1,10 @@
 //! Jev System One questions, answers, requests and responses, validated against the pinned
 //! contract (RFC-0005, RFC-0006; HOA-009..HOA-015).
 //!
+//! This is an independent, unofficial crate. TypeSafe makes Jev and its System One API; it
+//! didn't write this crate and doesn't endorse or support it. Calling Jev needs your own
+//! TypeSafe API key.
+//!
 //! Validation follows `tools/ref/jev.py` check for check and in the same order, and
 //! `tools/rust_diff.py` holds the two equal. Nothing is repaired: a refusal names the
 //! reference's code, and a refused response hands its raw bytes back.

@@ -1,11 +1,12 @@
 [package]
 name = "hoa-jev-client"
-description = "Jev System One execution over the HOA transport."
+description = "Unofficial client for TypeSafe's Jev System One API, over the hoa transport. Not affiliated with TypeSafe."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+homepage.workspace = true
 readme.workspace = true
 keywords.workspace = true
 categories.workspace = true

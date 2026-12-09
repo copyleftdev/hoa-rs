@@ -1,11 +1,12 @@
 [package]
 name = "hoa-jev-types"
-description = "Jev System One questions, answers, requests and responses, validated against the pinned contract."
+description = "Unofficial types for TypeSafe's Jev System One API: questions, answers, requests and responses, validated against the pinned contract. Not affiliated with TypeSafe."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+homepage.workspace = true
 readme.workspace = true
 keywords.workspace = true
 categories.workspace = true
