@@ -1,4 +1,4 @@
-//! Embeddable A2A 1.0 JSON-RPC handlers; the consumer owns HTTP and persistence (RFC-0007).
+//! Embeddable A2A 1.0 JSON-RPC handlers; the consumer owns HTTP and persistence.
 //!
 //! [`dispatch`] takes one request body and its `A2A-Version` header, and answers with the body
 //! and content type to send. It checks, in order: the JSON (`-32700`), the request object
@@ -6,12 +6,12 @@
 //! (`-32601`), the capability gate (§3.3.4), and the params against the operation's request
 //! message (`-32602`; absent params are an empty object). Only then does it call the
 //! consumer's [`Handler`]. Whatever the handler returns is validated against the operation's
-//! reply before it is sent; an invalid reply becomes `-32603` and is never sent (HOA-020).
+//! reply before it is sent; an invalid reply becomes `-32603` and is never sent.
 //!
 //! A streaming operation may answer whole ([`Answer::Stream`]) or live ([`Answer::Live`]): an
 //! [`EventSource`] the response's [`Events`] drains one event at a time, as the handler makes
 //! them (§3.1.2, §3.1.6). Each live event is checked before it is framed: it must be the
-//! operation's stream message and keep the stream rules of `hoa_a2a_types::stream` (HOA-023).
+//! operation's stream message and keep the stream rules of `hoa_a2a_types::stream`.
 //! The first that fails ends the stream with a `-32603` event in its place.
 //!
 //! # Example

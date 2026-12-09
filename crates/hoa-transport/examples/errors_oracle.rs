@@ -1,10 +1,10 @@
-//! Error-map oracle for `tools/exec_diff.py` (HOA-035). One answer line per input line:
+//! Error-map oracle for the differential tests. One answer line per input line:
 //! - `table` → every row, `SOURCE NAME JSONRPC HTTP KIND CERTAINTY RETRY` (`-` where a row has no
 //!   such code), rows joined by ` | `;
 //! - `SOURCE rpc|http CODE` → `KIND CODE`: the mapped kind and the raw code as kept;
-//! - `cancel RESET SENT CANCELED` (each `0` or `1`) → the cancellation outcome (HOA-031);
+//! - `cancel RESET SENT CANCELED` (each `0` or `1`) → the cancellation outcome;
 //! - `resend OP CERTAINTY CLASS [POLICY_OP…]` → `1` if the classifier may resend, else `0`, with
-//!   each listed operation opted in, in order (RFC-0013);
+//!   each listed operation opted in, in order;
 //! - `certainty NAME` → `1` if that certainty may be resent without a policy, else `0`.
 
 use std::io::{self, BufRead, Write};

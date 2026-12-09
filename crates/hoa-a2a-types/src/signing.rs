@@ -1,14 +1,14 @@
-//! What an Agent Card signature covers (A2A §8.4.1, §8.4.3 steps 3-5; HOA-051).
+//! What an Agent Card signature covers (A2A §8.4.1, §8.4.3 steps 3-5).
 //!
 //! [`payload`] writes the card's RFC 8785 form while it strips it:
 //! - `signatures` is excluded at the top level;
 //! - a field the proto marks REQUIRED or `optional`, or a singular message field, stays as given;
 //! - any other field is omitted at its default (`""`, `false`, a zero number or integer string,
 //!   an empty array or map, an enum's first value), and JSON null is omitted.
-//! - Members are written under their JSON name. A member no field names is kept as received
-//!   (F-23), and free JSON (Struct, Value) is canonicalized as it is.
+//! - Members are written under their JSON name. A member no field names is kept as received,
+//!   and free JSON (Struct, Value) is canonicalized as it is.
 //!
-//! Equals `tools/ref/a2a_sign.py` `payload`, held by `tools/a2a_diff.py`. The walk uses an
+//! Equals the reference model, held by the differential tests. The walk uses an
 //! explicit stack.
 
 use alloc::vec::Vec;

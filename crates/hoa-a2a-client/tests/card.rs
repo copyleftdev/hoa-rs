@@ -1,4 +1,4 @@
-//! `hoa_a2a_client::card::verify` on every signed-card fixture (HOA-051): each signature gets
+//! `hoa_a2a_client::card::verify` on every signed-card fixture: each signature gets
 //! its intended outcome, and `verified` only where it covers the canonical payload.
 
 #[cfg(test)]
@@ -30,7 +30,7 @@ mod card {
     #[test]
     fn every_fixture_gets_its_intended_outcome() {
         // Relative to the package, where cargo runs tests: a path baked in with env! would
-        // survive in an artifact cargo reuses from another checkout (tools/merge-pr's archive).
+        // survive in an artifact cargo reuses from another checkout (such as a release archive).
         let dir = Path::new("../../verification/fixtures/a2a/cards");
         let mut paths: Vec<_> = std::fs::read_dir(dir)
             .unwrap()

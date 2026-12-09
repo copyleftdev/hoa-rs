@@ -1,4 +1,4 @@
-//! Observability events (RFC-0021, HOA-053).
+//! Observability events.
 //!
 //! An event is a closed `Copy` set of sizes, statuses, failure kinds and certainties. No variant
 //! can hold payload bytes, state, instructions, criteria or credentials, so no event can carry

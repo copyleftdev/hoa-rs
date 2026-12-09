@@ -112,7 +112,7 @@ impl Refusal {
         }
     }
 
-    /// A refused request is never sent, so the remote cannot have acted on it (HOA-012).
+    /// A refused request is never sent, so the remote cannot have acted on it.
     #[must_use]
     pub const fn request_certainty(&self) -> ExecutionCertainty {
         ExecutionCertainty::NotTransmitted
@@ -136,9 +136,9 @@ impl fmt::Display for Refusal {
 
 impl core::error::Error for Refusal {}
 
-/// A refused response, with the exact bytes that were received (HOA-013), and the model and
-/// usage it carried (HOA-016), taken from the document the validator already decoded so that no
-/// caller decodes it again (#64). Not `Eq`: `usage` may hold numbers.
+/// A refused response, with the exact bytes that were received, and the model and
+/// usage it carried, taken from the document the validator already decoded so that no
+/// caller decodes it again. Not `Eq`: `usage` may hold numbers.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ResponseRefusal {
     /// Why it was refused.

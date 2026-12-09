@@ -1,6 +1,6 @@
-//! A2A version negotiation (RFC-0007, HOA-019).
+//! A2A version negotiation.
 //!
-//! HOA speaks A2A 1.0 only (OQ-05, default). Versions are Major.Minor on the wire (§3.6); a
+//! HOA speaks A2A 1.0 only (default). Versions are Major.Minor on the wire (§3.6); a
 //! card's `protocolVersion` may carry a patch number, which is ignored when matching.
 
 use hoa_a2a_types::wire::A2aObject;

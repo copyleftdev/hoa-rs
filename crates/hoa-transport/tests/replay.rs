@@ -1,6 +1,6 @@
-//! Replays `verification/fixtures/replay/sim.txt` and `errors.txt` (HOA-047): each input line through the simulator
+//! Replays `verification/fixtures/replay/sim.txt` and `errors.txt`: each input line through the simulator
 //! and error-map oracles,
-//! against the expected line `tools/replay_fixtures.py` wrote from the reference. This lets
+//! against the expected line the reference model wrote. This lets
 //! `cargo-mutants`, which runs only `cargo test`, see the differential `make check` runs.
 
 #[allow(

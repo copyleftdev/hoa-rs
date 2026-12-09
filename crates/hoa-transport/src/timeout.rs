@@ -1,4 +1,4 @@
-//! Timeout classes (RFC-0009, HOA-026): connect, TLS, response header, total and stream idle.
+//! Timeout classes: connect, TLS, response header, total and stream idle.
 //! Each is the consumer's to set, and each fires on the caller's clock at its configured
 //! instant: [`Timer::deadline`] says when, so a driver never needs to poll between.
 //!
@@ -38,7 +38,7 @@ impl TimeoutClass {
     }
 }
 
-/// The limits, in ticks. None has a default (RFC-0012, OQ-09).
+/// The limits, in ticks. None has a default.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Timeouts {
     /// Connect.

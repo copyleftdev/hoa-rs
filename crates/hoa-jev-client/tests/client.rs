@@ -1,4 +1,4 @@
-//! `hoa-jev-client` against a local server (HOA-017, HOA-029, HOA-036, HOA-050).
+//! `hoa-jev-client` against a local server.
 
 #[cfg(test)]
 mod client {

@@ -1,4 +1,4 @@
-//! Responses (RFC-0006, HOA-010, HOA-013..HOA-016). Every number is kept exactly as decoded.
+//! Responses. Every number is kept exactly as decoded.
 
 use hoa_core::json::{self, Object, Value};
 use hoa_core::{Confidence, ModelId, Probability, QuestionId, ResourceLimits};
@@ -21,8 +21,8 @@ pub struct BoxEdges {
     pub right: f64,
 }
 
-/// One answer, by kind, with its native payload. Nothing reduces an answer to one number
-/// (HOA-009). Distributions keep their keys and wire order and are never normalized (HOA-015).
+/// One answer, by kind, with its native payload. Nothing reduces an answer to one number.
+/// Distributions keep their keys and wire order and are never normalized.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub enum Answer {
@@ -78,7 +78,7 @@ impl Response {
         &self.requested
     }
 
-    /// The model version that answered, exactly as received (HOA-016).
+    /// The model version that answered, exactly as received.
     #[must_use]
     pub const fn model(&self) -> &ModelId {
         &self.model
@@ -102,7 +102,7 @@ impl Response {
     }
 }
 
-/// Validate response bytes against their request, as `tools/ref/jev.py` `validate_response`.
+/// Validate response bytes against their request, as the reference model does.
 ///
 /// # Errors
 /// The first refusal in the reference's order, with the raw bytes handed back.
@@ -135,7 +135,7 @@ pub fn validate_response(
     }
 }
 
-/// The refusal, with the model and usage the decoded document carries as received (HOA-016).
+/// The refusal, with the model and usage the decoded document carries as received.
 fn refused(refusal: Refusal, document: Option<&Object>, raw: Vec<u8>) -> ResponseRefusal {
     let model = document
         .and_then(|d| string(d.get("model")))
@@ -178,7 +178,7 @@ fn decoded(request: &Request, document: &Object) -> Result<Parts, Refusal> {
     Ok((model, usage, out))
 }
 
-/// Names equal; each answer is an object whose type equals its question's (HOA-014).
+/// Names equal; each answer is an object whose type equals its question's.
 fn types_match(request: &Request, answers: &Object) -> Result<(), Refusal> {
     if !keys_equal(answers, request.questions().map(|(id, _)| id.as_str())) {
         return Err(Refusal::new(Code::AnswerSetMismatch, "answers"));

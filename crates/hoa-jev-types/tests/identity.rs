@@ -1,5 +1,5 @@
-//! A refused response hands back the model and usage it carried, exactly as received (HOA-016),
-//! from the document the validator already decoded, so the client never decodes it again (#64).
+//! A refused response hands back the model and usage it carried, exactly as received,
+//! from the document the validator already decoded, so the client never decodes it again.
 
 #[cfg(test)]
 mod identity {

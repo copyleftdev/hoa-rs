@@ -1,4 +1,4 @@
-//! `hoa-a2a-client` against local servers (HOA-019): every request carries `A2A-Version: 1.0`,
+//! `hoa-a2a-client` against local servers: every request carries `A2A-Version: 1.0`,
 //! `VersionNotSupportedError` ends the call `UnsupportedVersion`, and nothing is resent, with
 //! another version or without the header. A card that declares no 1.0 interface yields none.
 

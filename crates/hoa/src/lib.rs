@@ -1,4 +1,4 @@
-//! Optional facade over the HOA crates (RFC-0002). Each module exists only with its feature.
+//! Optional facade over the HOA crates. Each module exists only with its feature.
 //!
 //! HOA is an independent project. It is not an official A2A SDK, and TypeSafe, which makes Jev
 //! and its System One API, didn't write it and doesn't endorse or support it.

@@ -1,11 +1,11 @@
 //! Optional Jev-over-A2A inference envelopes and adapters; the only crate that depends on both
-//! families (RFC-0014).
+//! families.
 //!
 //! The envelope and the result artifact are HOA's own, not an official A2A extension.
-//! [`envelope::find`] applies the identification rule to a message's parts (HOA-037, HOA-039);
+//! [`envelope::find`] applies the identification rule to a message's parts;
 //! [`artifact::encode`] carries what the Jev client returned as an A2A `Artifact`, and
-//! [`artifact::decode`] reads one back (HOA-038). Both agree byte for byte with
-//! `tools/ref/interop.py`. [`service::InferenceServiceAdapter`] is the A2A handler that calls
+//! [`artifact::decode`] reads one back. Both agree byte for byte with
+//! the reference model. [`service::InferenceServiceAdapter`] is the A2A handler that calls
 //! Jev only for an envelope; [`client::InferenceClientAdapter`] sends one and reads the result.
 //!
 //! # Example
@@ -51,7 +51,7 @@ use core::fmt;
 use hoa_core::ErrorKind;
 
 /// HOA's namespace for its interop identifiers; any identifier in it other than the one a codec
-/// knows is refused with [`ErrorKind::UnsupportedVersion`] (HOA-039).
+/// knows is refused with [`ErrorKind::UnsupportedVersion`].
 pub const NAMESPACE: &str = "urn:hoa:jev:";
 
 /// Why an envelope or an artifact was refused.
@@ -68,7 +68,7 @@ pub enum InteropError {
 }
 
 impl InteropError {
-    /// The HOA error kind (RFC-0013).
+    /// The HOA error kind.
     #[must_use]
     pub const fn kind(&self) -> ErrorKind {
         match self {

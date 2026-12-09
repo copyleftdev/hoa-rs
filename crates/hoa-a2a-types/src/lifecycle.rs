@@ -1,8 +1,8 @@
-//! The A2A v1.0.1 task lifecycle and stream rules (RFC-0008, HOA-021..HOA-023).
+//! The A2A v1.0.1 task lifecycle and stream rules.
 //!
 //! The pinned specification has no transition table. Every refusal here cites a [`Clause`] from
-//! `specs/a2a/lifecycle.toml`; everything the specification does not forbid is permitted
-//! (HOA-022). Equals `tools/ref/a2a.py`, held by `tools/a2a_diff.py`.
+//! the pinned A2A clauses; everything the specification does not forbid is permitted.
+//! Equals the reference model, held by the differential tests.
 
 use core::fmt;
 
@@ -87,7 +87,7 @@ impl fmt::Display for TaskState {
     }
 }
 
-/// A clause of A2A v1.0.1 that a refusal cites (`specs/a2a/lifecycle.toml`).
+/// A clause of A2A v1.0.1 that a refusal cites (the pinned A2A clauses).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Clause {
     /// No state change leaves a terminal state.
@@ -112,7 +112,7 @@ impl Clause {
         Self::StreamFinalSnapshot,
     ];
 
-    /// The clause ID in `specs/a2a/lifecycle.toml`.
+    /// The clause ID in the pinned A2A clauses.
     #[must_use]
     pub const fn id(self) -> &'static str {
         match self {
@@ -143,7 +143,7 @@ impl fmt::Display for Clause {
     }
 }
 
-/// Whether a task may move from `current` to `proposed` (HOA-021, HOA-022).
+/// Whether a task may move from `current` to `proposed`.
 ///
 /// # Errors
 /// The clause the change breaks: `UnspecifiedInvalid` for a proposed `TASK_STATE_UNSPECIFIED`,

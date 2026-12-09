@@ -22,7 +22,7 @@ kind = "types"
 [dev-dependencies]
 stats_alloc = { workspace = true }
 
-# HOA-008: runs without libtest, so no harness thread allocates during a measurement.
+# runs without libtest, so no harness thread allocates during a measurement.
 [[test]]
 name = "alloc"
 harness = false

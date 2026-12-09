@@ -1,5 +1,5 @@
 //! Unpadded base64url (RFC 4648 §5, as RFC 7515 §2 uses it), strict: no padding, no other
-//! characters, no leftover bits; as `tools/ref/a2a_sign.py` `b64url`.
+//! characters, no leftover bits; as the reference model does.
 
 use alloc::string::String;
 use alloc::vec::Vec;

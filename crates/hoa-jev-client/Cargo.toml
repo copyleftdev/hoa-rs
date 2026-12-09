@@ -29,7 +29,7 @@ rustls = { workspace = true }
 [dev-dependencies]
 tokio = { workspace = true, features = ["macros"] }
 
-# The live smoke run (RFC-0022, HOA-056): `make qualify` runs it through tools/live_smoke.py.
+# The live smoke run against Jev, driven by the development tooling.
 [[example]]
 name = "live_smoke"
 

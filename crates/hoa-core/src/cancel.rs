@@ -1,4 +1,4 @@
-//! Cancellation outcomes (RFC-0011, HOA-031).
+//! Cancellation outcomes.
 //!
 //! Four outcomes stay distinct, and each needs its own proof. Dropping a future, or calling an
 //! executor's `cancel`, proves only that the consumer stopped waiting: [`CancelOutcome::LocalCancelled`].
@@ -31,7 +31,7 @@ pub enum CancelOutcome {
 }
 
 impl CancelOutcome {
-    /// Every outcome, in the order of RFC-0011.
+    /// Every outcome, in their defined order.
     pub const ALL: [Self; 4] = [
         Self::LocalCancelled,
         Self::TransportCancelAttempted,
@@ -39,7 +39,7 @@ impl CancelOutcome {
         Self::RemoteCancelled,
     ];
 
-    /// The strongest outcome the evidence proves. Equals `tools/ref/sim.py` `cancel_outcome`.
+    /// The strongest outcome the evidence proves. Equals the reference model.
     #[must_use]
     pub const fn from_evidence(evidence: CancelEvidence) -> Self {
         if evidence.canceled_task {

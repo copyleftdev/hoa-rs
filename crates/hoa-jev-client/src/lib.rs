@@ -1,4 +1,4 @@
-//! Jev System One execution over the HOA transport (RFC-0005, RFC-0009).
+//! Jev System One execution over the HOA transport.
 //!
 //! This is an independent, unofficial crate. TypeSafe makes Jev and its System One API; it
 //! didn't write this crate and doesn't endorse or support it. Calling Jev needs your own
@@ -9,12 +9,12 @@
 //! keeps the selector, the returned model, the usage and the raw bytes, or a [`JevError`]. The
 //! error keeps the raw bytes it has (up to `max_response_bytes`), the status, `Retry-After`, and
 //! what the attempt proved about execution. The client never resends anything itself; the
-//! retry classifier decides that (RFC-0013).
+//! retry classifier decides that.
 //!
 //! # Example
 //!
 //! The caller brings the TLS configuration and every bound: HOA ships no default limits or
-//! timeouts (OQ-09). On failure, [`JevError::certainty`] says whether Jev may have run (and
+//! timeouts. On failure, [`JevError::certainty`] says whether Jev may have run (and
 //! billed) the inference, so the caller can decide whether to resend.
 //!
 //! ```no_run
@@ -62,7 +62,7 @@ use hoa_transport::error_map::{self, RawCode, Source};
 use hoa_transport::http1::{Connector, Failure, HttpError, Limits, Method, Outgoing, Target};
 use hoa_transport::pool::{CredentialScope, PoolKey, Scheme, TlsProfile};
 
-/// TypeSafe's direct route (RFC-0022): `https://api.typesafe.ai/v1/systemone`.
+/// TypeSafe's direct route: `https://api.typesafe.ai/v1/systemone`.
 #[must_use]
 pub fn typesafe_direct() -> Target {
     let key = PoolKey {
@@ -78,7 +78,7 @@ pub fn typesafe_direct() -> Target {
     }
 }
 
-/// A Jev client. Its `Debug` output never shows the credentials (HOA-050).
+/// A Jev client. Its `Debug` output never shows the credentials.
 #[derive(Debug)]
 pub struct JevClient {
     connector: Connector,
@@ -105,11 +105,11 @@ pub struct JevError {
     /// The selector the request named, once the request validated.
     pub requested: Option<ModelId>,
     /// The model the response body names, exactly as received, when the body is a JSON object
-    /// with a non-empty string `model` (HOA-016).
+    /// with a non-empty string `model`.
     pub model: Option<ModelId>,
-    /// The response body's `usage` object, exactly as received, when it has one (HOA-016).
+    /// The response body's `usage` object, exactly as received, when it has one.
     pub usage: Option<Box<Object>>,
-    /// Response bytes received, exactly, never more than `max_response_bytes` (HOA-017).
+    /// Response bytes received, exactly, never more than `max_response_bytes`.
     pub raw: Box<[u8]>,
 }
 
@@ -166,7 +166,7 @@ impl JevClient {
     ///
     /// # Errors
     /// A [`JevError`]: a refused request (`Validation`, `NotTransmitted`), a transport failure,
-    /// an upstream error status mapped by RFC-0013, or a response that broke the contract.
+    /// an upstream error status mapped through the error map, or a response that broke the contract.
     pub async fn infer(&self, raw: &[u8], options: RequestOptions) -> Result<Response, JevError> {
         let request = validate_request(raw, options).map_err(|refusal| JevError {
             refusal: Some(Box::new(refusal)),
@@ -207,7 +207,7 @@ impl JevClient {
         }
         validate_response(&request, got.body, self.limits.max_response_bytes.get()).map_err(
             |refused| {
-                // The validator already took model and usage from the body it decoded (#64).
+                // The validator already took model and usage from the body it decoded.
                 JevError {
                     status: Some(200),
                     refusal: Some(Box::new(refused.refusal)),
@@ -222,9 +222,9 @@ impl JevClient {
     }
 }
 
-/// The model and usage an HTTP error body carries, exactly as received (HOA-016); a refused 200
+/// The model and usage an HTTP error body carries, exactly as received; a refused 200
 /// body's come from the validator instead. Jev's error page
-/// does not say whether an error body carries them (F-18), so they are kept when present and
+/// does not say whether an error body carries them, so they are kept when present and
 /// `None` otherwise; nothing is inferred, and the requested selector is never copied in.
 fn identity(raw: &[u8], max_bytes: usize) -> (Option<ModelId>, Option<Box<Object>>) {
     let limits = ResourceLimits {

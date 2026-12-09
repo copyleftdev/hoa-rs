@@ -1,4 +1,4 @@
-//! Differential oracle for `tools/rust_diff.py` (HOA-010..HOA-016). One case per line:
+//! Differential oracle for the differential tests. One case per line:
 //!
 //! - `req E HEX` gives `reject CODE` or `accept`;
 //! - `resp E REQHEX MAX HEX` gives `badreq`, `reject CODE`, or `accept PROJECTION`.
@@ -6,7 +6,7 @@
 //! E is 1 to allow Box questions; built without `experimental-box`, every request is
 //! validated as if E were 0. PROJECTION is the canonical JSON of the selector, the
 //! returned model, `usage`, and each answer's typed fields in wire order with every number as
-//! the 16 hex digits of its IEEE-754 bits. `tools/rust_diff.py` builds the same text from the
+//! the 16 hex digits of its IEEE-754 bits. the differential test builds the same text from the
 //! reference.
 
 #[allow(dead_code)]

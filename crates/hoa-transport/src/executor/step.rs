@@ -312,7 +312,7 @@ impl Executor {
     }
 }
 
-/// What a cancellation proves here (HOA-031). The executor never resets a stream or sends an
+/// What a cancellation proves here. The executor never resets a stream or sends an
 /// A2A `CancelTask`, so a cancel, like a dropped future, proves only local cancellation.
 fn cancel_proof(outcome: Outcome) -> Option<CancelOutcome> {
     (outcome == Outcome::Cancelled).then(|| CancelOutcome::from_evidence(CancelEvidence::default()))

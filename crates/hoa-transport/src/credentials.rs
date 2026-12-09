@@ -1,4 +1,4 @@
-//! Credentials (RFC-0020, HOA-050). The secret never appears in `Debug` or `Display` output, in
+//! Credentials. The secret never appears in `Debug` or `Display` output, in
 //! an error, or anywhere HOA renders a value: its only reader is the code that writes the
 //! `Authorization` header, and that header is marked sensitive.
 

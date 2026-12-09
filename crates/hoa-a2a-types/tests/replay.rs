@@ -1,5 +1,5 @@
-//! Replays `verification/fixtures/replay/a2a.txt` (HOA-047): each input line through `examples/a2a_oracle.rs`,
-//! against the expected line `tools/replay_fixtures.py` wrote from the reference. This lets
+//! Replays `verification/fixtures/replay/a2a.txt`: each input line through `examples/a2a_oracle.rs`,
+//! against the expected line the reference model wrote. This lets
 //! `cargo-mutants`, which runs only `cargo test`, see the differential `make check` runs.
 
 #[allow(

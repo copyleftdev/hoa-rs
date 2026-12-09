@@ -24,9 +24,9 @@ kind = "runtime"
 # deterministic core alone and links no runtime.
 http1 = ["dep:tokio", "dep:hyper", "dep:http-body-util", "dep:rustls", "dep:tokio-rustls"]
 # `Connector::recorded`: an exchange with no socket that answers one recorded response, for
-# local-overhead benchmarks (RFC-0019, HOA-049).
+# local-overhead benchmarks.
 recorded = ["http1"]
-# Events through the `tracing` crate (RFC-0021, HOA-053). Off by default: without it no tracing
+# Events through the `tracing` crate. Off by default: without it no tracing
 # crate is compiled and every event is a no-op.
 tracing = ["dep:tracing"]
 

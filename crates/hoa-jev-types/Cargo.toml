@@ -22,7 +22,7 @@ kind = "types"
 [dependencies]
 hoa-core = { workspace = true }
 
-# RFC-0002: Box questions and image assets exist only with this feature (HOA-012).
+# Box questions and image assets exist only with this feature.
 [features]
 experimental-box = []
 

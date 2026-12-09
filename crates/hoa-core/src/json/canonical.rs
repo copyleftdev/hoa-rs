@@ -1,10 +1,10 @@
-//! RFC 8785 JSON Canonicalization Scheme (JCS) over a decoded [`Value`] (HOA-051).
+//! RFC 8785 JSON Canonicalization Scheme (JCS) over a decoded [`Value`].
 //!
 //! No whitespace; object members sorted by their names as UTF-16 code units (§3.2.3), arrays in
 //! order; strings escaped as ECMAScript's `JSON.stringify` does (§3.2.2.2, the same escaping
 //! as [`super::encode`]); numbers as the ECMAScript serialization of the nearest double
 //! (§3.2.2.3). Lone surrogates, NaN and infinities cannot occur: the decoder refuses them.
-//! Equals `tools/ref/a2a_sign.py` `jcs`; the RFC's own samples are tests below.
+//! Equals the reference model; the RFC's own samples are tests below.
 
 use alloc::string::String;
 use alloc::vec::Vec;

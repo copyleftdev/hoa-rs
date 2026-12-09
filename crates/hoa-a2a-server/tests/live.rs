@@ -1,6 +1,6 @@
 //! `Answer::Live`: events are framed one at a time as the handler makes them, and each is
 //! checked first. An event that is not the operation's stream message or that breaks the stream
-//! rules (HOA-023) ends the stream with a `-32603` event and is never sent (RFC-0007).
+//! rules ends the stream with a `-32603` event and is never sent.
 
 #[cfg(test)]
 mod live {

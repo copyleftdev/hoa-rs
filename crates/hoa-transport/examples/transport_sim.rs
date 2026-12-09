@@ -1,4 +1,4 @@
-//! Seeded-scenario driver for `tools/transport_diff.py` (RFC-0009: HOA-025, HOA-026). Python
+//! Seeded-scenario driver for the differential tests. Python
 //! draws each scenario; this runs the production pool or timer over it on a simulated clock and
 //! writes the trace as JSON. Python judges the trace on its own, so the code never grades itself.
 //!

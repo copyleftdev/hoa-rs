@@ -1,10 +1,10 @@
-//! Connection pool, executor, deadlines, permits and the retry classifier (RFC-0009, RFC-0011,
-//! RFC-0012, RFC-0013).
+//! Connection pool, executor, deadlines, permits and the retry classifier.
+//!
 //!
 //! The transport-independent core is the error map, the retry classifier, the executor state
 //! machine, the connection pool's bookkeeping and the timeout classes. The `http1` module (feature
 //! `http1`) drives them over HTTP/1.1 with tokio and rustls. Every bound is the caller's: there
-//! are no default limits or timeouts (OQ-09).
+//! are no default limits or timeouts.
 //!
 //! # Example
 //!

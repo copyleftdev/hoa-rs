@@ -1,9 +1,9 @@
-//! A2A wire objects: validated against the derived schema, encoded back unchanged (HOA-018).
+//! A2A wire objects: validated against the derived schema, encoded back unchanged.
 //!
 //! [`A2aObject`] keeps the decoded document whole. Validation follows the protobuf JSON mapping
 //! and the proto's `REQUIRED` fields and oneof groups; a member no field names is kept, never
 //! refused. Encoding writes the document back with members in wire order and numbers as their
-//! wire text, adding nothing. Equals `tools/ref/a2a_wire.py`, held by `tools/a2a_diff.py`.
+//! wire text, adding nothing. Equals the reference model, held by the differential tests.
 
 use alloc::string::String;
 use alloc::vec::Vec;

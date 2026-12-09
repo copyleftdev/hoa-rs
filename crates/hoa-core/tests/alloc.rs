@@ -1,4 +1,4 @@
-//! HOA-008: validating a borrowed probability, confidence or certainty evidence allocates zero
+//! validating a borrowed probability, confidence or certainty evidence allocates zero
 //! bytes. Runs without libtest (`harness = false`) so no harness thread allocates while a
 //! region is measured. A planted allocation fails with `allocation_in_validation`.
 

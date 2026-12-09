@@ -1,5 +1,5 @@
 //! `Request::question` finds every question by name whatever the wire order, and a response
-//! whose answers come in another order still matches (#55: the lookup is a binary search over
+//! whose answers come in another order still matches (the lookup is a binary search over
 //! names sorted once at decode, not a scan per answer).
 
 #[cfg(test)]

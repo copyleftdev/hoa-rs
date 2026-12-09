@@ -208,10 +208,10 @@ fn deadline_and_cancellation_end_at_that_tick_and_release() {
     assert_eq!(a.get(), 0);
 }
 
-/// RFC-0012: a request whose deadline passes in the queue leaves it, and only it; the others
+/// a request whose deadline passes in the queue leaves it, and only it; the others
 /// keep their places and start when a permit frees. The seeded simulator gives every request
 /// the same relative deadline, so the oldest queued request always expires first and this case
-/// never arises there (RFC-0016, "As built").
+/// never arises there.
 #[test]
 fn a_request_expiring_in_the_queue_leaves_the_rest_queued_in_order() {
     let mut ex = Executor::new(config(1, 2), 3);

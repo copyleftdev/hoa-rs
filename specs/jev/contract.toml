@@ -1,5 +1,5 @@
-# Jev System One request and response limits, restated from the pinned contract (RFC-0005,
-# RFC-0006). Pointers are into the pinned OpenAPI (pin jev-openapi) unless another pin is named.
+# Jev System One request and response limits, restated from the pinned contract.
+# Pointers are into the pinned OpenAPI (pin jev-openapi) unless another pin is named.
 schema = "hoa/v1/jev-contract"
 pin = "jev-openapi"
 
@@ -29,7 +29,7 @@ score_required = ["type", "score", "confidence", "legend", "probabilities"]
 box_required = ["type", "box", "confidence"]     # confidence may be null
 response_required = ["model", "answers", "usage"]
 usage_required = ["input_tokens", "output_tokens"]
-sum_rule = "values sum to approximately 1; no tolerance given; HOA checks no sum (RFC-0006)"
+sum_rule = "values sum to approximately 1; no tolerance given; HOA checks no sum"
 
 [models]                     # pin jev-models
 aliases = ["jev-latest", "jev-preview"]

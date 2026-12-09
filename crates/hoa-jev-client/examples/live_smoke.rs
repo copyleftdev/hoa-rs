@@ -1,4 +1,4 @@
-//! The live Jev smoke run (RFC-0022, HOA-056), driven by `tools/live_smoke.py`.
+//! The live Jev smoke run, driven by the development tooling.
 //!
 //! `live_smoke KEY_FILE CA_BUNDLE TOTAL_MS MAX_RESPONSE_BYTES` sends one Noul question to
 //! TypeSafe's direct route with the selector `jev-latest` and writes one JSON line:
@@ -74,7 +74,7 @@ fn usage(usage: &hoa_core::json::Object) -> String {
 }
 
 fn limits(total_ms: u64, max_bytes: usize) -> Option<Limits> {
-    // Only the total bounds the smoke; each phase limit equals it (numbers.md).
+    // Only the total bounds the smoke; each phase limit equals it.
     let total = NonZeroU64::new(total_ms)?;
     let timeouts = Timeouts {
         connect: total,

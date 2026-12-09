@@ -1,6 +1,6 @@
 //! Bounded primitives shared by every HOA crate: probabilities, confidences, identifiers,
-//! resource limits, execution certainty, error kinds, and strict JSON decoding (RFC-0002, RFC-0011, RFC-0012,
-//! RFC-0013).
+//! resource limits, execution certainty, error kinds, and strict JSON decoding.
+//!
 //!
 //! # Example
 //!

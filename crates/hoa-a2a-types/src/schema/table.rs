@@ -1,5 +1,5 @@
-//! Derived from the pinned `a2a.proto` by `tools/a2a_schema.py`. Do not edit; run
-//! `make fixtures`.
+//! Derived from the pinned `a2a.proto` by the development tooling. Do not edit;
+//! it is regenerated from the proto.
 
 use super::{Enum, Field, Kind, Label, Message};
 

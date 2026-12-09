@@ -1,4 +1,4 @@
-//! Any operation of the table, by name (HOA-020).
+//! Any operation of the table, by name.
 //!
 //! The params must be an object of the operation's request message, or nothing is sent. The
 //! request is `{"jsonrpc":"2.0","id":N,"method":M,"params":P}` with a fresh `id` per call
@@ -95,7 +95,7 @@ impl A2aClient {
         answer.ok_or_else(|| refused(ErrorKind::Validation, ExecutionCertainty::Unknown, raw))
     }
 
-    /// Runs a streaming operation and delivers every event of the reply in order (HOA-024).
+    /// Runs a streaming operation and delivers every event of the reply in order.
     ///
     /// # Errors
     /// As [`A2aClient::call`] before the stream starts; `Protocol` if the stream's framing
@@ -127,7 +127,7 @@ impl A2aClient {
 
 /// The `result` of a JSON-RPC reply to the request numbered `sent` (§9.3). `None` when the reply
 /// is not a JSON object HOA's decoder accepts within `max_bytes`, carries another `id` than the
-/// one sent (a conflicting ID, RFC-0016), or has no `result`.
+/// one sent (a conflicting ID), or has no `result`.
 #[must_use]
 pub fn reply_result(raw: &[u8], sent: u64, max_bytes: usize) -> Option<Value> {
     let limits = ResourceLimits {

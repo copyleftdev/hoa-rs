@@ -1,4 +1,4 @@
-//! Resource limits (RFC-0012). Every decoder and executor takes its bounds from here; nothing
+//! Resource limits. Every decoder and executor takes its bounds from here; nothing
 //! is unbounded. The Jev defaults restate `specs/jev/contract.toml` and a test binds them.
 
 /// Bounds applied while decoding and validating one document.
@@ -16,7 +16,7 @@ pub struct ResourceLimits {
 impl ResourceLimits {
     /// Jev System One documents: 32 MiB (pin jev-api-errors). Depth is the per-field nesting
     /// limit 64 plus the three levels above the deepest field it covers (request > questions >
-    /// name > criteria), so no valid request is refused by it; `tools/ref/jev.py` `DOC_DEPTH`.
+    /// name > criteria), so no valid request is refused by it; it equals the reference model.
     /// Items are bounded by bytes alone, since every member costs at least one byte.
     pub const JEV_REQUEST: Self = Self {
         max_bytes: 33_554_432,

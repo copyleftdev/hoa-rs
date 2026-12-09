@@ -1,4 +1,4 @@
-//! `Probability` and `Confidence` (RFC-0005, HOA-010, HOA-013).
+//! `Probability` and `Confidence`.
 //!
 //! They are separate types with no conversion between them: Jev defines a probability per
 //! outcome and a confidence per answer. Both refuse non-finite values and values outside

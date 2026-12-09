@@ -1,5 +1,5 @@
 //! `dispatch` refuses in its stated order and calls the handler only for a request that passed
-//! every check (HOA-019 server side, HOA-020).
+//! every check.
 
 #[cfg(test)]
 mod dispatch {

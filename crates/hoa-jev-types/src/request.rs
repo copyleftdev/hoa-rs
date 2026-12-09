@@ -1,4 +1,4 @@
-//! Requests (RFC-0005, HOA-011, HOA-012). A request is validated before any byte is sent.
+//! Requests. A request is validated before any byte is sent.
 
 use hoa_core::json::{self, Object, Value};
 use hoa_core::{ModelId, QuestionId, ResourceLimits};
@@ -49,7 +49,7 @@ impl Question {
 /// Capabilities the consumer opts into.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct RequestOptions {
-    /// Allow Box questions and image `assets` (HOA-012). Exists only with `experimental-box`.
+    /// Allow Box questions and image `assets`. Exists only with `experimental-box`.
     #[cfg(feature = "experimental-box")]
     pub experimental_box: bool,
 }
@@ -68,7 +68,7 @@ impl RequestOptions {
 pub struct Request {
     model: ModelId,
     questions: Vec<(QuestionId, Question)>,
-    /// Positions in `questions`, sorted by name, so a lookup is a binary search (#55).
+    /// Positions in `questions`, sorted by name, so a lookup is a binary search.
     by_name: Vec<usize>,
     document: Object,
 }
@@ -85,7 +85,7 @@ impl Request {
         self.questions.iter().map(|(id, q)| (id, q))
     }
 
-    /// The question named `name`, found by binary search over the names (#55).
+    /// The question named `name`, found by binary search over the names.
     #[must_use]
     pub fn question(&self, name: &str) -> Option<&Question> {
         let at = self
@@ -104,7 +104,7 @@ impl Request {
     }
 }
 
-/// Validate request bytes exactly as `tools/ref/jev.py` `validate_request` does.
+/// Validate request bytes exactly as the reference model does.
 ///
 /// # Errors
 /// The first refusal, in the reference's order. A refused request is never transmitted.

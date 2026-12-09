@@ -1,5 +1,5 @@
-//! Cancellation-safety oracle for `tools/cancel_check.py` (RFC-0017 property "cancellation
-//! safety at every await point"; RFC-0011). One answer line per input line:
+//! Cancellation-safety oracle for the differential tests (the property "cancellation
+//! safety at every await point"). One answer line per input line:
 //! `SCENARIO DROP` → `polls=P end=completed|dropped closed=yes|no|none alive=N reuse=ok|fail`.
 //!
 //! The exchange runs against a local server joined in the same task. With `DROP` = 0 it runs to

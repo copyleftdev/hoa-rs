@@ -1,10 +1,10 @@
-//! Answers `tools/a2a_diff.py`, one line per line:
+//! Answers the differential tests, one line per line:
 //! - `feed HEX,HEX,...` (the chunks of one SSE stream) → one `INDEX:DUP:PROBLEM:HEXDATA` per
-//!   delivery, space-separated, `-` for none, then `error NAME` if the feed stopped (HOA-024);
-//! - `select BINDING CARD` → `url URL`, `none`, or `refused CODE` (HOA-019);
-//! - `payload CARD` → `ok HEX` (what a signature covers) or `refused CODE` (HOA-051);
-//! - `jcs JSON` → `ok HEX` (RFC 8785 form) or `refused CODE` (HOA-051);
-//! - `reply SENT HEX` → `ok HEX` (the reply's `result`, encoded) or `refused` (HOA-043).
+//!   delivery, space-separated, `-` for none, then `error NAME` if the feed stopped;
+//! - `select BINDING CARD` → `url URL`, `none`, or `refused CODE`;
+//! - `payload CARD` → `ok HEX` (what a signature covers) or `refused CODE`;
+//! - `jcs JSON` → `ok HEX` (RFC 8785 form) or `refused CODE`;
+//! - `reply SENT HEX` → `ok HEX` (the reply's `result`, encoded) or `refused`.
 
 use std::io::{self, BufRead, Write};
 

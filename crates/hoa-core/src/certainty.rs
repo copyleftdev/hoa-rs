@@ -1,4 +1,4 @@
-//! Execution certainty (RFC-0011, HOA-030..HOA-032).
+//! Execution certainty.
 //!
 //! Certainty is derived only from evidence an attempt actually produced. It is never set by a
 //! caller, and an `Unknown` outcome is never resent without an explicit consumer policy.
@@ -15,7 +15,7 @@ pub enum ResponseEvidence {
     /// A complete, valid response was decoded.
     DecodedOk,
     /// A complete A2A Task was decoded and it is not terminal: the remote accepted the work
-    /// (RFC-0011 table). The Jev reference never produces this.
+    /// The Jev reference never produces this.
     DecodedAccepted,
 }
 
@@ -44,7 +44,7 @@ pub enum ExecutionCertainty {
 }
 
 impl ExecutionCertainty {
-    /// Every certainty, in the order of RFC-0011.
+    /// Every certainty, in their defined order.
     pub const ALL: [Self; 5] = [
         Self::NotTransmitted,
         Self::Unknown,
@@ -54,7 +54,7 @@ impl ExecutionCertainty {
     ];
 
     /// Derive certainty from evidence. On the evidence the Jev reference models, this equals
-    /// `tools/ref/sim.py` `certainty_from`.
+    /// the reference model.
     #[must_use]
     pub const fn from_evidence(evidence: Evidence) -> Self {
         if !evidence.wrote {

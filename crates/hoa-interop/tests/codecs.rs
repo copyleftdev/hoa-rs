@@ -1,10 +1,10 @@
-//! RFC-0014 codecs against the reference's derived fixtures (`tools/interop_fixtures.py`).
+//! The interop codecs against the reference's derived fixtures.
 //!
 //! Each artifact fixture names a Jev request and what a server sent back. The real
 //! `JevClient` sends the request to a local server that answers with exactly that, and the
 //! artifact made from what the client returned must be the reference's, byte for byte.
-//! Decoding it must give back the same response or the same error (HOA-038). Each message
-//! fixture's envelope verdict must be the reference's (HOA-037, HOA-039).
+//! Decoding it must give back the same response or the same error. Each message
+//! fixture's envelope verdict must be the reference's.
 
 #[cfg(test)]
 mod codecs {

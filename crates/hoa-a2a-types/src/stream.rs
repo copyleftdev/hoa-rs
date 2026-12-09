@@ -1,4 +1,4 @@
-//! The shape of a task stream, checked item by item (RFC-0008, HOA-023).
+//! The shape of a task stream, checked item by item.
 //!
 //! `SendStreamingMessage` and `SubscribeToTask` streams start with a Task or a single Message
 //! (§3.1.2). A Message stream holds only that Message. After the terminal update, one final Task
@@ -209,7 +209,7 @@ fn task_state(payload: &Value) -> Option<TaskState> {
 }
 
 /// The stream-rule view of a valid `StreamResponse` document; `None` for a state the proto
-/// does not name. Client and server read items the same way (HOA-023).
+/// does not name. Client and server read items the same way.
 #[must_use]
 pub fn item_of(response: &Value) -> Option<StreamItem> {
     let Value::Object(response) = response else {

@@ -1,4 +1,4 @@
-//! Canonical text shared by the differential oracles (`tools/rust_diff.py`). It equals Python's
+//! Canonical text shared by the differential oracles. It equals Python's
 //! `json.dumps(..., ensure_ascii=True, separators=(",", ":"))`.
 
 use core::fmt::Write as _;

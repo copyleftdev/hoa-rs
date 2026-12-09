@@ -1,7 +1,7 @@
-//! The pinned error map (RFC-0013, HOA-035): every upstream error maps to exactly one HOA error
+//! The pinned error map: every upstream error maps to exactly one HOA error
 //! kind, keeps its raw code, and states the certainty it proves and whether it may be resent.
 //!
-//! Each row mirrors `specs/errors.toml` in the same order. `tools/rust_diff.py` compares this
+//! Each row mirrors `specs/errors.toml` in the same order. the differential test compares this
 //! table with that file row by row, so the two cannot drift.
 
 use hoa_core::{ErrorKind, ExecutionCertainty, ResponseEvidence};
@@ -41,7 +41,7 @@ pub enum RawCode {
     Http(u16),
 }
 
-/// Whether the retry classifier may resend after this error (RFC-0013).
+/// Whether the retry classifier may resend after this error.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RetryClass {
     /// Never resent.
@@ -311,7 +311,7 @@ const fn matches(m: Match, code: RawCode) -> bool {
     }
 }
 
-/// The first row of `source` that matches `code`, as `tools/ref/errors.py` `lookup` finds it.
+/// The first row of `source` that matches `code`, as the reference model finds it.
 #[must_use]
 pub fn lookup(source: Source, code: RawCode) -> Option<&'static ErrorRow> {
     ROWS.iter()
@@ -334,7 +334,7 @@ pub fn to_error(source: Source, code: RawCode) -> MappedError {
     MappedError { kind, raw: code }
 }
 
-/// What a decoded Jev response with this status proves (RFC-0011). A 200 is a decoded success;
+/// What a decoded Jev response with this status proves. A 200 is a decoded success;
 /// an error proves rejection only where its row says so (an undocumented 5xx proves nothing).
 #[must_use]
 pub fn jev_evidence(status: u16) -> ResponseEvidence {

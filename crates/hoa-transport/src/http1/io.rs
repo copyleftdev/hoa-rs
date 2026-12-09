@@ -58,7 +58,7 @@ impl<S: AsyncWrite + Unpin> hyper::rt::Write for Io<S> {
 }
 
 /// Runs `work` while polling `conn`, which carries its bytes. Returns `None` if the connection
-/// ended in an error before `work` finished. Nothing is spawned (HOA-001).
+/// ended in an error before `work` finished. Nothing is spawned.
 pub(super) async fn drive<C, F, T>(conn: &mut Pin<alloc::boxed::Box<C>>, work: F) -> Option<T>
 where
     C: Future<Output = hyper::Result<()>>,

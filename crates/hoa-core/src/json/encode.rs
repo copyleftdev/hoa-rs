@@ -1,8 +1,8 @@
-//! Compact JSON encoding of a decoded [`Value`] (RFC-0007, HOA-018).
+//! Compact JSON encoding of a decoded [`Value`].
 //!
 //! Members stay in wire order, numbers are written as their wire text, and nothing is added, so
 //! `decode(encode(v)) == v`. Strings escape `"`, `\` and control characters only: the short
-//! forms `\b \f \n \r \t`, otherwise `\u00XX` in lowercase hex, as `tools/ref/a2a_wire.py`
+//! forms `\b \f \n \r \t`, otherwise `\u00XX` in lowercase hex, as the reference model
 //! (Python's `json.dumps` with `ensure_ascii=False`). The walk uses an explicit stack.
 
 use alloc::vec::Vec;

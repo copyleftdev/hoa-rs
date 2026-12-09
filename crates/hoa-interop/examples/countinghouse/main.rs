@@ -39,7 +39,7 @@ use rustls::pki_types::pem::PemObject;
 /// Jev's answer to `books::request()`, recorded from a live run with `--live … --save`.
 const RECORDED: &[u8] = include_bytes!("jev-response.json");
 
-/// The live smoke run's limits (numbers.md): 30 s for every phase, 32 MiB of response.
+/// The live smoke run's limits: 30 s for every phase, 32 MiB of response.
 fn limits() -> Limits {
     let total = NonZeroU64::new(30_000).unwrap_or(NonZeroU64::MIN);
     Limits {

@@ -1,4 +1,4 @@
-//! Differential oracle for `tools/rust_diff.py` (HOA-027, HOA-028). One stream per line:
+//! Differential oracle for the differential tests. One stream per line:
 //! `MAX_EVENT MAX_BUFFER HEX,HEX,...`, one hex field per chunk (an empty field is an empty
 //! chunk). Writes `reject CODE`, or `accept JSON` where JSON is Python's
 //! `json.dumps(events, ensure_ascii=True, separators=(",", ":"))` of the event data strings.

@@ -1,6 +1,6 @@
-//! Strict, bounded, iterative JSON decoding (RFC-0005, RFC-0006, RFC-0012; HOA-011, HOA-015).
+//! Strict, bounded, iterative JSON decoding.
 //!
-//! Refuses rather than repairs. Each refusal carries the code `tools/ref/jev.py` uses, and the
+//! Refuses rather than repairs. Each refusal carries the code the reference model uses, and the
 //! decoder raises it at the same point of the document the reference does:
 //! size, then BOM, then UTF-8, then one left-to-right pass in which a repeated key is reported
 //! when its object closes, as Python's `object_pairs_hook` does.
@@ -35,7 +35,7 @@ pub enum DecodeCode {
     NestingTooDeep,
     /// More members or elements in one container than `max_items`.
     TooManyItems,
-    /// A `\u` escape names half of a UTF-16 surrogate pair (finding F-15).
+    /// A `\u` escape names half of a UTF-16 surrogate pair.
     LoneSurrogate,
 }
 

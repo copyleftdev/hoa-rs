@@ -1,4 +1,4 @@
-//! Scalar fields under the protobuf JSON mapping, as `tools/ref/a2a_wire.py` `scalar_ok`.
+//! Scalar fields under the protobuf JSON mapping, as the reference model does.
 
 use hoa_core::json::Value;
 

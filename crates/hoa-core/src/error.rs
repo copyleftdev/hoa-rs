@@ -1,4 +1,4 @@
-//! Error kinds (RFC-0013, HOA-035). Every upstream error maps to exactly one kind; the raw code
+//! Error kinds. Every upstream error maps to exactly one kind; the raw code
 //! travels with it. The names are bound to `specs/errors.toml` by a test.
 
 use core::fmt;

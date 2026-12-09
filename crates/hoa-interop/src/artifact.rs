@@ -1,10 +1,10 @@
-//! The result artifact (RFC-0014, "The result artifact"): what the Jev client returned, as one
-//! A2A `Artifact` whose `data` part names [`RESULT_SCHEMA`], as `tools/ref/interop.py`
+//! The result artifact: what the Jev client returned, as one
+//! A2A `Artifact` whose `data` part names [`RESULT_SCHEMA`], as the reference model
 //! `encode_ok`, `encode_error` and `decode`.
 //!
 //! An answered result carries the Jev response document as received: members in wire order,
 //! numbers as their wire text, so every probability, both models and `usage` come back bit for
-//! bit (HOA-038). A failed one carries the [`JevError`]'s kind, certainty, status,
+//! bit. A failed one carries the [`JevError`]'s kind, certainty, status,
 //! `Retry-After`, refusal code, returned model, usage and body bytes.
 
 use alloc::boxed::Box;
@@ -25,7 +25,7 @@ pub const RESULT_SCHEMA: &str = "urn:hoa:jev:inference-result:1";
 pub const ARTIFACT_NAME: &str = "jev-inference-result";
 
 /// Levels an artifact adds above the response it carries: the artifact, `parts`, the part,
-/// `data` (RFC-0014; numbers.md).
+/// `data`.
 const WRAPPING_DEPTH: usize = 4;
 
 /// Bounds for an artifact: a Jev document's, with room for the wrapping.
@@ -168,8 +168,8 @@ fn string(object: &Object, key: &str) -> Option<Box<str>> {
 /// The result an artifact carries.
 ///
 /// # Errors
-/// [`InteropError::UnsupportedVersion`] for a result document with any other identifier
-/// (HOA-039), [`InteropError::ArtifactShape`] for anything else that is not a result artifact.
+/// [`InteropError::UnsupportedVersion`] for a result document with any other identifier,
+/// [`InteropError::ArtifactShape`] for anything else that is not a result artifact.
 pub fn decode(artifact: &A2aObject) -> Result<Decoded, InteropError> {
     let Value::Object(document) = artifact.document() else {
         return Err(InteropError::ArtifactShape);

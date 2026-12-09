@@ -1,15 +1,23 @@
 # hoa
 
-hoa is a set of Rust crates for two protocols: the System One API, which [TypeSafe AI](https://typesafe.ai) serves its [Jev](https://docs.typesafe.ai/introduction) model through, and the [A2A](https://a2a-protocol.org) agent protocol, version 1.0. The crates cover types, validators, codecs, transport and limits. What to do with an answer is left to your code.
+Software is good at exact questions, like "is this number bigger than that one?" It is bad at fuzzy ones: does this email sound angry, is this invoice a duplicate, which team should take this ticket?
 
-hoa is an independent open-source project. TypeSafe didn't write it and doesn't endorse or support it, and it isn't an official A2A SDK either. Jev, System One and TypeSafe are TypeSafe's names, used here only to say what hoa talks to. Calling Jev needs your own TypeSafe API key, from [console.typesafe.ai](https://console.typesafe.ai/). Jev's models and prices are on [docs.typesafe.ai/models](https://docs.typesafe.ai/models).
+hoa is a small set of Rust libraries for asking those fuzzy questions. Your program sends one to [Jev](https://docs.typesafe.ai/introduction), a model made by [TypeSafe AI](https://typesafe.ai), and gets back a typed answer it can use straight away: a probability, a choice from a list, or a score. Your code still makes the decision, the same way it would with a row from a database.
 
-The two sides work on their own. With the Jev crates, a program sends typed questions and gets typed answers back: Choice, Score, Noul, and the experimental Box. With the A2A crates it reads agent cards and sends or serves messages, tasks and streams. `hoa-interop` carries a Jev inference over A2A when you want both.
+hoa also speaks [A2A](https://a2a-protocol.org) (Agent2Agent, version 1.0), an open protocol that lets separate programs, or "agents", hand each other tasks and results. You can use the Jev side, the A2A side, or both together.
+
+hoa is an independent open-source project. TypeSafe didn't write it and doesn't endorse or support it, and it isn't an official A2A library either. Jev, System One (the API Jev is served through) and TypeSafe are TypeSafe's names, used here only to say what hoa talks to. To call Jev you need your own TypeSafe API key, from [console.typesafe.ai](https://console.typesafe.ai/). Jev's models and prices are listed at [docs.typesafe.ai/models](https://docs.typesafe.ai/models).
+
+## Getting started
+
+Add hoa with the feature you need:
 
 ```toml
 [dependencies]
 hoa = { version = "0.1", features = ["jev"] }
 ```
+
+This checks a request before anything is sent:
 
 ```rust
 use hoa::jev::types::{RequestOptions, validate_request};
@@ -21,36 +29,44 @@ let request = validate_request(
 assert!(request.is_ok());
 ```
 
-## What it promises
+Jev's answer types have names of their own: a Noul is the probability that a statement is true, a Choice picks from a list, and a Score is a number on a scale. There is also an experimental Box.
 
-Requests and responses are checked against the pinned Jev contract and the A2A 1.0 specification, before sending and after receiving. When hoa refuses something, the error names the rule it broke.
+## What you can count on
 
-Answers come back exactly as they arrived. hoa doesn't clamp or normalize probabilities, model identity or usage, apply thresholds, or rank and route on an answer.
+hoa checks what it sends and what it gets back against the published rules: the pinned Jev contract and the A2A 1.0 specification. If it refuses something, the error tells you which rule was broken.
 
-Every call reports how sure hoa is that the request ran: not transmitted, unknown, rejected, accepted or completed, based only on what the attempt observed. The retry classifier won't resend a call that may already have run unless the call is idempotent or you opted it in, so a retry can't bill an inference twice without you knowing.
+It hands you Jev's answer exactly as it arrived. It won't round a probability, apply a threshold, or pick a winner for you. Those decisions stay in your code.
 
-Everything that comes from outside has a bound, and you set it: body size, nesting depth, stream events, connections and deadlines. There are no hidden default limits or timeouts. A permit is taken before memory is allocated, no queue is unbounded, and nothing is dropped silently.
+When a call fails, hoa tells you how far it got: never sent, unknown, rejected, accepted or completed. It won't quietly retry a call that may already have run, unless you said that call is safe to repeat, so a retry can't charge you for the same question twice without you knowing.
 
-## Crates
+You set every limit: how big a reply can be, how deeply it can nest, how many stream events and connections to allow, and how long to wait. There are no hidden defaults or timeouts. hoa reserves room before it allocates memory, no queue grows without bound, and nothing is dropped silently.
 
-| Crate | What it is |
+## The libraries
+
+hoa is split into small crates, so you only compile what you use. The `hoa` crate gathers them behind features and turns none on by default.
+
+| Crate | What it does |
 |---|---|
-| [`hoa`](https://docs.rs/hoa) | Optional facade, selected by feature. No default features. |
-| [`hoa-core`](https://docs.rs/hoa-core) | Bounded primitives: probabilities, confidences, identifiers, resource limits, execution certainty, error kinds. |
-| [`hoa-codec`](https://docs.rs/hoa-codec) | Bounded, incremental strict JSON and SSE decoding and encoding. |
-| [`hoa-transport`](https://docs.rs/hoa-transport) | Connection pool, executor, deadlines, permits, the retry classifier and an HTTP/1.1 adapter. |
-| [`hoa-jev-types`](https://docs.rs/hoa-jev-types) | Jev System One questions, answers, requests and responses, validated against the pinned contract. |
-| [`hoa-jev-client`](https://docs.rs/hoa-jev-client) | Jev System One calls over the hoa transport. |
-| [`hoa-a2a-types`](https://docs.rs/hoa-a2a-types) | A2A 1.0 objects, validation and the task lifecycle validator. |
-| [`hoa-a2a-client`](https://docs.rs/hoa-a2a-client) | A2A 1.0 client operations, including Agent Card signature verification. |
-| [`hoa-a2a-server`](https://docs.rs/hoa-a2a-server) | Embeddable A2A 1.0 JSON-RPC handlers. You own HTTP and persistence. |
-| [`hoa-interop`](https://docs.rs/hoa-interop) | Jev inference envelopes and adapters over A2A. |
+| [`hoa`](https://docs.rs/hoa) | One entry point for the rest, chosen by feature. |
+| [`hoa-core`](https://docs.rs/hoa-core) | Shared building blocks: probabilities, confidences, identifiers, limits, how far a call got, kinds of error. |
+| [`hoa-codec`](https://docs.rs/hoa-codec) | Reads and writes JSON and streamed events (SSE) within the limits you set. |
+| [`hoa-transport`](https://docs.rs/hoa-transport) | Connections, deadlines, retries and HTTP/1.1. |
+| [`hoa-jev-types`](https://docs.rs/hoa-jev-types) | Jev's questions, answers, requests and responses, checked against the pinned contract. |
+| [`hoa-jev-client`](https://docs.rs/hoa-jev-client) | Calls Jev. |
+| [`hoa-a2a-types`](https://docs.rs/hoa-a2a-types) | A2A 1.0 messages and tasks, and the rules for how a task may move from one state to the next. |
+| [`hoa-a2a-client`](https://docs.rs/hoa-a2a-client) | Talks to A2A agents, and checks the signature on an agent's card. |
+| [`hoa-a2a-server`](https://docs.rs/hoa-a2a-server) | Answers A2A requests inside your own server. You keep control of HTTP and storage. |
+| [`hoa-interop`](https://docs.rs/hoa-interop) | Carries a Jev question and its answer between A2A agents. |
 
-Every crate is `#![forbid(unsafe_code)]`, and each one's front page on docs.rs has a worked example.
+None of the crates use `unsafe` code (each is `#![forbid(unsafe_code)]`), and each one's page on docs.rs opens with a worked example.
 
-## Example: Countinghouse
+## Examples
 
-[Countinghouse](crates/hoa-interop/examples/countinghouse) is an accounts-payable desk run by agents. A clerk sends the day's invoices to an auditor agent over A2A. The auditor asks Jev three typed questions about each one (is it a duplicate, which ledger category, how risky) and answers with an A2A artifact. A controller turns those answers into decisions with its own rules and sends what it approved to a treasurer agent, which answers with a payment run. The vendors are made up.
+Each example is a small, made-up business run by agents. Each can replay a real recorded run, so you can try it without a key or a network connection, or call Jev live with your own key.
+
+### Countinghouse: an accounts-payable desk
+
+In [Countinghouse](crates/hoa-interop/examples/countinghouse), a clerk sends the day's invoices to an auditor agent over A2A. The auditor asks Jev three questions about each invoice: is it a duplicate, which ledger category does it belong in, and how risky is it. A controller turns those answers into decisions with its own rules and sends what it approved to a treasurer agent, which answers with a payment run. The vendors are made up.
 
 ```sh
 # Replays a recorded Jev response: no key, no network.
@@ -59,35 +75,31 @@ cargo run -p hoa-interop --example countinghouse -- --recorded
 cargo run -p hoa-interop --example countinghouse -- --live KEY_FILE /etc/ssl/certs/ca-certificates.crt
 ```
 
-The agents share one process, so their A2A messages go through the server's JSON-RPC dispatch rather than over HTTP.
+The agents share one process, so their A2A messages go through the server's request handler instead of over HTTP.
 
-## Example: Apothecary
+### Apothecary: a pharmacy network
 
-[Apothecary](crates/hoa-interop/examples/apothecary) is a pharmacy network across three regions, and it goes further into A2A than Countinghouse:
+[Apothecary](crates/hoa-interop/examples/apothecary) covers three regions and uses more of A2A than Countinghouse.
 
-- Each regional pharmacy signs its Agent Card. The router checks every card against the keys it trusts, and refuses an impostor that claims to be one of them.
-- A triage agent asks Jev four typed questions about each prescription in one request: is it complete, how must it be handled, how urgent is it, and is there an interaction or dosing concern a pharmacist should review.
-- The router follows the network's rules. Controlled medicines go only where a region is licensed, and cold-chain orders only where there is capacity. A region that keeps its patient records in the region never has an order sent elsewhere; any other order can be rerouted, without the patient's name.
-- An order Jev flags waits in `INPUT_REQUIRED` until a pharmacist answers on the same task. The order is then either rejected, or released and filled.
-- Every fill streams its steps, and the router checks the stream against A2A's rules as it reads it.
+Each regional pharmacy signs its agent card, and the router checks every card against the keys it trusts, so an impostor claiming to be one of them is turned away. A triage agent asks Jev four questions about each prescription in one request: is it complete, how must it be handled, how urgent is it, and should a pharmacist look at a possible interaction or dosing problem.
 
-The patients, regions, rules and clinical notes are made up, and nothing in the example is medical advice. Jev only raises flags; the pharmacist decides. The pharmacist's decisions are written into the example so each run repeats.
+The router then follows the network's rules. Controlled medicines go only to regions licensed for them, and cold-chain orders only where there is room. A region that keeps patient records inside the region never has its orders sent elsewhere; other orders can be rerouted, without the patient's name. An order Jev flags waits (in A2A's `INPUT_REQUIRED` state) until a pharmacist answers on the same task, and is then either rejected or released and filled. Every fill streams its steps, and the router checks the stream against A2A's rules as it reads it.
+
+The patients, regions, rules and clinical notes are made up, and nothing here is medical advice. Jev only raises flags; the pharmacist decides. The pharmacist's decisions are written into the example so every run comes out the same.
 
 ```sh
 cargo run -p hoa-interop --example apothecary -- --recorded
 ```
 
-## Example: Tracewright
+### Tracewright: an incident review
 
-[Tracewright](crates/hoa-interop/examples/tracewright) is an incident review by agents. It pairs Jev with [vajra](https://github.com/copyleftdev/vajra), a deterministic structural-analysis engine:
+[Tracewright](crates/hoa-interop/examples/tracewright) works out what caused an outage. It pairs Jev with [vajra](https://github.com/copyleftdev/vajra), a tool that finds structure in logs and gives the same result every time.
 
-- A tracer agent reviews a log corpus from a made-up outage with two MCP tool calls to `vajra-mcp`. `vajra_cascade` finds, on each component, the last event before its first failure. `vajra_drift` shows what changed between the quiet window and the incident.
-- An analyst asks Jev about every chain in one request: what part it played (root cause, propagated or unrelated), how likely it is the root cause, what kind of cause it was, and how severe the incident was.
-- The desk names the root cause by its own rule. A scribe agent streams the written review back over A2A, one section per artifact chunk, and the desk checks the stream against A2A's rules as it reads it.
+A tracer agent asks `vajra-mcp` two questions about the outage's logs, as MCP tool calls. `vajra_cascade` finds the last thing each service did before it first failed. `vajra_drift` shows what changed between a quiet stretch and the incident. An analyst then asks Jev, in one request, what part each chain of failures played (root cause, knock-on effect or unrelated), how likely each is to be the root cause, what kind of cause it was, and how severe the incident was. The desk names the root cause by its own rule, and a scribe agent streams the written review back over A2A, one section at a time.
 
-The corpus includes a disk alarm that fires before the real cause. Taking the earliest failure as the cause would blame it; the review rules it out.
+The logs include a disk alarm that goes off before the real cause. Blaming the earliest failure would blame the disk; the review rules it out.
 
-The logs, services and people are fictional. `--recorded` replays Jev's response and vajra's tool replies from a live run, so it needs no key and no vajra install; `--live` starts `vajra-mcp` and calls Jev.
+The logs, services and people are fictional. `--recorded` replays Jev's answer and vajra's replies from a live run, so you need neither a key nor vajra installed; `--live` starts `vajra-mcp` and calls Jev.
 
 ```sh
 cargo run -p hoa-interop --example tracewright -- --recorded
@@ -95,17 +107,19 @@ cargo run -p hoa-interop --example tracewright -- --recorded
 
 ## Status
 
-hoa is pre-1.0. Until 1.0, a breaking change takes a minor version bump, and a SemVer check refuses a release that breaks the API without one.
+hoa hasn't reached 1.0 yet. Until it does, any change that breaks your code comes with a new minor version, and an automatic check stops a release that breaks the API without one.
 
-- [Compatibility](docs/compatibility.md) lists the pinned protocol versions, the bindings, the toolchain and the features.
-- [Known limitations](docs/known-limitations.md) covers what hoa doesn't do yet, such as HTTP/2, gRPC and push notifications.
-- [Conformance](docs/conformance.md) is a snapshot of the A2A test kits' results (a2a-tck, and a2a-itk against the official Rust and Python SDKs) and of the live Jev run, all recorded on the sources of this release.
+- [Compatibility](docs/compatibility.md) lists the protocol versions hoa is pinned to, the Rust version, and the features.
+- [Known limitations](docs/known-limitations.md) lists what hoa doesn't do yet, such as HTTP/2, gRPC and push notifications.
+- [Conformance](docs/conformance.md) shows how hoa did against the A2A test kits (a2a-tck, and a2a-itk against the official Rust and Python libraries) and in a live run against Jev, all recorded on this release's code.
 
-The project site, with the architecture drawn tier by tier, is at [copyleftdev.github.io/hoa-rs](https://copyleftdev.github.io/hoa-rs/).
+The project site, with drawings of how the pieces fit and replays of the examples, is at [copyleftdev.github.io/hoa-rs](https://copyleftdev.github.io/hoa-rs/).
 
 ## Development
 
-hoa is developed in a private repository that also holds its specification, research and run records. This repository is generated from it at each release, so a pull request here gets ported over by hand. Issues are welcome.
+hoa is developed in a private repository that also holds its specification, research and test records. This repository is generated from it at each release, so a pull request here has to be copied over by hand. Issues are welcome.
+
+Some code comments mention the reference model and the differential tests. The reference model is a small Python version of the specification, and the differential tests run it and hoa on the same inputs and require the same answers. Both stay in the development repository.
 
 `make check` runs the formatting and lint checks, the tests and the documentation build. It needs Rust 1.99 (pinned in `rust-toolchain.toml`), plus `cmake` and a C compiler for AWS-LC.
 

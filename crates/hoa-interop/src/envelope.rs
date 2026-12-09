@@ -1,5 +1,5 @@
-//! The inference envelope (RFC-0014, "Finding the envelope"): a `data` part whose value names
-//! [`REQUEST_SCHEMA`], as `tools/ref/interop.py` `find_envelope`.
+//! The inference envelope: a `data` part whose value names
+//! [`REQUEST_SCHEMA`], as the reference model does.
 
 use alloc::boxed::Box;
 use alloc::vec::Vec;
@@ -8,7 +8,7 @@ use hoa_core::json::{self, Object, Value};
 
 use crate::{InteropError, NAMESPACE};
 
-/// The envelope's identifier, pinned by `schemas/v1/interop-envelope.json` (OQ-07 open).
+/// The envelope's identifier, pinned by HOA's interop envelope schema.
 pub const REQUEST_SCHEMA: &str = "urn:hoa:jev:inference-request:1";
 
 const ENVELOPE_KEYS: [&str; 3] = ["schema", "request_id", "payload"];
@@ -46,10 +46,10 @@ fn envelope(data: &Object) -> Result<Envelope, InteropError> {
     }
 }
 
-/// The envelope among a message's `parts`, `None` when it has none (HOA-037).
+/// The envelope among a message's `parts`, `None` when it has none.
 ///
 /// # Errors
-/// [`InteropError::UnsupportedVersion`] for another identifier in HOA's namespace (HOA-039),
+/// [`InteropError::UnsupportedVersion`] for another identifier in HOA's namespace,
 /// [`InteropError::EnvelopeDuplicate`] for a second envelope, and
 /// [`InteropError::EnvelopeShape`] for one that breaks its schema.
 pub fn find(message: &Object) -> Result<Option<Envelope>, InteropError> {

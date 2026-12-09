@@ -1,16 +1,16 @@
-//! The HTTP/1.1 adapter (RFC-0009), behind the `http1` feature: tokio sockets, hyper's HTTP/1.1
+//! The HTTP/1.1 adapter, behind the `http1` feature: tokio sockets, hyper's HTTP/1.1
 //! client connection and rustls. The consumer supplies the TLS configuration; HOA ships no root
-//! store and makes no trust decision (RFC-0020).
+//! store and makes no trust decision.
 //!
-//! - **No background work (HOA-001).** The connection is driven inside the caller's own future;
+//! - **No background work.** The connection is driven inside the caller's own future;
 //!   nothing is spawned, so dropping the future stops everything.
-//! - **Timeouts (HOA-026).** Every phase is bounded by a [`Timer`](crate::timeout::Timer) on a
+//! - **Timeouts.** Every phase is bounded by a [`Timer`](crate::timeout::Timer) on a
 //!   millisecond clock: connect, TLS, response header, total, and stream idle between body
 //!   frames.
-//! - **Response size (HOA-029).** A declared `Content-Length` over the limit is refused before
+//! - **Response size.** A declared `Content-Length` over the limit is refused before
 //!   the body is read, and a body is refused as soon as its bytes pass the limit. The rest is
 //!   never buffered.
-//! - **Certainty (RFC-0011).** A failure before the request reaches hyper is `NotTransmitted`;
+//! - **Certainty.** A failure before the request reaches hyper is `NotTransmitted`;
 //!   any later failure is `Unknown`, because bytes may have been written.
 
 use alloc::string::String;
@@ -61,12 +61,12 @@ pub struct Outgoing<'a> {
     pub content_type: Option<&'static str>,
     /// Credentials for the `Authorization` header, if any.
     pub credentials: Option<&'a Credentials>,
-    /// Further headers, each sent as given, such as `A2A-Version` (RFC-0007). A name or value
+    /// Further headers, each sent as given, such as `A2A-Version`. A name or value
     /// HTTP refuses fails the exchange as `InvalidTarget` before anything is sent.
     pub headers: &'a [(&'static str, &'a str)],
 }
 
-/// Bounds for one exchange. Timeouts are in milliseconds. None has a default (RFC-0012).
+/// Bounds for one exchange. Timeouts are in milliseconds. None has a default.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Limits {
     /// The five timeout classes.
@@ -150,7 +150,7 @@ impl Connector {
     }
 
     /// No socket: every exchange writes its request into memory and reads `response`, one
-    /// complete recorded HTTP/1.1 response, whatever the target (RFC-0019, HOA-049). For
+    /// complete recorded HTTP/1.1 response, whatever the target. For
     /// local-overhead benchmarks and tests; feature `recorded`.
     #[cfg(feature = "recorded")]
     #[must_use]

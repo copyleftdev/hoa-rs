@@ -1,4 +1,4 @@
-//! Differential oracle for `tools/rust_diff.py` (HOA-011, HOA-015).
+//! Differential oracle for the differential tests.
 //!
 //! Reads one hex-encoded document per line and writes one line per document: `reject CODE`,
 //! or `accept CANONICAL`. CANONICAL is Python's `json.dumps(..., ensure_ascii=True,

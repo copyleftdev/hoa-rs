@@ -1,4 +1,4 @@
-//! Observability carries no payload (RFC-0021, HOA-053). A capture subscriber records every
+//! Observability carries no payload. A capture subscriber records every
 //! event and span field while exchanges run against a local server, then searches the record
 //! for seeded text placed in the request's state and instructions, the credentials and the
 //! response body.

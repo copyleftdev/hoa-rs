@@ -1,13 +1,13 @@
-//! A2A 1.0 client operations over the HOA transport (RFC-0007, RFC-0008).
+//! A2A 1.0 client operations over the HOA transport.
 //!
 //! [`version`] picks the interface a call uses from the Agent Card and holds the version HOA
 //! sends. [`A2aClient::send`] posts one JSON-RPC request with `A2A-Version: 1.0` and returns the
-//! response body, or an [`A2aError`] mapped by RFC-0013; it never resends, with another version
-//! or without the header (HOA-019). [`feed`] turns a streaming response into deliveries, every
-//! event in the order received (HOA-024). [`A2aClient::call`] and [`A2aClient::stream`] run
-//! any operation of the table by name, validating params before sending and the reply after
-//! (HOA-020). [`card`] verifies Agent Card signatures, reporting `verified`, never trusted
-//! (HOA-051).
+//! response body, or an [`A2aError`] mapped through the error map; it never resends, with another version
+//! or without the header. [`feed`] turns a streaming response into deliveries, every
+//! event in the order received. [`A2aClient::call`] and [`A2aClient::stream`] run
+//! any operation of the table by name, validating params before sending and the reply after.
+//! [`card`] verifies Agent Card signatures, reporting `verified`, never trusted.
+//!
 //!
 //! # Example
 //!
@@ -165,7 +165,7 @@ impl A2aClient {
     /// Posts one JSON-RPC request, exactly as given, with `A2A-Version: 1.0`.
     ///
     /// # Errors
-    /// A transport failure, an HTTP error status, or a JSON-RPC error (RFC-0013): a
+    /// A transport failure, an HTTP error status, or a JSON-RPC error: a
     /// `VersionNotSupportedError` is `UnsupportedVersion`. Nothing is ever resent.
     pub async fn send(&self, request: &[u8]) -> Result<Box<[u8]>, A2aError> {
         let headers = [(version::VERSION_HEADER, version::VERSION)];

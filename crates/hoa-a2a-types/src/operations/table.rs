@@ -1,5 +1,5 @@
-//! Derived from the pinned `a2a.proto` service and `specs/a2a/operations.toml` by
-//! `tools/a2a_schema.py`. Do not edit; run `make fixtures`.
+//! Derived from the pinned `a2a.proto` service and the pinned A2A clauses by
+//! the development tooling. Do not edit.
 
 use super::{Capability, Operation, Reply};
 

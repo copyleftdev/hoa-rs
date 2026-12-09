@@ -1,20 +1,20 @@
-//! `InferenceServiceAdapter` (RFC-0014): an `hoa-a2a-server` handler that runs a consumer's
+//! `InferenceServiceAdapter`: an `hoa-a2a-server` handler that runs a consumer's
 //! inference envelope on Jev and answers with the result artifact.
 //!
 //! The adapter keeps no tasks: each `SendMessage` (or `SendStreamingMessage`) is answered once,
 //! and every other operation is `UnsupportedOperation`.
-//! - **No envelope.** It answers with an agent `Message` saying so, and makes no Jev call
-//!   (HOA-037): it never builds a request from the consumer's text.
+//! - **No envelope.** It answers with an agent `Message` saying so, and makes no Jev call:
+//!   it never builds a request from the consumer's text.
 //! - **An envelope.** It calls Jev once and answers with a `Task`. The task is
 //!   `TASK_STATE_COMPLETED` when Jev answered, `TASK_STATE_FAILED` when it did not, and carries
-//!   the result artifact either way (HOA-038).
+//!   the result artifact either way.
 //! - **A refused envelope** (`UnsupportedVersion`, a second envelope, a broken shape) is
 //!   `InvalidParams`: the request is malformed for this agent, and the A2A error for a
 //!   protocol version (`VersionNotSupported`) is not about envelopes.
 //! - **A message for an existing task** is `TaskNotFound`, since the adapter keeps none.
 //!
 //! Dropping the handler's future drops the Jev call, which is cancellation-safe at every await
-//! point (`tools/cancel_check.py`), so local cancellation propagates as far as the binding
+//! point, so local cancellation propagates as far as the binding
 //! allows.
 
 use alloc::format;

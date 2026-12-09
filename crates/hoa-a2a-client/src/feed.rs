@@ -1,10 +1,10 @@
-//! The event feed of a streaming call (RFC-0008, HOA-024).
+//! The event feed of a streaming call.
 //!
 //! Every SSE event reaches the consumer, in the order received, never merged or dropped. A2A
 //! events carry no sequence number (§3.1.2), so a duplicate is detectable only as data identical
 //! to an earlier event's, and an out-of-order event only as a break of the stream rules. Each
 //! [`Delivery`] reports both, and the feed never acts on them. Equals
-//! `tools/ref/a2a_client.py` `Feed`, held by `tools/a2a_diff.py`.
+//! the reference model, held by the differential tests.
 
 use alloc::boxed::Box;
 use alloc::collections::BTreeMap;
@@ -18,7 +18,7 @@ use hoa_codec::sse::{Event, SseDecoder, SseLimits, StreamError};
 use hoa_core::ResourceLimits;
 use hoa_core::json::{self, Object, Value};
 
-/// Bounds for one feed. None has a default (RFC-0012).
+/// Bounds for one feed. None has a default.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct FeedLimits {
     /// SSE framing bounds.
@@ -86,7 +86,7 @@ pub struct EventFeed {
     decoder: SseDecoder,
     limits: FeedLimits,
     /// Each distinct event's data and the index of its first delivery. An ordered map, so finding
-    /// an earlier identical event costs O(log n) comparisons, not one per earlier event (#71).
+    /// an earlier identical event costs O(log n) comparisons, not one per earlier event.
     seen: BTreeMap<Box<str>, usize>,
     /// Events delivered so far.
     delivered: usize,

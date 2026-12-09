@@ -1,6 +1,6 @@
-//! A2A 1.0 objects, validation and the task lifecycle validator, built from the pinned specification (RFC-0007, RFC-0008).
+//! A2A 1.0 objects, validation and the task lifecycle validator, built from the pinned specification.
 //!
-//! HOA speaks A2A 1.0 only (OQ-05, default). [`lifecycle`] holds the task states and the
+//! HOA speaks A2A 1.0 only (default). [`lifecycle`] holds the task states and the
 //! transition validator; [`stream`] checks the shape of a task stream as it arrives; [`schema`]
 //! is the wire schema derived from the pinned proto, and [`wire`] validates objects against it
 //! and encodes them back unchanged. [`operations`] maps every RPC to its method, route and gate; [`signing`] is what an Agent

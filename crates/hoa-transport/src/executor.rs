@@ -1,11 +1,11 @@
-//! The executor core (RFC-0011, RFC-0012, RFC-0013): permits, the bounded queue, attempts,
+//! The executor core: permits, the bounded queue, attempts,
 //! certainty from evidence, deadlines, cancellation and the retry classifier.
 //!
 //! It is a deterministic state machine. Time is a tick the caller passes in, and the network is a
 //! [`Peer`] the caller supplies, so the same code runs under the seeded simulator and, from the
 //! transport slice on, over a real connection. Every observable step is written to a [`Sink`].
 //!
-//! Order per request (RFC-0012): acquire a permit, then allocate, then transmit.
+//! Order per request: acquire a permit, then allocate, then transmit.
 
 use alloc::collections::VecDeque;
 use alloc::vec::Vec;
@@ -30,7 +30,7 @@ impl RequestId {
     }
 }
 
-/// Executor bounds. No bound has an invented default: the consumer sets each (RFC-0012, OQ-09).
+/// Executor bounds. No bound has an invented default: the consumer sets each.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Config {
     /// Requests holding a permit at once.
@@ -59,7 +59,7 @@ pub enum Outcome {
     Ok,
     /// An error that was not, or could no longer be, resent.
     Error,
-    /// The consumer stopped waiting. This is local cancellation only (RFC-0011).
+    /// The consumer stopped waiting. This is local cancellation only.
     Cancelled,
     /// The deadline passed.
     DeadlineExceeded,
@@ -122,7 +122,7 @@ pub enum Event {
         outcome: Outcome,
         /// What the last attempt proved.
         certainty: ExecutionCertainty,
-        /// For `Cancelled` only: how far the cancellation is proven to reach (HOA-031).
+        /// For `Cancelled` only: how far the cancellation is proven to reach.
         cancel: Option<CancelOutcome>,
     },
     /// The permit was returned.

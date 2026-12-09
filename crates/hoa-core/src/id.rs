@@ -1,4 +1,4 @@
-//! Typed identifiers (RFC-0005). Non-empty, held exactly as given.
+//! Typed identifiers. Non-empty, held exactly as given.
 
 use core::fmt;
 

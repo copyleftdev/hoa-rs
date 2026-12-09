@@ -1,9 +1,9 @@
-//! Lifecycle oracle for `tools/a2a_diff.py` (RFC-0008). One answer line per input line:
+//! Lifecycle oracle for the differential tests. One answer line per input line:
 //! - `clauses` → `ID DIAGNOSTIC` pairs joined by ` | `;
 //! - `transition CURRENT PROPOSED` → `ok`, the clause's diagnostic, or `unknown_state`;
 //! - `stream TOKEN...` with tokens `M`, `A`, `T:STATE`, `U:STATE` → the outcome name, the
 //!   clause's diagnostic, or `unknown_state`;
-//! - `wire MESSAGE JSON` → `ok ENCODED` or `refused CODE PATH` (HOA-018).
+//! - `wire MESSAGE JSON` → `ok ENCODED` or `refused CODE PATH`.
 
 use std::io::{self, BufRead, Write};
 

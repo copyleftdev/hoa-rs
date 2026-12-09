@@ -1,4 +1,4 @@
-//! Every operation of the table, end to end (HOA-020): `hoa-a2a-client` over HTTP/1.1 to a local
+//! Every operation of the table, end to end: `hoa-a2a-client` over HTTP/1.1 to a local
 //! server that hands each request to `hoa_a2a_server::dispatch`.
 
 #[cfg(test)]

@@ -1,8 +1,8 @@
-//! The adapters (RFC-0014): `InferenceServiceAdapter` behind `hoa_a2a_server::dispatch`, and
+//! The adapters: `InferenceServiceAdapter` behind `hoa_a2a_server::dispatch`, and
 //! `InferenceClientAdapter` calling it over HTTP, with a local Jev server that counts the
 //! calls it gets.
 //!
-//! HOA-037: for every message fixture, the number of Jev calls is one when the reference finds
+//! for every message fixture, the number of Jev calls is one when the reference finds
 //! an envelope and zero otherwise; a message without an envelope is answered without a call.
 
 #[cfg(test)]
@@ -28,7 +28,7 @@ mod adapter {
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
     use tokio::net::{TcpListener, TcpStream};
 
-    /// A valid Jev answer to the PRD envelope's request (`classification`, options a and b).
+    /// A valid Jev answer to the example envelope's request (`classification`, options a and b).
     const ANSWER: &str = r#"{"model":"jev-1.14.0","answers":{"classification":{"type":"choice","choice":"a","confidence":0.6,"probabilities":{"a":0.6,"b":0.4}}},"usage":{"input_tokens":9,"output_tokens":1}}"#;
     const CAPS: Capabilities = Capabilities {
         streaming: true,

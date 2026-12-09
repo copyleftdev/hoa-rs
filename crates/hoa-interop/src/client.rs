@@ -1,4 +1,4 @@
-//! `InferenceClientAdapter` (RFC-0014): sends a Jev request to an A2A agent inside an
+//! `InferenceClientAdapter`: sends a Jev request to an A2A agent inside an
 //! inference envelope, and reads the result artifact out of the reply.
 //!
 //! The request is validated first, as `JevClient::infer` does, so a refused request is never

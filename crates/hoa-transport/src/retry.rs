@@ -1,4 +1,4 @@
-//! The retry classifier (RFC-0013, HOA-036). It never resends an operation whose certainty is
+//! The retry classifier. It never resends an operation whose certainty is
 //! `Unknown` unless the operation is idempotent upstream or the consumer opted in by policy.
 
 use hoa_core::ExecutionCertainty;
@@ -54,7 +54,7 @@ impl Operation {
         Self::GetExtendedAgentCard,
     ];
 
-    /// The name used in `specs/a2a/operations.toml` and the reference (`jev.` for Jev).
+    /// The name used in the pinned A2A clauses and the reference (`jev.` for Jev).
     #[must_use]
     pub const fn name(self) -> &'static str {
         match self {
@@ -108,7 +108,7 @@ impl Operation {
 }
 
 /// The operations the consumer explicitly allows to be resent when their certainty is `Unknown`.
-/// Empty by default: HOA never resends a billed inference on its own (F-10).
+/// Empty by default: HOA never resends a billed inference on its own.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct ResendPolicy(u16);
 

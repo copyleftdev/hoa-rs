@@ -30,12 +30,12 @@ hoa-codec = { workspace = true, optional = true }
 hoa-transport = { workspace = true, optional = true }
 hoa-interop = { workspace = true, optional = true }
 
-# RFC-0002 feature matrix. No default features: the consumer names what it links.
-# A feature of one family never compiles a crate of the other (HOA-004); only `interop` joins them.
+# The feature matrix. No default features: the consumer names what it links.
+# A feature of one family never compiles a crate of the other; only `interop` joins them.
 [features]
 default = []
 # `jev` and `a2a-client` expose hoa-transport, which their clients already link, so a consumer
-# can name the credentials, limits and targets a client is built from (#68).
+# can name the credentials, limits and targets a client is built from.
 jev = ["dep:hoa-core", "dep:hoa-jev-types", "dep:hoa-jev-client", "dep:hoa-transport"]
 a2a = ["dep:hoa-core", "dep:hoa-a2a-types"]
 a2a-client = ["a2a", "dep:hoa-a2a-client", "dep:hoa-transport"]
@@ -47,7 +47,7 @@ grpc = ["dep:hoa-transport"]
 interop = ["jev", "a2a", "dep:hoa-interop"]
 tracing = ["dep:hoa-transport", "hoa-transport/tracing"]
 # `hoa::transport::Connector::recorded`: one recorded response and no socket, to measure or test
-# code without waiting on a model (RFC-0019).
+# code without waiting on a model.
 recorded = ["dep:hoa-transport", "hoa-transport/recorded"]
 simd-json = ["dep:hoa-codec"]
 experimental-box = ["jev", "hoa-jev-types/experimental-box"]

@@ -1,4 +1,4 @@
-//! The HTTP/1.1 adapter against a local server (RFC-0009, RFC-0010, RFC-0020). Server and
+//! The HTTP/1.1 adapter against a local server. Server and
 //! client run joined in one task; nothing is spawned.
 
 #[cfg(test)]

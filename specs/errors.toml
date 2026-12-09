@@ -1,4 +1,4 @@
-# Error map (RFC-0013, HOA-035). Every upstream error maps to one HOA kind, keeps its raw code,
+# Error map. Every upstream error maps to one HOA kind, keeps its raw code,
 # and states the certainty it proves and whether the retry classifier may resend.
 # retry: never | eligible (always allowed) | policy (only with an explicit consumer policy).
 schema = "hoa/v1/errors"
@@ -205,7 +205,7 @@ http = 402
 kind = "Remote"
 certainty = "RemoteRejected"
 retry = "never"
-cite = "not in api/errors; observed 2026-12-05 as billing_error (F-08)"
+cite = "not in api/errors; observed 2026-12-05 as billing_error"
 
 [[error]]
 source = "jev"

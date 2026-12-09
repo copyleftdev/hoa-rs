@@ -1,5 +1,5 @@
-//! The Rust simulator (RFC-0016, HOA-042) for `tools/sim_diff.py`. It drives the production
-//! executor with the reference model's seeded workload and faults (`tools/ref/sim.py`).
+//! The Rust simulator for the differential tests. It drives the production
+//! executor with the reference model's seeded workload and faults.
 //!
 //! Reads lines of `REQUESTS HORIZON DEADLINE MAX_INFLIGHT MAX_QUEUED MAX_ATTEMPTS JUMP_ONE_IN
 //! MAX_JUMP POLICY FIRST COUNT`, where POLICY is a comma-separated list of operation names (or `-`). Writes one line per
@@ -17,7 +17,7 @@ use hoa_transport::retry::{Operation, ResendPolicy};
 
 const MASK: u64 = u64::MAX;
 
-/// SplitMix64, as `tools/ref/prng.py` defines it.
+/// SplitMix64, as the reference model defines it.
 struct SplitMix64(u64);
 
 impl SplitMix64 {

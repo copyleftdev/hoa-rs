@@ -1,4 +1,4 @@
-//! The connection pool's bookkeeping (RFC-0009, HOA-025). A connection is reused only for the
+//! The connection pool's bookkeeping. A connection is reused only for the
 //! same scheme, host, port, TLS configuration and credential scope.
 //!
 //! Like the executor it is a deterministic state machine: the caller passes the tick, opens the
@@ -57,7 +57,7 @@ impl PoolKey {
     }
 }
 
-/// Pool bounds. None has a default (RFC-0012, OQ-09).
+/// Pool bounds. None has a default.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct PoolConfig {
     /// Open connections per key.

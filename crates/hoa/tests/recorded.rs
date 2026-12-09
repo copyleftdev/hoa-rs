@@ -1,4 +1,4 @@
-//! The facade's `recorded` feature reaches `Connector::recorded` through `hoa::transport` (#99).
+//! The facade's `recorded` feature reaches `Connector::recorded` through `hoa::transport`.
 #![cfg(feature = "recorded")]
 
 use std::sync::Arc;

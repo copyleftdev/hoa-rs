@@ -1,13 +1,13 @@
-//! Incremental, bounded SSE decoding (RFC-0010; HOA-027, HOA-028).
+//! Incremental, bounded SSE decoding.
 //!
-//! Works on bytes and equals `tools/ref/sse.py` `Decoder` for every split of the same bytes:
+//! Works on bytes and equals the reference model for every split of the same bytes:
 //!
 //! - lines end in CRLF, LF or CR; a CR that ends a chunk is held until the next byte shows
 //!   whether LF follows;
 //! - `data` lines join with LF; a blank line dispatches an event if any `data` line was seen;
 //!   comments and other fields are ignored;
 //! - UTF-8 is validated per event, so a split inside a multi-byte sequence changes nothing;
-//! - one leading UTF-8 BOM is dropped, even split across chunks (F-16); an empty chunk changes
+//! - one leading UTF-8 BOM is dropped, even split across chunks; an empty chunk changes
 //!   nothing.
 //!
 //! An event past `max_event_bytes`, or a partial line past `max_stream_buffer_bytes` once a

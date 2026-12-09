@@ -1,5 +1,5 @@
 //! A connection with no socket: it accepts whatever is written and answers with one recorded
-//! response (RFC-0019, HOA-049). Local-overhead benchmarks and tests run the whole client
+//! response. Local-overhead benchmarks and tests run the whole client
 //! stack over it, so a figure never includes network time.
 
 use alloc::sync::Arc;

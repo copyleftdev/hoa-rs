@@ -1,4 +1,4 @@
-//! `Connector::recorded` (RFC-0019, HOA-049): the whole exchange with no socket.
+//! `Connector::recorded`: the whole exchange with no socket.
 
 #[cfg(test)]
 mod recorded {

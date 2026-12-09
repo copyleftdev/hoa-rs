@@ -1,11 +1,11 @@
-//! Bounded, incremental decoding and encoding: the SSE decoder and payload types (RFC-0004,
-//! RFC-0010). Whole-document strict JSON is `hoa_core::json`, since both type crates need it
-//! (RFC-0002).
+//! Bounded, incremental decoding and encoding: the SSE decoder and payload types.
+//! Whole-document strict JSON is `hoa_core::json`, since both type crates need it.
+//!
 //!
 //! # Example
 //!
 //! The SSE decoder yields the same events however the bytes are split, and refuses what exceeds
-//! its bounds instead of growing. HOA ships no default bounds (OQ-09); these are for the example.
+//! its bounds instead of growing. HOA ships no default bounds; these are for the example.
 //!
 //! ```
 //! use hoa_codec::sse::{SseDecoder, SseLimits};

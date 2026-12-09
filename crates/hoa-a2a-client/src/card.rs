@@ -1,4 +1,4 @@
-//! Agent Card signature verification (A2A §8.4.3, RFC 7515, RFC 7518, RFC 8037; HOA-051).
+//! Agent Card signature verification (A2A §8.4.3, RFC 7515, RFC 7518, RFC 8037).
 //!
 //! [`verify`] checks every signature of a validated `AgentCard` against keys the caller
 //! supplies, and reports one [`Outcome`] per signature, the first that applies, in this order:
@@ -9,7 +9,7 @@
 //! [`Outcome::Verified`] means the signature checks out under a key the caller gave. It never
 //! means trusted: whether that key belongs to the agent, and is neither expired nor revoked, is
 //! the caller's to decide (§8.4.3). HOA fetches no key; `jku` is not followed. Equals
-//! `tools/ref/a2a_sign.py` `verify`, whose signature checks run on OpenSSL.
+//! the reference model, whose signature checks run on OpenSSL.
 
 use alloc::vec::Vec;
 
