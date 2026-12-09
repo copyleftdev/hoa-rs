@@ -61,6 +61,22 @@ cargo run -p hoa-interop --example countinghouse -- --live KEY_FILE /etc/ssl/cer
 
 The agents share one process, so their A2A messages go through the server's JSON-RPC dispatch rather than over HTTP.
 
+## Example: Apothecary
+
+[Apothecary](crates/hoa-interop/examples/apothecary) is a pharmacy network across three regions, and it goes further into A2A than Countinghouse:
+
+- Each regional pharmacy signs its Agent Card. The router checks every card against the keys it trusts, and refuses an impostor that claims to be one of them.
+- A triage agent asks Jev four typed questions about each prescription in one request: is it complete, how must it be handled, how urgent is it, and is there an interaction or dosing concern a pharmacist should review.
+- The router follows the network's rules. Controlled medicines go only where a region is licensed, and cold-chain orders only where there is capacity. A region that keeps its patient records in the region never has an order sent elsewhere; any other order can be rerouted, without the patient's name.
+- An order Jev flags waits in `INPUT_REQUIRED` until a pharmacist answers on the same task. The order is then either rejected, or released and filled.
+- Every fill streams its steps, and the router checks the stream against A2A's rules as it reads it.
+
+The patients, regions, rules and clinical notes are made up, and nothing in the example is medical advice. Jev only raises flags; the pharmacist decides. The pharmacist's decisions are written into the example so each run repeats.
+
+```sh
+cargo run -p hoa-interop --example apothecary -- --recorded
+```
+
 ## Status
 
 hoa is pre-1.0. Until 1.0, a breaking change takes a minor version bump, and a SemVer check refuses a release that breaks the API without one.

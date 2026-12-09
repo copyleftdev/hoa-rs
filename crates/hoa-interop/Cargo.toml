@@ -31,12 +31,19 @@ hoa-a2a-server = { workspace = true }
 hoa-codec = { workspace = true }
 hoa-transport = { workspace = true, features = ["http1", "recorded"] }
 rustls = { workspace = true }
+aws-lc-rs = { workspace = true }
 tokio = { workspace = true, features = ["macros"] }
 
 # Countinghouse: an accounts-payable desk of agents on Jev and A2A. `--recorded` replays a live
 # Jev response; `cargo test` runs it that way.
 [[example]]
 name = "countinghouse"
+test = true
+
+# Apothecary: a pharmacy network across three regions, with signed Agent Cards, pharmacist
+# review through INPUT_REQUIRED and streamed fills. `cargo test` runs it recorded.
+[[example]]
+name = "apothecary"
 test = true
 
 [lints]

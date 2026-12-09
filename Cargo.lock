@@ -172,6 +172,7 @@ dependencies = [
 name = "hoa-interop"
 version = "0.1.2"
 dependencies = [
+ "aws-lc-rs",
  "hoa-a2a-client",
  "hoa-a2a-server",
  "hoa-a2a-types",
