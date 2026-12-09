@@ -34,3 +34,7 @@ hoa = { version = "0.1", features = ["jev"] }
 ## Optional
 
 - [Site](https://copyleftdev.github.io/hoa-rs/): the architecture drawn tier by tier
+
+## Example
+
+- Countinghouse (crates/hoa-interop/examples/countinghouse in hoa-rs): an accounts-payable desk of agents. A clerk sends invoices to an auditor agent over A2A; the auditor asks Jev a Noul, a Choice and a Score per invoice in one call; a controller decides with its own rules; a treasurer agent answers with a payment run. `--recorded` replays a live Jev response with no key or network; `--live` calls Jev.
