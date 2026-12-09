@@ -1,0 +1,35 @@
+{
+ "name": "empty-request-id",
+ "message": {
+  "messageId": "m-empty-request-id",
+  "role": "ROLE_USER",
+  "parts": [
+   {
+    "data": {
+     "schema": "urn:hoa:jev:inference-request:1",
+     "request_id": "",
+     "payload": {
+      "model": "jev-latest",
+      "state": {
+       "value": "Example input"
+      },
+      "questions": {
+       "classification": {
+        "type": "choice",
+        "instructions": "Classify the input",
+        "criteria": {
+         "a": "Category A",
+         "b": "Category B"
+        }
+       }
+      }
+     }
+    },
+    "mediaType": "application/json"
+   }
+  ]
+ },
+ "expect": {
+  "refused": "Validation"
+ }
+}

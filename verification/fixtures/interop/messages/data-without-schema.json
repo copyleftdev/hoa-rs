@@ -1,0 +1,16 @@
+{
+ "name": "data-without-schema",
+ "message": {
+  "messageId": "m-data-without-schema",
+  "role": "ROLE_USER",
+  "parts": [
+   {
+    "data": {
+     "value": "Example input"
+    },
+    "mediaType": "application/json"
+   }
+  ]
+ },
+ "expect": "none"
+}

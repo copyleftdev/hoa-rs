@@ -1,0 +1,8 @@
+{
+ "name": "choice-one-option",
+ "request_hex": "7b226d6f64656c223a20226a65762d6c6174657374222c20227374617465223a20224920776173206368617267656420747769636520666f72206d7920737562736372697074696f6e2074686973206d6f6e74682e20506c6561736520726566756e6420746865206578747261206368617267652e222c20227175657374696f6e73223a207b226f6e6c79223a207b2274797065223a202263686f696365222c20226372697465726961223a207b2261223a2022746865206f6e6c79206f7074696f6e227d7d7d7d",
+ "status": 200,
+ "body": "{\"model\": \"jev-1.14.0\", \"answers\": {\"only\": {\"type\": \"choice\", \"choice\": \"a\", \"confidence\": 1.0, \"probabilities\": {\"a\": 1.0}}}, \"usage\": {\"input_tokens\": 120, \"output_tokens\": 12}}",
+ "retry_after": null,
+ "artifact": "{\"artifactId\":\"req-choice-one-option\",\"name\":\"jev-inference-result\",\"parts\":[{\"data\":{\"schema\":\"urn:hoa:jev:inference-result:1\",\"request_id\":\"req-choice-one-option\",\"requested_model\":\"jev-latest\",\"response\":{\"model\":\"jev-1.14.0\",\"answers\":{\"only\":{\"type\":\"choice\",\"choice\":\"a\",\"confidence\":1.0,\"probabilities\":{\"a\":1.0}}},\"usage\":{\"input_tokens\":120,\"output_tokens\":12}}},\"mediaType\":\"application/json\"}]}"
+}

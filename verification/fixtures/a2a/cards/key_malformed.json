@@ -1,0 +1,48 @@
+{
+ "name": "key_malformed",
+ "card": "{\n  \"version\": \"1.2.0\",\n  \"name\": \"Fixture Agent\",\n  \"description\": \"\",\n  \"supported_interfaces\": [\n    {\"url\": \"https://agent.test/a2a\", \"protocolBinding\": \"JSONRPC\", \"protocolVersion\": \"1.0\", \"tenant\": \"\"}\n  ],\n  \"signatures\": [{\"protected\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpPU0UiLCJraWQiOiJiYWQtZWMifQ\", \"signature\": \"0oINPxGRyL73dWWkVSoxz528vUBcDyu-gowJ6rfgA5PLbzXuEpoEocZx23CkCxHesnIUwPhbob4kV4OmYMq_hA\"}],\n  \"capabilities\": {\"streaming\": false, \"extensions\": [\n    {\"uri\": \"urn:hoa:fixture\", \"required\": false, \"params\": {\"z\": 0, \"a\": [1.50, 2e3]}}\n  ]},\n  \"defaultInputModes\": [\"text/plain\"],\n  \"defaultOutputModes\": [],\n  \"skills\": [{\"id\": \"s1\", \"name\": \"Echo\", \"description\": \"echo\", \"tags\": [], \"examples\": []}],\n  \"iconUrl\": \"\",\n  \"x-vendor\": {\"b\": 1, \"a\": \"café\"}\n}",
+ "keys": [
+  {
+   "kty": "OKP",
+   "crv": "Ed25519",
+   "kid": "ed-1",
+   "x": "TqXwOvAxphNQtFRIknRWKyolFmwYvJv26-AuWcrKcXg"
+  },
+  {
+   "kty": "EC",
+   "crv": "P-256",
+   "kid": "es256-1",
+   "x": "y7QZ4aQSo1X2V6HDjR3gw1WeI3eIldPBGchosiuXOQE",
+   "y": "ea9a-sZf9qNqCXavSBg8WubyZRHEq_c9ms--Yi2cuVk"
+  },
+  {
+   "kty": "EC",
+   "crv": "P-384",
+   "kid": "es384-1",
+   "x": "i2FABUFnrQIP0fzzeFwrJh7wiCQexSYvJBzg5wPQjNJzYLHy2IqJWfuG-gWb6BE6",
+   "y": "-dYPe0wa4OzlVYDcVECPYZ1X6doF3W95yMajVmoFwkY6VBe9Fi09EFyvKOQTIoyf"
+  },
+  {
+   "kty": "RSA",
+   "kid": "rs256-1",
+   "n": "nelvkDo-fUOINkFlt-WgRyrHqWY_qEg_Hgyqi-x3lypCDA0bSSxHbS31Wdx8t48w8Jjlh8SXxt_4Z9Ld_aqtRSAm9gFm0ATkGkj4R19wMiz-wfNLH9qW3GJNsm2cRgzRa4Vy-rwWMXp33DNAshkXIhZHGr362P6gnsGVQVZNDXbqVs-rKVSav91JtgPxFHNzbWnV5KhXQh62cHNFvHVhTrpdZ3JHI77J44UNdrdZ2OdCq1v75FiB8yJbfsD1gb5UwSkwHdGqKDFvGAqZUVwFertGqGQqegCkmKC8Nt2u1QuwjVjPOq5zxVfVIVuXfbIDLwQoMpmm3sgliBQMiOvm0Q",
+   "e": "AQAB"
+  },
+  {
+   "kty": "RSA",
+   "kid": "rs-weak",
+   "n": "6yFDKCuE_xZF3R8LHr-PsoOoYJVkOfJzVJsrOeSpIZRJ0dI1O1WrZ6yd8j1kl7gBqF1vnSczgDVaMH6Uld5Ly-sMzzcP_Elsh3L2dNibrvryAqL_YAf8e5Oi4Bco9JSQ_igUaVBxUETd9xlyUykVB7wFaFhxPMAm0v7VTP8DeM8",
+   "e": "AQAB"
+  },
+  {
+   "kty": "EC",
+   "crv": "P-256",
+   "kid": "bad-ec",
+   "x": "AAAA",
+   "y": "ea9a-sZf9qNqCXavSBg8WubyZRHEq_c9ms--Yi2cuVk"
+  }
+ ],
+ "expect": [
+  "key_malformed"
+ ]
+}

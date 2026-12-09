@@ -1,0 +1,36 @@
+# Jev System One request and response limits, restated from the pinned contract (RFC-0005,
+# RFC-0006). Pointers are into the pinned OpenAPI (pin jev-openapi) unless another pin is named.
+schema = "hoa/v1/jev-contract"
+pin = "jev-openapi"
+
+[limits]
+choice_criteria_min = 1      # ChoiceQuestion.criteria minProperties
+choice_criteria_max = 255    # ChoiceQuestion.criteria maxProperties
+score_criteria_min = 1       # ScoreQuestion.criteria minItems
+score_criteria_max = 10      # ScoreQuestion.criteria maxItems
+questions_min = 1            # SystemOneRequest.questions minProperties
+nesting_max = 64             # pin jev-api-errors: request rules, per state/instructions/criteria
+body_bytes_max = 33554432    # pin jev-api-errors: "At most 32 MiB" (413 above it)
+zstd_window_bytes_max = 8388608  # pin jev-api-errors: compression
+
+[context]                    # pin jev-models; model limits, reported not enforced (no tokenizer)
+per_request_tokens = "64k"
+per_question_tokens = "32k"
+long_context_tokens = "262k"
+
+[headers]
+images = "TypeSafe-Danger-Zone-Images"           # required for assets and box questions
+long_context = "TypeSafe-Danger-Zone-Long-Context"
+
+[answer]
+noul_required = ["type", "noul"]
+choice_required = ["type", "choice", "confidence", "probabilities"]
+score_required = ["type", "score", "confidence", "legend", "probabilities"]
+box_required = ["type", "box", "confidence"]     # confidence may be null
+response_required = ["model", "answers", "usage"]
+usage_required = ["input_tokens", "output_tokens"]
+sum_rule = "values sum to approximately 1; no tolerance given; HOA checks no sum (RFC-0006)"
+
+[models]                     # pin jev-models
+aliases = ["jev-latest", "jev-preview"]
+versions = ["jev-1.14.0", "jev-1.13.0"]

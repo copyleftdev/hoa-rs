@@ -1,0 +1,10 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-box-disabled",
+ "error": {
+  "kind": "Validation",
+  "certainty": "NotTransmitted",
+  "refusal": "experimental_disabled",
+  "body": ""
+ }
+}

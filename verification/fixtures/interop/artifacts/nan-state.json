@@ -1,0 +1,8 @@
+{
+ "name": "nan-state",
+ "request_hex": "7b226d6f64656c223a226a65762d6c6174657374222c227374617465223a7b2278223a4e614e7d2c227175657374696f6e73223a7b2271223a7b2274797065223a226e6f756c227d7d7d",
+ "status": null,
+ "body": "",
+ "retry_after": null,
+ "artifact": "{\"artifactId\":\"req-nan-state\",\"name\":\"jev-inference-result\",\"parts\":[{\"data\":{\"schema\":\"urn:hoa:jev:inference-result:1\",\"request_id\":\"req-nan-state\",\"error\":{\"kind\":\"Validation\",\"certainty\":\"NotTransmitted\",\"refusal\":\"non_finite_number\",\"body\":\"\"}},\"mediaType\":\"application/json\"}]}"
+}

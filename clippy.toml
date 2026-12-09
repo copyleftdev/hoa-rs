@@ -1,0 +1,24 @@
+# Thresholds for the workspace lint wall (RFC-0001). 70 lines is the Power of Ten function limit
+# [P] (Holzmann, "The Power of Ten", rule 4); the other values are clippy's own defaults.
+too-many-lines-threshold = 70
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-print-in-tests = true
+
+disallowed-methods = [
+    { path = "std::time::SystemTime::now", reason = "RFC-0016: time comes through the replaceable clock, so simulation stays deterministic" },
+    { path = "std::time::Instant::now", reason = "RFC-0016: time comes through the replaceable clock, so simulation stays deterministic" },
+    { path = "std::thread::spawn", reason = "HOA-001: no work the consumer does not own" },
+    { path = "tokio::spawn", reason = "HOA-001: no work the consumer does not own; drive futures inside the caller's" },
+    { path = "tokio::task::spawn", reason = "HOA-001: no work the consumer does not own" },
+    { path = "tokio::task::spawn_blocking", reason = "HOA-001: no work the consumer does not own" },
+    { path = "tokio::task::spawn_local", reason = "HOA-001: no work the consumer does not own" },
+    { path = "std::env::var", reason = "configuration is passed by the consumer, never read from the environment" },
+    { path = "std::process::Command::new", reason = "no subprocesses in a library" },
+]
+disallowed-types = [
+    { path = "std::collections::HashMap", reason = "iteration order is randomized; answers and fields keep a deterministic order (BTreeMap or an ordered map)" },
+    { path = "std::collections::HashSet", reason = "iteration order is randomized; use BTreeSet" },
+]

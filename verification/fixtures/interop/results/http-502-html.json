@@ -1,0 +1,11 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-http-502-html",
+ "requested_model": "jev-latest",
+ "error": {
+  "kind": "Remote",
+  "certainty": "Unknown",
+  "status": 502,
+  "body": "PGh0bWw+YmFkIGdhdGV3YXk8L2h0bWw+"
+ }
+}

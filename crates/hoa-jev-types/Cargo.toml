@@ -1,0 +1,28 @@
+[package]
+name = "hoa-jev-types"
+description = "Jev System One questions, answers, requests and responses, validated against the pinned contract."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[package.metadata.hoa]
+family = "jev"
+kind = "types"
+
+[dependencies]
+hoa-core = { workspace = true }
+
+# RFC-0002: Box questions and image assets exist only with this feature (HOA-012).
+[features]
+experimental-box = []
+
+[[example]]
+name = "jev_oracle"
+
+[lints]
+workspace = true

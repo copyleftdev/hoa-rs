@@ -1,0 +1,16 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-http-422-identity",
+ "requested_model": "jev-latest",
+ "error": {
+  "kind": "Remote",
+  "certainty": "RemoteRejected",
+  "status": 422,
+  "model": "jev-1.14.0",
+  "usage": {
+   "input_tokens": 7,
+   "output_tokens": 0
+  },
+  "body": "eyJtb2RlbCI6Impldi0xLjE0LjAiLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjcsIm91dHB1dF90b2tlbnMiOjB9LCJlcnJvciI6IngifQ=="
+ }
+}

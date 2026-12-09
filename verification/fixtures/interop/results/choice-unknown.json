@@ -1,0 +1,17 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-choice-unknown",
+ "requested_model": "jev-latest",
+ "error": {
+  "kind": "Validation",
+  "certainty": "Unknown",
+  "status": 200,
+  "refusal": "choice_not_in_criteria",
+  "model": "jev-1.14.0",
+  "usage": {
+   "input_tokens": 120,
+   "output_tokens": 12
+  },
+  "body": "eyJtb2RlbCI6ICJqZXYtMS4xNC4wIiwgImFuc3dlcnMiOiB7InRvbmUiOiB7InR5cGUiOiAiY2hvaWNlIiwgImNob2ljZSI6ICJmdXJpb3VzIiwgImNvbmZpZGVuY2UiOiAwLjcsICJwcm9iYWJpbGl0aWVzIjogeyJhbmdyeSI6IDAuMTUsICJjYWxtIjogMC44LCAiZXhjaXRlZCI6IDAuMDV9fX0sICJ1c2FnZSI6IHsiaW5wdXRfdG9rZW5zIjogMTIwLCAib3V0cHV0X3Rva2VucyI6IDEyfX0="
+ }
+}

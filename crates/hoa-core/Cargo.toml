@@ -1,0 +1,26 @@
+[package]
+name = "hoa-core"
+description = "Bounded primitives shared by every HOA crate: probabilities, confidences, identifiers, resource limits, execution certainty and error kinds."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[package.metadata.hoa]
+family = "shared"
+kind = "types"
+
+[dev-dependencies]
+stats_alloc = { workspace = true }
+
+# HOA-008: runs without libtest, so no harness thread allocates during a measurement.
+[[test]]
+name = "alloc"
+harness = false
+
+[lints]
+workspace = true

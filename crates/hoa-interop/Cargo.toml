@@ -1,0 +1,31 @@
+[package]
+name = "hoa-interop"
+description = "Optional Jev-over-A2A inference envelopes and adapters; the only crate that depends on both families."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[package.metadata.hoa]
+family = "interop"
+kind = "runtime"
+
+[dependencies]
+hoa-core = { workspace = true }
+hoa-jev-types = { workspace = true }
+hoa-jev-client = { workspace = true }
+hoa-a2a-types = { workspace = true }
+hoa-a2a-client = { workspace = true }
+hoa-a2a-server = { workspace = true }
+
+[dev-dependencies]
+hoa-codec = { workspace = true }
+hoa-transport = { workspace = true, features = ["http1"] }
+tokio = { workspace = true, features = ["macros"] }
+
+[lints]
+workspace = true

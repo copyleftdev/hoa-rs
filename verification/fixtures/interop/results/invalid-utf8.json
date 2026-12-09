@@ -1,0 +1,10 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-invalid-utf8",
+ "error": {
+  "kind": "Validation",
+  "certainty": "NotTransmitted",
+  "refusal": "invalid_utf8",
+  "body": ""
+ }
+}

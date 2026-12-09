@@ -1,0 +1,88 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/hoa",
+    "crates/hoa-core",
+    "crates/hoa-jev-types",
+    "crates/hoa-jev-client",
+    "crates/hoa-a2a-types",
+    "crates/hoa-a2a-client",
+    "crates/hoa-a2a-server",
+    "crates/hoa-codec",
+    "crates/hoa-transport",
+    "crates/hoa-interop",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.0"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/copyleftdev/hoa-rs"
+readme = "README.md"
+keywords = ["a2a", "jev", "agents", "inference", "protocol"]
+categories = ["network-programming", "api-bindings", "encoding"]
+
+[workspace.dependencies]
+hoa-core = { path = "crates/hoa-core", version = "0.1.0" }
+hoa-jev-types = { path = "crates/hoa-jev-types", version = "0.1.0" }
+hoa-jev-client = { path = "crates/hoa-jev-client", version = "0.1.0" }
+hoa-a2a-types = { path = "crates/hoa-a2a-types", version = "0.1.0" }
+hoa-a2a-client = { path = "crates/hoa-a2a-client", version = "0.1.0" }
+hoa-a2a-server = { path = "crates/hoa-a2a-server", version = "0.1.0" }
+hoa-codec = { path = "crates/hoa-codec", version = "0.1.0" }
+hoa-transport = { path = "crates/hoa-transport", version = "0.1.0" }
+hoa-interop = { path = "crates/hoa-interop", version = "0.1.0" }
+
+stats_alloc = { version = "=0.1.10" }
+
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "net", "time", "io-util"] }
+hyper = { version = "=1.13.0", default-features = false, features = ["client", "http1"] }
+http-body-util = { version = "=0.1.5", default-features = false }
+aws-lc-rs = { version = "=1.19.0", default-features = false, features = ["aws-lc-sys", "prebuilt-nasm"] }
+rustls = { version = "=0.23.48", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12"] }
+tokio-rustls = { version = "=0.26.6", default-features = false, features = ["aws_lc_rs", "tls12"] }
+secrecy = { version = "=0.10.3", default-features = false }
+tracing = { version = "=0.1.44", default-features = false, features = ["std"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+warnings = "deny"
+unused_results = "deny"
+unused_must_use = "deny"
+missing_debug_implementations = "deny"
+missing_docs = "deny"
+unreachable_pub = "deny"
+unconditional_recursion = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+dbg_macro = "deny"
+indexing_slicing = "deny"
+as_conversions = "deny"
+cast_possible_truncation = "deny"
+cast_sign_loss = "deny"
+cast_possible_wrap = "deny"
+cast_precision_loss = "deny"
+cast_lossless = "deny"
+float_cmp = "deny"
+let_underscore_must_use = "deny"
+let_underscore_future = "deny"
+mem_forget = "deny"
+large_stack_arrays = "deny"
+too_many_lines = "deny"
+too_many_arguments = "deny"
+cognitive_complexity = "deny"
+string_slice = "deny"
+infinite_loop = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+exit = "deny"
+std_instead_of_core = "deny"
+disallowed_methods = "deny"
+disallowed_types = "deny"

@@ -1,0 +1,17 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-score-legend-short",
+ "requested_model": "jev-latest",
+ "error": {
+  "kind": "Validation",
+  "certainty": "Unknown",
+  "status": 200,
+  "refusal": "legend_mismatch",
+  "model": "jev-1.14.0",
+  "usage": {
+   "input_tokens": 120,
+   "output_tokens": 12
+  },
+  "body": "eyJtb2RlbCI6ICJqZXYtMS4xNC4wIiwgImFuc3dlcnMiOiB7InVyZ2VuY3kiOiB7InR5cGUiOiAic2NvcmUiLCAic2NvcmUiOiAxLjcsICJjb25maWRlbmNlIjogMC41NSwgImxlZ2VuZCI6IHsiMCI6ICJDYW4gd2FpdCIsICIxIjogIk5lZWRzIGF0dGVudGlvbiB0aGlzIHdlZWsifSwgInByb2JhYmlsaXRpZXMiOiB7IjAiOiAwLjEsICIxIjogMC4xLCAiMiI6IDAuOH19fSwgInVzYWdlIjogeyJpbnB1dF90b2tlbnMiOiAxMjAsICJvdXRwdXRfdG9rZW5zIjogMTJ9fQ=="
+ }
+}

@@ -1,0 +1,21 @@
+[package]
+name = "hoa-codec"
+description = "Bounded, incremental decoding and encoding: strict JSON, the SSE decoder and payload types."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[package.metadata.hoa]
+family = "shared"
+kind = "codec"
+
+[dependencies]
+hoa-core = { workspace = true }
+
+[lints]
+workspace = true

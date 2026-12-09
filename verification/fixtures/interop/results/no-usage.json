@@ -1,0 +1,13 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-no-usage",
+ "requested_model": "jev-latest",
+ "error": {
+  "kind": "Validation",
+  "certainty": "Unknown",
+  "status": 200,
+  "refusal": "usage_missing",
+  "model": "jev-1.14.0",
+  "body": "eyJtb2RlbCI6ICJqZXYtMS4xNC4wIiwgImFuc3dlcnMiOiB7ImJpbGxpbmciOiB7InR5cGUiOiAibm91bCIsICJub3VsIjogMC45OH19fQ=="
+ }
+}

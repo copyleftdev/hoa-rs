@@ -1,0 +1,22 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-choice-one-option",
+ "requested_model": "jev-latest",
+ "response": {
+  "model": "jev-1.14.0",
+  "answers": {
+   "only": {
+    "type": "choice",
+    "choice": "a",
+    "confidence": 1.0,
+    "probabilities": {
+     "a": 1.0
+    }
+   }
+  },
+  "usage": {
+   "input_tokens": 120,
+   "output_tokens": 12
+  }
+ }
+}

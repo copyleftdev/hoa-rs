@@ -1,0 +1,8 @@
+{
+ "name": "invalid-utf8",
+ "request_hex": "7b226d6f64656c223a226d222c227374617465223a22c328222c227175657374696f6e73223a7b2271223a7b2274797065223a226e6f756c227d7d7d",
+ "status": null,
+ "body": "",
+ "retry_after": null,
+ "artifact": "{\"artifactId\":\"req-invalid-utf8\",\"name\":\"jev-inference-result\",\"parts\":[{\"data\":{\"schema\":\"urn:hoa:jev:inference-result:1\",\"request_id\":\"req-invalid-utf8\",\"error\":{\"kind\":\"Validation\",\"certainty\":\"NotTransmitted\",\"refusal\":\"invalid_utf8\",\"body\":\"\"}},\"mediaType\":\"application/json\"}]}"
+}

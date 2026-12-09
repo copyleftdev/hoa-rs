@@ -1,0 +1,1656 @@
+table
+a2a TaskNotFoundError -32001 404 Remote RemoteRejected never | a2a TaskNotCancelableError -32002 400 Remote RemoteRejected never | a2a PushNotificationNotSupportedError -32003 400 Remote RemoteRejected never | a2a UnsupportedOperationError -32004 400 Remote RemoteRejected never | a2a ContentTypeNotSupportedError -32005 400 Remote RemoteRejected never | a2a InvalidAgentResponseError -32006 500 Remote Unknown policy | a2a ExtendedAgentCardNotConfiguredError -32007 400 Remote RemoteRejected never | a2a ExtensionSupportRequiredError -32008 400 Remote RemoteRejected never | a2a VersionNotSupportedError -32009 400 UnsupportedVersion RemoteRejected never | jsonrpc JSONParseError -32700 - Remote RemoteRejected never | jsonrpc InvalidRequestError -32600 - Remote RemoteRejected never | jsonrpc MethodNotFoundError -32601 - Remote RemoteRejected never | jsonrpc InvalidParamsError -32602 - Remote RemoteRejected never | jsonrpc InternalError -32603 - Remote Unknown policy | a2a-http Unauthorized - 401 Authentication RemoteRejected never | a2a-http Forbidden - 403 Authentication RemoteRejected never | a2a-http ServiceUnavailable - 503 Remote Unknown policy | jev BadRequest - 400 Remote RemoteRejected never | jev Unauthorized - 401 Authentication RemoteRejected never | jev PaymentRequired - 402 Remote RemoteRejected never | jev PayloadTooLarge - 413 Remote RemoteRejected never | jev UnsupportedMediaType - 415 Remote RemoteRejected never | jev UnprocessableEntity - 422 Remote RemoteRejected never | jev TooManyRequests - 429 RateLimited RemoteRejected eligible | jev Overloaded - 529 RateLimited RemoteRejected eligible | jev ServerError - 5xx Remote Unknown policy
+cancel 0 0 0
+LocalCancelled
+cancel 1 0 0
+TransportCancelAttempted
+cancel 0 1 0
+CancelRequested
+cancel 1 1 0
+CancelRequested
+cancel 0 0 1
+RemoteCancelled
+cancel 1 0 1
+RemoteCancelled
+cancel 0 1 1
+RemoteCancelled
+cancel 1 1 1
+RemoteCancelled
+a2a rpc -32001
+Remote -32001
+a2a http 404
+Remote 404
+a2a rpc -32002
+Remote -32002
+a2a http 400
+Remote 400
+a2a rpc -32003
+Remote -32003
+a2a http 400
+Remote 400
+a2a rpc -32004
+Remote -32004
+a2a http 400
+Remote 400
+a2a rpc -32005
+Remote -32005
+a2a http 400
+Remote 400
+a2a rpc -32006
+Remote -32006
+a2a http 500
+Remote 500
+a2a rpc -32007
+Remote -32007
+a2a http 400
+Remote 400
+a2a rpc -32008
+Remote -32008
+a2a http 400
+Remote 400
+a2a rpc -32009
+UnsupportedVersion -32009
+a2a http 400
+Remote 400
+jsonrpc rpc -32700
+Remote -32700
+jsonrpc rpc -32600
+Remote -32600
+jsonrpc rpc -32601
+Remote -32601
+jsonrpc rpc -32602
+Remote -32602
+jsonrpc rpc -32603
+Remote -32603
+a2a-http http 401
+Authentication 401
+a2a-http http 403
+Authentication 403
+a2a-http http 503
+Remote 503
+jev http 400
+Remote 400
+jev http 401
+Authentication 401
+jev http 402
+Remote 402
+jev http 413
+Remote 413
+jev http 415
+Remote 415
+jev http 422
+Remote 422
+jev http 429
+RateLimited 429
+jev http 529
+RateLimited 529
+resend jev.Infer NotTransmitted eligible
+1
+resend jev.Infer NotTransmitted never
+1
+resend jev.Infer NotTransmitted policy
+1
+resend jev.Infer Unknown eligible
+0
+resend jev.Infer Unknown never
+0
+resend jev.Infer Unknown policy
+0
+resend jev.Infer RemoteRejected eligible
+1
+resend jev.Infer RemoteRejected never
+0
+resend jev.Infer RemoteRejected policy
+0
+resend jev.Infer RemoteAccepted eligible
+0
+resend jev.Infer RemoteAccepted never
+0
+resend jev.Infer RemoteAccepted policy
+0
+resend jev.Infer Completed eligible
+0
+resend jev.Infer Completed never
+0
+resend jev.Infer Completed policy
+0
+resend jev.Infer NotTransmitted eligible jev.Infer
+1
+resend jev.Infer NotTransmitted never jev.Infer
+1
+resend jev.Infer NotTransmitted policy jev.Infer
+1
+resend jev.Infer Unknown eligible jev.Infer
+1
+resend jev.Infer Unknown never jev.Infer
+1
+resend jev.Infer Unknown policy jev.Infer
+1
+resend jev.Infer RemoteRejected eligible jev.Infer
+1
+resend jev.Infer RemoteRejected never jev.Infer
+0
+resend jev.Infer RemoteRejected policy jev.Infer
+0
+resend jev.Infer RemoteAccepted eligible jev.Infer
+0
+resend jev.Infer RemoteAccepted never jev.Infer
+0
+resend jev.Infer RemoteAccepted policy jev.Infer
+0
+resend jev.Infer Completed eligible jev.Infer
+0
+resend jev.Infer Completed never jev.Infer
+0
+resend jev.Infer Completed policy jev.Infer
+0
+resend jev.Infer NotTransmitted eligible jev.Infer jev.Infer
+1
+resend jev.Infer NotTransmitted never jev.Infer jev.Infer
+1
+resend jev.Infer NotTransmitted policy jev.Infer jev.Infer
+1
+resend jev.Infer Unknown eligible jev.Infer jev.Infer
+1
+resend jev.Infer Unknown never jev.Infer jev.Infer
+1
+resend jev.Infer Unknown policy jev.Infer jev.Infer
+1
+resend jev.Infer RemoteRejected eligible jev.Infer jev.Infer
+1
+resend jev.Infer RemoteRejected never jev.Infer jev.Infer
+0
+resend jev.Infer RemoteRejected policy jev.Infer jev.Infer
+0
+resend jev.Infer RemoteAccepted eligible jev.Infer jev.Infer
+0
+resend jev.Infer RemoteAccepted never jev.Infer jev.Infer
+0
+resend jev.Infer RemoteAccepted policy jev.Infer jev.Infer
+0
+resend jev.Infer Completed eligible jev.Infer jev.Infer
+0
+resend jev.Infer Completed never jev.Infer jev.Infer
+0
+resend jev.Infer Completed policy jev.Infer jev.Infer
+0
+resend jev.Infer NotTransmitted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.Infer NotTransmitted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.Infer NotTransmitted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.Infer Unknown eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.Infer Unknown never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.Infer Unknown policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.Infer RemoteRejected eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.Infer RemoteRejected never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.Infer RemoteRejected policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.Infer RemoteAccepted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.Infer RemoteAccepted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.Infer RemoteAccepted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.Infer Completed eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.Infer Completed never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.Infer Completed policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.ListModels NotTransmitted eligible
+1
+resend jev.ListModels NotTransmitted never
+1
+resend jev.ListModels NotTransmitted policy
+1
+resend jev.ListModels Unknown eligible
+1
+resend jev.ListModels Unknown never
+1
+resend jev.ListModels Unknown policy
+1
+resend jev.ListModels RemoteRejected eligible
+1
+resend jev.ListModels RemoteRejected never
+0
+resend jev.ListModels RemoteRejected policy
+0
+resend jev.ListModels RemoteAccepted eligible
+0
+resend jev.ListModels RemoteAccepted never
+0
+resend jev.ListModels RemoteAccepted policy
+0
+resend jev.ListModels Completed eligible
+0
+resend jev.ListModels Completed never
+0
+resend jev.ListModels Completed policy
+0
+resend jev.ListModels NotTransmitted eligible jev.ListModels
+1
+resend jev.ListModels NotTransmitted never jev.ListModels
+1
+resend jev.ListModels NotTransmitted policy jev.ListModels
+1
+resend jev.ListModels Unknown eligible jev.ListModels
+1
+resend jev.ListModels Unknown never jev.ListModels
+1
+resend jev.ListModels Unknown policy jev.ListModels
+1
+resend jev.ListModels RemoteRejected eligible jev.ListModels
+1
+resend jev.ListModels RemoteRejected never jev.ListModels
+0
+resend jev.ListModels RemoteRejected policy jev.ListModels
+0
+resend jev.ListModels RemoteAccepted eligible jev.ListModels
+0
+resend jev.ListModels RemoteAccepted never jev.ListModels
+0
+resend jev.ListModels RemoteAccepted policy jev.ListModels
+0
+resend jev.ListModels Completed eligible jev.ListModels
+0
+resend jev.ListModels Completed never jev.ListModels
+0
+resend jev.ListModels Completed policy jev.ListModels
+0
+resend jev.ListModels NotTransmitted eligible jev.ListModels jev.ListModels
+1
+resend jev.ListModels NotTransmitted never jev.ListModels jev.ListModels
+1
+resend jev.ListModels NotTransmitted policy jev.ListModels jev.ListModels
+1
+resend jev.ListModels Unknown eligible jev.ListModels jev.ListModels
+1
+resend jev.ListModels Unknown never jev.ListModels jev.ListModels
+1
+resend jev.ListModels Unknown policy jev.ListModels jev.ListModels
+1
+resend jev.ListModels RemoteRejected eligible jev.ListModels jev.ListModels
+1
+resend jev.ListModels RemoteRejected never jev.ListModels jev.ListModels
+0
+resend jev.ListModels RemoteRejected policy jev.ListModels jev.ListModels
+0
+resend jev.ListModels RemoteAccepted eligible jev.ListModels jev.ListModels
+0
+resend jev.ListModels RemoteAccepted never jev.ListModels jev.ListModels
+0
+resend jev.ListModels RemoteAccepted policy jev.ListModels jev.ListModels
+0
+resend jev.ListModels Completed eligible jev.ListModels jev.ListModels
+0
+resend jev.ListModels Completed never jev.ListModels jev.ListModels
+0
+resend jev.ListModels Completed policy jev.ListModels jev.ListModels
+0
+resend jev.ListModels NotTransmitted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.ListModels NotTransmitted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.ListModels NotTransmitted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.ListModels Unknown eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.ListModels Unknown never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.ListModels Unknown policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.ListModels RemoteRejected eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend jev.ListModels RemoteRejected never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.ListModels RemoteRejected policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.ListModels RemoteAccepted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.ListModels RemoteAccepted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.ListModels RemoteAccepted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.ListModels Completed eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.ListModels Completed never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend jev.ListModels Completed policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendMessage NotTransmitted eligible
+1
+resend SendMessage NotTransmitted never
+1
+resend SendMessage NotTransmitted policy
+1
+resend SendMessage Unknown eligible
+0
+resend SendMessage Unknown never
+0
+resend SendMessage Unknown policy
+0
+resend SendMessage RemoteRejected eligible
+1
+resend SendMessage RemoteRejected never
+0
+resend SendMessage RemoteRejected policy
+0
+resend SendMessage RemoteAccepted eligible
+0
+resend SendMessage RemoteAccepted never
+0
+resend SendMessage RemoteAccepted policy
+0
+resend SendMessage Completed eligible
+0
+resend SendMessage Completed never
+0
+resend SendMessage Completed policy
+0
+resend SendMessage NotTransmitted eligible SendMessage
+1
+resend SendMessage NotTransmitted never SendMessage
+1
+resend SendMessage NotTransmitted policy SendMessage
+1
+resend SendMessage Unknown eligible SendMessage
+1
+resend SendMessage Unknown never SendMessage
+1
+resend SendMessage Unknown policy SendMessage
+1
+resend SendMessage RemoteRejected eligible SendMessage
+1
+resend SendMessage RemoteRejected never SendMessage
+0
+resend SendMessage RemoteRejected policy SendMessage
+0
+resend SendMessage RemoteAccepted eligible SendMessage
+0
+resend SendMessage RemoteAccepted never SendMessage
+0
+resend SendMessage RemoteAccepted policy SendMessage
+0
+resend SendMessage Completed eligible SendMessage
+0
+resend SendMessage Completed never SendMessage
+0
+resend SendMessage Completed policy SendMessage
+0
+resend SendMessage NotTransmitted eligible SendMessage SendMessage
+1
+resend SendMessage NotTransmitted never SendMessage SendMessage
+1
+resend SendMessage NotTransmitted policy SendMessage SendMessage
+1
+resend SendMessage Unknown eligible SendMessage SendMessage
+1
+resend SendMessage Unknown never SendMessage SendMessage
+1
+resend SendMessage Unknown policy SendMessage SendMessage
+1
+resend SendMessage RemoteRejected eligible SendMessage SendMessage
+1
+resend SendMessage RemoteRejected never SendMessage SendMessage
+0
+resend SendMessage RemoteRejected policy SendMessage SendMessage
+0
+resend SendMessage RemoteAccepted eligible SendMessage SendMessage
+0
+resend SendMessage RemoteAccepted never SendMessage SendMessage
+0
+resend SendMessage RemoteAccepted policy SendMessage SendMessage
+0
+resend SendMessage Completed eligible SendMessage SendMessage
+0
+resend SendMessage Completed never SendMessage SendMessage
+0
+resend SendMessage Completed policy SendMessage SendMessage
+0
+resend SendMessage NotTransmitted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendMessage NotTransmitted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendMessage NotTransmitted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendMessage Unknown eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendMessage Unknown never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendMessage Unknown policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendMessage RemoteRejected eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendMessage RemoteRejected never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendMessage RemoteRejected policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendMessage RemoteAccepted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendMessage RemoteAccepted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendMessage RemoteAccepted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendMessage Completed eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendMessage Completed never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendMessage Completed policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendStreamingMessage NotTransmitted eligible
+1
+resend SendStreamingMessage NotTransmitted never
+1
+resend SendStreamingMessage NotTransmitted policy
+1
+resend SendStreamingMessage Unknown eligible
+0
+resend SendStreamingMessage Unknown never
+0
+resend SendStreamingMessage Unknown policy
+0
+resend SendStreamingMessage RemoteRejected eligible
+1
+resend SendStreamingMessage RemoteRejected never
+0
+resend SendStreamingMessage RemoteRejected policy
+0
+resend SendStreamingMessage RemoteAccepted eligible
+0
+resend SendStreamingMessage RemoteAccepted never
+0
+resend SendStreamingMessage RemoteAccepted policy
+0
+resend SendStreamingMessage Completed eligible
+0
+resend SendStreamingMessage Completed never
+0
+resend SendStreamingMessage Completed policy
+0
+resend SendStreamingMessage NotTransmitted eligible SendStreamingMessage
+1
+resend SendStreamingMessage NotTransmitted never SendStreamingMessage
+1
+resend SendStreamingMessage NotTransmitted policy SendStreamingMessage
+1
+resend SendStreamingMessage Unknown eligible SendStreamingMessage
+1
+resend SendStreamingMessage Unknown never SendStreamingMessage
+1
+resend SendStreamingMessage Unknown policy SendStreamingMessage
+1
+resend SendStreamingMessage RemoteRejected eligible SendStreamingMessage
+1
+resend SendStreamingMessage RemoteRejected never SendStreamingMessage
+0
+resend SendStreamingMessage RemoteRejected policy SendStreamingMessage
+0
+resend SendStreamingMessage RemoteAccepted eligible SendStreamingMessage
+0
+resend SendStreamingMessage RemoteAccepted never SendStreamingMessage
+0
+resend SendStreamingMessage RemoteAccepted policy SendStreamingMessage
+0
+resend SendStreamingMessage Completed eligible SendStreamingMessage
+0
+resend SendStreamingMessage Completed never SendStreamingMessage
+0
+resend SendStreamingMessage Completed policy SendStreamingMessage
+0
+resend SendStreamingMessage NotTransmitted eligible SendStreamingMessage SendStreamingMessage
+1
+resend SendStreamingMessage NotTransmitted never SendStreamingMessage SendStreamingMessage
+1
+resend SendStreamingMessage NotTransmitted policy SendStreamingMessage SendStreamingMessage
+1
+resend SendStreamingMessage Unknown eligible SendStreamingMessage SendStreamingMessage
+1
+resend SendStreamingMessage Unknown never SendStreamingMessage SendStreamingMessage
+1
+resend SendStreamingMessage Unknown policy SendStreamingMessage SendStreamingMessage
+1
+resend SendStreamingMessage RemoteRejected eligible SendStreamingMessage SendStreamingMessage
+1
+resend SendStreamingMessage RemoteRejected never SendStreamingMessage SendStreamingMessage
+0
+resend SendStreamingMessage RemoteRejected policy SendStreamingMessage SendStreamingMessage
+0
+resend SendStreamingMessage RemoteAccepted eligible SendStreamingMessage SendStreamingMessage
+0
+resend SendStreamingMessage RemoteAccepted never SendStreamingMessage SendStreamingMessage
+0
+resend SendStreamingMessage RemoteAccepted policy SendStreamingMessage SendStreamingMessage
+0
+resend SendStreamingMessage Completed eligible SendStreamingMessage SendStreamingMessage
+0
+resend SendStreamingMessage Completed never SendStreamingMessage SendStreamingMessage
+0
+resend SendStreamingMessage Completed policy SendStreamingMessage SendStreamingMessage
+0
+resend SendStreamingMessage NotTransmitted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendStreamingMessage NotTransmitted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendStreamingMessage NotTransmitted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendStreamingMessage Unknown eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendStreamingMessage Unknown never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendStreamingMessage Unknown policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendStreamingMessage RemoteRejected eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SendStreamingMessage RemoteRejected never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendStreamingMessage RemoteRejected policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendStreamingMessage RemoteAccepted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendStreamingMessage RemoteAccepted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendStreamingMessage RemoteAccepted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendStreamingMessage Completed eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendStreamingMessage Completed never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SendStreamingMessage Completed policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTask NotTransmitted eligible
+1
+resend GetTask NotTransmitted never
+1
+resend GetTask NotTransmitted policy
+1
+resend GetTask Unknown eligible
+1
+resend GetTask Unknown never
+1
+resend GetTask Unknown policy
+1
+resend GetTask RemoteRejected eligible
+1
+resend GetTask RemoteRejected never
+0
+resend GetTask RemoteRejected policy
+0
+resend GetTask RemoteAccepted eligible
+0
+resend GetTask RemoteAccepted never
+0
+resend GetTask RemoteAccepted policy
+0
+resend GetTask Completed eligible
+0
+resend GetTask Completed never
+0
+resend GetTask Completed policy
+0
+resend GetTask NotTransmitted eligible GetTask
+1
+resend GetTask NotTransmitted never GetTask
+1
+resend GetTask NotTransmitted policy GetTask
+1
+resend GetTask Unknown eligible GetTask
+1
+resend GetTask Unknown never GetTask
+1
+resend GetTask Unknown policy GetTask
+1
+resend GetTask RemoteRejected eligible GetTask
+1
+resend GetTask RemoteRejected never GetTask
+0
+resend GetTask RemoteRejected policy GetTask
+0
+resend GetTask RemoteAccepted eligible GetTask
+0
+resend GetTask RemoteAccepted never GetTask
+0
+resend GetTask RemoteAccepted policy GetTask
+0
+resend GetTask Completed eligible GetTask
+0
+resend GetTask Completed never GetTask
+0
+resend GetTask Completed policy GetTask
+0
+resend GetTask NotTransmitted eligible GetTask GetTask
+1
+resend GetTask NotTransmitted never GetTask GetTask
+1
+resend GetTask NotTransmitted policy GetTask GetTask
+1
+resend GetTask Unknown eligible GetTask GetTask
+1
+resend GetTask Unknown never GetTask GetTask
+1
+resend GetTask Unknown policy GetTask GetTask
+1
+resend GetTask RemoteRejected eligible GetTask GetTask
+1
+resend GetTask RemoteRejected never GetTask GetTask
+0
+resend GetTask RemoteRejected policy GetTask GetTask
+0
+resend GetTask RemoteAccepted eligible GetTask GetTask
+0
+resend GetTask RemoteAccepted never GetTask GetTask
+0
+resend GetTask RemoteAccepted policy GetTask GetTask
+0
+resend GetTask Completed eligible GetTask GetTask
+0
+resend GetTask Completed never GetTask GetTask
+0
+resend GetTask Completed policy GetTask GetTask
+0
+resend GetTask NotTransmitted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTask NotTransmitted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTask NotTransmitted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTask Unknown eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTask Unknown never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTask Unknown policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTask RemoteRejected eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTask RemoteRejected never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTask RemoteRejected policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTask RemoteAccepted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTask RemoteAccepted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTask RemoteAccepted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTask Completed eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTask Completed never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTask Completed policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTasks NotTransmitted eligible
+1
+resend ListTasks NotTransmitted never
+1
+resend ListTasks NotTransmitted policy
+1
+resend ListTasks Unknown eligible
+1
+resend ListTasks Unknown never
+1
+resend ListTasks Unknown policy
+1
+resend ListTasks RemoteRejected eligible
+1
+resend ListTasks RemoteRejected never
+0
+resend ListTasks RemoteRejected policy
+0
+resend ListTasks RemoteAccepted eligible
+0
+resend ListTasks RemoteAccepted never
+0
+resend ListTasks RemoteAccepted policy
+0
+resend ListTasks Completed eligible
+0
+resend ListTasks Completed never
+0
+resend ListTasks Completed policy
+0
+resend ListTasks NotTransmitted eligible ListTasks
+1
+resend ListTasks NotTransmitted never ListTasks
+1
+resend ListTasks NotTransmitted policy ListTasks
+1
+resend ListTasks Unknown eligible ListTasks
+1
+resend ListTasks Unknown never ListTasks
+1
+resend ListTasks Unknown policy ListTasks
+1
+resend ListTasks RemoteRejected eligible ListTasks
+1
+resend ListTasks RemoteRejected never ListTasks
+0
+resend ListTasks RemoteRejected policy ListTasks
+0
+resend ListTasks RemoteAccepted eligible ListTasks
+0
+resend ListTasks RemoteAccepted never ListTasks
+0
+resend ListTasks RemoteAccepted policy ListTasks
+0
+resend ListTasks Completed eligible ListTasks
+0
+resend ListTasks Completed never ListTasks
+0
+resend ListTasks Completed policy ListTasks
+0
+resend ListTasks NotTransmitted eligible ListTasks ListTasks
+1
+resend ListTasks NotTransmitted never ListTasks ListTasks
+1
+resend ListTasks NotTransmitted policy ListTasks ListTasks
+1
+resend ListTasks Unknown eligible ListTasks ListTasks
+1
+resend ListTasks Unknown never ListTasks ListTasks
+1
+resend ListTasks Unknown policy ListTasks ListTasks
+1
+resend ListTasks RemoteRejected eligible ListTasks ListTasks
+1
+resend ListTasks RemoteRejected never ListTasks ListTasks
+0
+resend ListTasks RemoteRejected policy ListTasks ListTasks
+0
+resend ListTasks RemoteAccepted eligible ListTasks ListTasks
+0
+resend ListTasks RemoteAccepted never ListTasks ListTasks
+0
+resend ListTasks RemoteAccepted policy ListTasks ListTasks
+0
+resend ListTasks Completed eligible ListTasks ListTasks
+0
+resend ListTasks Completed never ListTasks ListTasks
+0
+resend ListTasks Completed policy ListTasks ListTasks
+0
+resend ListTasks NotTransmitted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTasks NotTransmitted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTasks NotTransmitted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTasks Unknown eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTasks Unknown never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTasks Unknown policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTasks RemoteRejected eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTasks RemoteRejected never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTasks RemoteRejected policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTasks RemoteAccepted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTasks RemoteAccepted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTasks RemoteAccepted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTasks Completed eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTasks Completed never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTasks Completed policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CancelTask NotTransmitted eligible
+1
+resend CancelTask NotTransmitted never
+1
+resend CancelTask NotTransmitted policy
+1
+resend CancelTask Unknown eligible
+1
+resend CancelTask Unknown never
+1
+resend CancelTask Unknown policy
+1
+resend CancelTask RemoteRejected eligible
+1
+resend CancelTask RemoteRejected never
+0
+resend CancelTask RemoteRejected policy
+0
+resend CancelTask RemoteAccepted eligible
+0
+resend CancelTask RemoteAccepted never
+0
+resend CancelTask RemoteAccepted policy
+0
+resend CancelTask Completed eligible
+0
+resend CancelTask Completed never
+0
+resend CancelTask Completed policy
+0
+resend CancelTask NotTransmitted eligible CancelTask
+1
+resend CancelTask NotTransmitted never CancelTask
+1
+resend CancelTask NotTransmitted policy CancelTask
+1
+resend CancelTask Unknown eligible CancelTask
+1
+resend CancelTask Unknown never CancelTask
+1
+resend CancelTask Unknown policy CancelTask
+1
+resend CancelTask RemoteRejected eligible CancelTask
+1
+resend CancelTask RemoteRejected never CancelTask
+0
+resend CancelTask RemoteRejected policy CancelTask
+0
+resend CancelTask RemoteAccepted eligible CancelTask
+0
+resend CancelTask RemoteAccepted never CancelTask
+0
+resend CancelTask RemoteAccepted policy CancelTask
+0
+resend CancelTask Completed eligible CancelTask
+0
+resend CancelTask Completed never CancelTask
+0
+resend CancelTask Completed policy CancelTask
+0
+resend CancelTask NotTransmitted eligible CancelTask CancelTask
+1
+resend CancelTask NotTransmitted never CancelTask CancelTask
+1
+resend CancelTask NotTransmitted policy CancelTask CancelTask
+1
+resend CancelTask Unknown eligible CancelTask CancelTask
+1
+resend CancelTask Unknown never CancelTask CancelTask
+1
+resend CancelTask Unknown policy CancelTask CancelTask
+1
+resend CancelTask RemoteRejected eligible CancelTask CancelTask
+1
+resend CancelTask RemoteRejected never CancelTask CancelTask
+0
+resend CancelTask RemoteRejected policy CancelTask CancelTask
+0
+resend CancelTask RemoteAccepted eligible CancelTask CancelTask
+0
+resend CancelTask RemoteAccepted never CancelTask CancelTask
+0
+resend CancelTask RemoteAccepted policy CancelTask CancelTask
+0
+resend CancelTask Completed eligible CancelTask CancelTask
+0
+resend CancelTask Completed never CancelTask CancelTask
+0
+resend CancelTask Completed policy CancelTask CancelTask
+0
+resend CancelTask NotTransmitted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CancelTask NotTransmitted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CancelTask NotTransmitted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CancelTask Unknown eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CancelTask Unknown never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CancelTask Unknown policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CancelTask RemoteRejected eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CancelTask RemoteRejected never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CancelTask RemoteRejected policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CancelTask RemoteAccepted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CancelTask RemoteAccepted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CancelTask RemoteAccepted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CancelTask Completed eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CancelTask Completed never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CancelTask Completed policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SubscribeToTask NotTransmitted eligible
+1
+resend SubscribeToTask NotTransmitted never
+1
+resend SubscribeToTask NotTransmitted policy
+1
+resend SubscribeToTask Unknown eligible
+0
+resend SubscribeToTask Unknown never
+0
+resend SubscribeToTask Unknown policy
+0
+resend SubscribeToTask RemoteRejected eligible
+1
+resend SubscribeToTask RemoteRejected never
+0
+resend SubscribeToTask RemoteRejected policy
+0
+resend SubscribeToTask RemoteAccepted eligible
+0
+resend SubscribeToTask RemoteAccepted never
+0
+resend SubscribeToTask RemoteAccepted policy
+0
+resend SubscribeToTask Completed eligible
+0
+resend SubscribeToTask Completed never
+0
+resend SubscribeToTask Completed policy
+0
+resend SubscribeToTask NotTransmitted eligible SubscribeToTask
+1
+resend SubscribeToTask NotTransmitted never SubscribeToTask
+1
+resend SubscribeToTask NotTransmitted policy SubscribeToTask
+1
+resend SubscribeToTask Unknown eligible SubscribeToTask
+1
+resend SubscribeToTask Unknown never SubscribeToTask
+1
+resend SubscribeToTask Unknown policy SubscribeToTask
+1
+resend SubscribeToTask RemoteRejected eligible SubscribeToTask
+1
+resend SubscribeToTask RemoteRejected never SubscribeToTask
+0
+resend SubscribeToTask RemoteRejected policy SubscribeToTask
+0
+resend SubscribeToTask RemoteAccepted eligible SubscribeToTask
+0
+resend SubscribeToTask RemoteAccepted never SubscribeToTask
+0
+resend SubscribeToTask RemoteAccepted policy SubscribeToTask
+0
+resend SubscribeToTask Completed eligible SubscribeToTask
+0
+resend SubscribeToTask Completed never SubscribeToTask
+0
+resend SubscribeToTask Completed policy SubscribeToTask
+0
+resend SubscribeToTask NotTransmitted eligible SubscribeToTask SubscribeToTask
+1
+resend SubscribeToTask NotTransmitted never SubscribeToTask SubscribeToTask
+1
+resend SubscribeToTask NotTransmitted policy SubscribeToTask SubscribeToTask
+1
+resend SubscribeToTask Unknown eligible SubscribeToTask SubscribeToTask
+1
+resend SubscribeToTask Unknown never SubscribeToTask SubscribeToTask
+1
+resend SubscribeToTask Unknown policy SubscribeToTask SubscribeToTask
+1
+resend SubscribeToTask RemoteRejected eligible SubscribeToTask SubscribeToTask
+1
+resend SubscribeToTask RemoteRejected never SubscribeToTask SubscribeToTask
+0
+resend SubscribeToTask RemoteRejected policy SubscribeToTask SubscribeToTask
+0
+resend SubscribeToTask RemoteAccepted eligible SubscribeToTask SubscribeToTask
+0
+resend SubscribeToTask RemoteAccepted never SubscribeToTask SubscribeToTask
+0
+resend SubscribeToTask RemoteAccepted policy SubscribeToTask SubscribeToTask
+0
+resend SubscribeToTask Completed eligible SubscribeToTask SubscribeToTask
+0
+resend SubscribeToTask Completed never SubscribeToTask SubscribeToTask
+0
+resend SubscribeToTask Completed policy SubscribeToTask SubscribeToTask
+0
+resend SubscribeToTask NotTransmitted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SubscribeToTask NotTransmitted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SubscribeToTask NotTransmitted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SubscribeToTask Unknown eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SubscribeToTask Unknown never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SubscribeToTask Unknown policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SubscribeToTask RemoteRejected eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend SubscribeToTask RemoteRejected never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SubscribeToTask RemoteRejected policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SubscribeToTask RemoteAccepted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SubscribeToTask RemoteAccepted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SubscribeToTask RemoteAccepted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SubscribeToTask Completed eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SubscribeToTask Completed never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend SubscribeToTask Completed policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CreateTaskPushNotificationConfig NotTransmitted eligible
+1
+resend CreateTaskPushNotificationConfig NotTransmitted never
+1
+resend CreateTaskPushNotificationConfig NotTransmitted policy
+1
+resend CreateTaskPushNotificationConfig Unknown eligible
+0
+resend CreateTaskPushNotificationConfig Unknown never
+0
+resend CreateTaskPushNotificationConfig Unknown policy
+0
+resend CreateTaskPushNotificationConfig RemoteRejected eligible
+1
+resend CreateTaskPushNotificationConfig RemoteRejected never
+0
+resend CreateTaskPushNotificationConfig RemoteRejected policy
+0
+resend CreateTaskPushNotificationConfig RemoteAccepted eligible
+0
+resend CreateTaskPushNotificationConfig RemoteAccepted never
+0
+resend CreateTaskPushNotificationConfig RemoteAccepted policy
+0
+resend CreateTaskPushNotificationConfig Completed eligible
+0
+resend CreateTaskPushNotificationConfig Completed never
+0
+resend CreateTaskPushNotificationConfig Completed policy
+0
+resend CreateTaskPushNotificationConfig NotTransmitted eligible CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig NotTransmitted never CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig NotTransmitted policy CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig Unknown eligible CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig Unknown never CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig Unknown policy CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig RemoteRejected eligible CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig RemoteRejected never CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig RemoteRejected policy CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig RemoteAccepted eligible CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig RemoteAccepted never CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig RemoteAccepted policy CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig Completed eligible CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig Completed never CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig Completed policy CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig NotTransmitted eligible CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig NotTransmitted never CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig NotTransmitted policy CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig Unknown eligible CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig Unknown never CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig Unknown policy CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig RemoteRejected eligible CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+1
+resend CreateTaskPushNotificationConfig RemoteRejected never CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig RemoteRejected policy CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig RemoteAccepted eligible CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig RemoteAccepted never CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig RemoteAccepted policy CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig Completed eligible CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig Completed never CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig Completed policy CreateTaskPushNotificationConfig CreateTaskPushNotificationConfig
+0
+resend CreateTaskPushNotificationConfig NotTransmitted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CreateTaskPushNotificationConfig NotTransmitted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CreateTaskPushNotificationConfig NotTransmitted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CreateTaskPushNotificationConfig Unknown eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CreateTaskPushNotificationConfig Unknown never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CreateTaskPushNotificationConfig Unknown policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CreateTaskPushNotificationConfig RemoteRejected eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend CreateTaskPushNotificationConfig RemoteRejected never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CreateTaskPushNotificationConfig RemoteRejected policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CreateTaskPushNotificationConfig RemoteAccepted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CreateTaskPushNotificationConfig RemoteAccepted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CreateTaskPushNotificationConfig RemoteAccepted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CreateTaskPushNotificationConfig Completed eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CreateTaskPushNotificationConfig Completed never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend CreateTaskPushNotificationConfig Completed policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTaskPushNotificationConfig NotTransmitted eligible
+1
+resend GetTaskPushNotificationConfig NotTransmitted never
+1
+resend GetTaskPushNotificationConfig NotTransmitted policy
+1
+resend GetTaskPushNotificationConfig Unknown eligible
+0
+resend GetTaskPushNotificationConfig Unknown never
+0
+resend GetTaskPushNotificationConfig Unknown policy
+0
+resend GetTaskPushNotificationConfig RemoteRejected eligible
+1
+resend GetTaskPushNotificationConfig RemoteRejected never
+0
+resend GetTaskPushNotificationConfig RemoteRejected policy
+0
+resend GetTaskPushNotificationConfig RemoteAccepted eligible
+0
+resend GetTaskPushNotificationConfig RemoteAccepted never
+0
+resend GetTaskPushNotificationConfig RemoteAccepted policy
+0
+resend GetTaskPushNotificationConfig Completed eligible
+0
+resend GetTaskPushNotificationConfig Completed never
+0
+resend GetTaskPushNotificationConfig Completed policy
+0
+resend GetTaskPushNotificationConfig NotTransmitted eligible GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig NotTransmitted never GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig NotTransmitted policy GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig Unknown eligible GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig Unknown never GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig Unknown policy GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig RemoteRejected eligible GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig RemoteRejected never GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig RemoteRejected policy GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig RemoteAccepted eligible GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig RemoteAccepted never GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig RemoteAccepted policy GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig Completed eligible GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig Completed never GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig Completed policy GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig NotTransmitted eligible GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig NotTransmitted never GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig NotTransmitted policy GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig Unknown eligible GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig Unknown never GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig Unknown policy GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig RemoteRejected eligible GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+1
+resend GetTaskPushNotificationConfig RemoteRejected never GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig RemoteRejected policy GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig RemoteAccepted eligible GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig RemoteAccepted never GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig RemoteAccepted policy GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig Completed eligible GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig Completed never GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig Completed policy GetTaskPushNotificationConfig GetTaskPushNotificationConfig
+0
+resend GetTaskPushNotificationConfig NotTransmitted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTaskPushNotificationConfig NotTransmitted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTaskPushNotificationConfig NotTransmitted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTaskPushNotificationConfig Unknown eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTaskPushNotificationConfig Unknown never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTaskPushNotificationConfig Unknown policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTaskPushNotificationConfig RemoteRejected eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetTaskPushNotificationConfig RemoteRejected never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTaskPushNotificationConfig RemoteRejected policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTaskPushNotificationConfig RemoteAccepted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTaskPushNotificationConfig RemoteAccepted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTaskPushNotificationConfig RemoteAccepted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTaskPushNotificationConfig Completed eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTaskPushNotificationConfig Completed never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetTaskPushNotificationConfig Completed policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTaskPushNotificationConfigs NotTransmitted eligible
+1
+resend ListTaskPushNotificationConfigs NotTransmitted never
+1
+resend ListTaskPushNotificationConfigs NotTransmitted policy
+1
+resend ListTaskPushNotificationConfigs Unknown eligible
+0
+resend ListTaskPushNotificationConfigs Unknown never
+0
+resend ListTaskPushNotificationConfigs Unknown policy
+0
+resend ListTaskPushNotificationConfigs RemoteRejected eligible
+1
+resend ListTaskPushNotificationConfigs RemoteRejected never
+0
+resend ListTaskPushNotificationConfigs RemoteRejected policy
+0
+resend ListTaskPushNotificationConfigs RemoteAccepted eligible
+0
+resend ListTaskPushNotificationConfigs RemoteAccepted never
+0
+resend ListTaskPushNotificationConfigs RemoteAccepted policy
+0
+resend ListTaskPushNotificationConfigs Completed eligible
+0
+resend ListTaskPushNotificationConfigs Completed never
+0
+resend ListTaskPushNotificationConfigs Completed policy
+0
+resend ListTaskPushNotificationConfigs NotTransmitted eligible ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs NotTransmitted never ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs NotTransmitted policy ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs Unknown eligible ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs Unknown never ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs Unknown policy ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs RemoteRejected eligible ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs RemoteRejected never ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs RemoteRejected policy ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs RemoteAccepted eligible ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs RemoteAccepted never ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs RemoteAccepted policy ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs Completed eligible ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs Completed never ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs Completed policy ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs NotTransmitted eligible ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs NotTransmitted never ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs NotTransmitted policy ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs Unknown eligible ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs Unknown never ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs Unknown policy ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs RemoteRejected eligible ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+1
+resend ListTaskPushNotificationConfigs RemoteRejected never ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs RemoteRejected policy ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs RemoteAccepted eligible ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs RemoteAccepted never ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs RemoteAccepted policy ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs Completed eligible ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs Completed never ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs Completed policy ListTaskPushNotificationConfigs ListTaskPushNotificationConfigs
+0
+resend ListTaskPushNotificationConfigs NotTransmitted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTaskPushNotificationConfigs NotTransmitted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTaskPushNotificationConfigs NotTransmitted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTaskPushNotificationConfigs Unknown eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTaskPushNotificationConfigs Unknown never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTaskPushNotificationConfigs Unknown policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTaskPushNotificationConfigs RemoteRejected eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend ListTaskPushNotificationConfigs RemoteRejected never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTaskPushNotificationConfigs RemoteRejected policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTaskPushNotificationConfigs RemoteAccepted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTaskPushNotificationConfigs RemoteAccepted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTaskPushNotificationConfigs RemoteAccepted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTaskPushNotificationConfigs Completed eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTaskPushNotificationConfigs Completed never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend ListTaskPushNotificationConfigs Completed policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend DeleteTaskPushNotificationConfig NotTransmitted eligible
+1
+resend DeleteTaskPushNotificationConfig NotTransmitted never
+1
+resend DeleteTaskPushNotificationConfig NotTransmitted policy
+1
+resend DeleteTaskPushNotificationConfig Unknown eligible
+0
+resend DeleteTaskPushNotificationConfig Unknown never
+0
+resend DeleteTaskPushNotificationConfig Unknown policy
+0
+resend DeleteTaskPushNotificationConfig RemoteRejected eligible
+1
+resend DeleteTaskPushNotificationConfig RemoteRejected never
+0
+resend DeleteTaskPushNotificationConfig RemoteRejected policy
+0
+resend DeleteTaskPushNotificationConfig RemoteAccepted eligible
+0
+resend DeleteTaskPushNotificationConfig RemoteAccepted never
+0
+resend DeleteTaskPushNotificationConfig RemoteAccepted policy
+0
+resend DeleteTaskPushNotificationConfig Completed eligible
+0
+resend DeleteTaskPushNotificationConfig Completed never
+0
+resend DeleteTaskPushNotificationConfig Completed policy
+0
+resend DeleteTaskPushNotificationConfig NotTransmitted eligible DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig NotTransmitted never DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig NotTransmitted policy DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig Unknown eligible DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig Unknown never DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig Unknown policy DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig RemoteRejected eligible DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig RemoteRejected never DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig RemoteRejected policy DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig RemoteAccepted eligible DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig RemoteAccepted never DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig RemoteAccepted policy DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig Completed eligible DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig Completed never DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig Completed policy DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig NotTransmitted eligible DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig NotTransmitted never DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig NotTransmitted policy DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig Unknown eligible DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig Unknown never DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig Unknown policy DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig RemoteRejected eligible DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+1
+resend DeleteTaskPushNotificationConfig RemoteRejected never DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig RemoteRejected policy DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig RemoteAccepted eligible DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig RemoteAccepted never DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig RemoteAccepted policy DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig Completed eligible DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig Completed never DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig Completed policy DeleteTaskPushNotificationConfig DeleteTaskPushNotificationConfig
+0
+resend DeleteTaskPushNotificationConfig NotTransmitted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend DeleteTaskPushNotificationConfig NotTransmitted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend DeleteTaskPushNotificationConfig NotTransmitted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend DeleteTaskPushNotificationConfig Unknown eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend DeleteTaskPushNotificationConfig Unknown never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend DeleteTaskPushNotificationConfig Unknown policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend DeleteTaskPushNotificationConfig RemoteRejected eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend DeleteTaskPushNotificationConfig RemoteRejected never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend DeleteTaskPushNotificationConfig RemoteRejected policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend DeleteTaskPushNotificationConfig RemoteAccepted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend DeleteTaskPushNotificationConfig RemoteAccepted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend DeleteTaskPushNotificationConfig RemoteAccepted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend DeleteTaskPushNotificationConfig Completed eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend DeleteTaskPushNotificationConfig Completed never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend DeleteTaskPushNotificationConfig Completed policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetExtendedAgentCard NotTransmitted eligible
+1
+resend GetExtendedAgentCard NotTransmitted never
+1
+resend GetExtendedAgentCard NotTransmitted policy
+1
+resend GetExtendedAgentCard Unknown eligible
+1
+resend GetExtendedAgentCard Unknown never
+1
+resend GetExtendedAgentCard Unknown policy
+1
+resend GetExtendedAgentCard RemoteRejected eligible
+1
+resend GetExtendedAgentCard RemoteRejected never
+0
+resend GetExtendedAgentCard RemoteRejected policy
+0
+resend GetExtendedAgentCard RemoteAccepted eligible
+0
+resend GetExtendedAgentCard RemoteAccepted never
+0
+resend GetExtendedAgentCard RemoteAccepted policy
+0
+resend GetExtendedAgentCard Completed eligible
+0
+resend GetExtendedAgentCard Completed never
+0
+resend GetExtendedAgentCard Completed policy
+0
+resend GetExtendedAgentCard NotTransmitted eligible GetExtendedAgentCard
+1
+resend GetExtendedAgentCard NotTransmitted never GetExtendedAgentCard
+1
+resend GetExtendedAgentCard NotTransmitted policy GetExtendedAgentCard
+1
+resend GetExtendedAgentCard Unknown eligible GetExtendedAgentCard
+1
+resend GetExtendedAgentCard Unknown never GetExtendedAgentCard
+1
+resend GetExtendedAgentCard Unknown policy GetExtendedAgentCard
+1
+resend GetExtendedAgentCard RemoteRejected eligible GetExtendedAgentCard
+1
+resend GetExtendedAgentCard RemoteRejected never GetExtendedAgentCard
+0
+resend GetExtendedAgentCard RemoteRejected policy GetExtendedAgentCard
+0
+resend GetExtendedAgentCard RemoteAccepted eligible GetExtendedAgentCard
+0
+resend GetExtendedAgentCard RemoteAccepted never GetExtendedAgentCard
+0
+resend GetExtendedAgentCard RemoteAccepted policy GetExtendedAgentCard
+0
+resend GetExtendedAgentCard Completed eligible GetExtendedAgentCard
+0
+resend GetExtendedAgentCard Completed never GetExtendedAgentCard
+0
+resend GetExtendedAgentCard Completed policy GetExtendedAgentCard
+0
+resend GetExtendedAgentCard NotTransmitted eligible GetExtendedAgentCard GetExtendedAgentCard
+1
+resend GetExtendedAgentCard NotTransmitted never GetExtendedAgentCard GetExtendedAgentCard
+1
+resend GetExtendedAgentCard NotTransmitted policy GetExtendedAgentCard GetExtendedAgentCard
+1
+resend GetExtendedAgentCard Unknown eligible GetExtendedAgentCard GetExtendedAgentCard
+1
+resend GetExtendedAgentCard Unknown never GetExtendedAgentCard GetExtendedAgentCard
+1
+resend GetExtendedAgentCard Unknown policy GetExtendedAgentCard GetExtendedAgentCard
+1
+resend GetExtendedAgentCard RemoteRejected eligible GetExtendedAgentCard GetExtendedAgentCard
+1
+resend GetExtendedAgentCard RemoteRejected never GetExtendedAgentCard GetExtendedAgentCard
+0
+resend GetExtendedAgentCard RemoteRejected policy GetExtendedAgentCard GetExtendedAgentCard
+0
+resend GetExtendedAgentCard RemoteAccepted eligible GetExtendedAgentCard GetExtendedAgentCard
+0
+resend GetExtendedAgentCard RemoteAccepted never GetExtendedAgentCard GetExtendedAgentCard
+0
+resend GetExtendedAgentCard RemoteAccepted policy GetExtendedAgentCard GetExtendedAgentCard
+0
+resend GetExtendedAgentCard Completed eligible GetExtendedAgentCard GetExtendedAgentCard
+0
+resend GetExtendedAgentCard Completed never GetExtendedAgentCard GetExtendedAgentCard
+0
+resend GetExtendedAgentCard Completed policy GetExtendedAgentCard GetExtendedAgentCard
+0
+resend GetExtendedAgentCard NotTransmitted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetExtendedAgentCard NotTransmitted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetExtendedAgentCard NotTransmitted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetExtendedAgentCard Unknown eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetExtendedAgentCard Unknown never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetExtendedAgentCard Unknown policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetExtendedAgentCard RemoteRejected eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+1
+resend GetExtendedAgentCard RemoteRejected never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetExtendedAgentCard RemoteRejected policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetExtendedAgentCard RemoteAccepted eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetExtendedAgentCard RemoteAccepted never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetExtendedAgentCard RemoteAccepted policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetExtendedAgentCard Completed eligible jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetExtendedAgentCard Completed never jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+resend GetExtendedAgentCard Completed policy jev.Infer jev.ListModels SendMessage SendStreamingMessage GetTask ListTasks CancelTask SubscribeToTask CreateTaskPushNotificationConfig GetTaskPushNotificationConfig ListTaskPushNotificationConfigs DeleteTaskPushNotificationConfig GetExtendedAgentCard
+0
+certainty NotTransmitted
+1
+certainty Unknown
+0
+certainty RemoteRejected
+1
+certainty RemoteAccepted
+0
+certainty Completed
+0

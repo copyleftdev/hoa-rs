@@ -1,0 +1,28 @@
+[package]
+name = "hoa-a2a-client"
+description = "A2A 1.0 client operations over the HOA transport."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[package.metadata.hoa]
+family = "a2a"
+kind = "runtime"
+
+[dependencies]
+hoa-core = { workspace = true }
+hoa-a2a-types = { workspace = true }
+hoa-transport = { workspace = true, features = ["http1"] }
+hoa-codec = { workspace = true }
+aws-lc-rs = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros"] }
+
+[lints]
+workspace = true

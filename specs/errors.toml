@@ -1,0 +1,262 @@
+# Error map (RFC-0013, HOA-035). Every upstream error maps to one HOA kind, keeps its raw code,
+# and states the certainty it proves and whether the retry classifier may resend.
+# retry: never | eligible (always allowed) | policy (only with an explicit consumer policy).
+schema = "hoa/v1/errors"
+kinds = ["Validation", "Serialization", "Protocol", "Transport", "Authentication",
+         "ResourceExhausted", "RateLimited", "DeadlineExceeded", "Cancelled", "UnsupportedVersion",
+         "Remote"]
+
+[[error]]
+source = "a2a"
+name = "TaskNotFoundError"
+jsonrpc = -32001
+grpc = "NOT_FOUND"
+http = 404
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§5.4"
+
+[[error]]
+source = "a2a"
+name = "TaskNotCancelableError"
+jsonrpc = -32002
+grpc = "FAILED_PRECONDITION"
+http = 400
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§5.4"
+
+[[error]]
+source = "a2a"
+name = "PushNotificationNotSupportedError"
+jsonrpc = -32003
+grpc = "FAILED_PRECONDITION"
+http = 400
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§5.4"
+
+[[error]]
+source = "a2a"
+name = "UnsupportedOperationError"
+jsonrpc = -32004
+grpc = "FAILED_PRECONDITION"
+http = 400
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§5.4"
+
+[[error]]
+source = "a2a"
+name = "ContentTypeNotSupportedError"
+jsonrpc = -32005
+grpc = "INVALID_ARGUMENT"
+http = 400
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§5.4"
+
+[[error]]
+source = "a2a"
+name = "InvalidAgentResponseError"
+jsonrpc = -32006
+grpc = "INTERNAL"
+http = 500
+kind = "Remote"
+certainty = "Unknown"
+retry = "policy"
+cite = "§5.4; the agent may have acted"
+
+[[error]]
+source = "a2a"
+name = "ExtendedAgentCardNotConfiguredError"
+jsonrpc = -32007
+grpc = "FAILED_PRECONDITION"
+http = 400
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§5.4"
+
+[[error]]
+source = "a2a"
+name = "ExtensionSupportRequiredError"
+jsonrpc = -32008
+grpc = "FAILED_PRECONDITION"
+http = 400
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§5.4"
+
+[[error]]
+source = "a2a"
+name = "VersionNotSupportedError"
+jsonrpc = -32009
+grpc = "FAILED_PRECONDITION"
+http = 400
+kind = "UnsupportedVersion"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§5.4, §3.6.2"
+
+[[error]]
+source = "jsonrpc"
+name = "JSONParseError"
+jsonrpc = -32700
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§9.5"
+
+[[error]]
+source = "jsonrpc"
+name = "InvalidRequestError"
+jsonrpc = -32600
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§9.5"
+
+[[error]]
+source = "jsonrpc"
+name = "MethodNotFoundError"
+jsonrpc = -32601
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§9.5"
+
+[[error]]
+source = "jsonrpc"
+name = "InvalidParamsError"
+jsonrpc = -32602
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§9.5"
+
+[[error]]
+source = "jsonrpc"
+name = "InternalError"
+jsonrpc = -32603
+kind = "Remote"
+certainty = "Unknown"
+retry = "policy"
+cite = "§9.5"
+
+[[error]]
+source = "a2a-http"
+name = "Unauthorized"
+grpc = "UNAUTHENTICATED"
+http = 401
+kind = "Authentication"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§3.3.2"
+
+[[error]]
+source = "a2a-http"
+name = "Forbidden"
+grpc = "PERMISSION_DENIED"
+http = 403
+kind = "Authentication"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "§3.3.2"
+
+[[error]]
+source = "a2a-http"
+name = "ServiceUnavailable"
+grpc = "UNAVAILABLE"
+http = 503
+kind = "Remote"
+certainty = "Unknown"
+retry = "policy"
+cite = "§3.3.2 system errors; MAY carry Retry-After"
+
+[[error]]
+source = "jev"
+name = "BadRequest"
+http = 400
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "api/errors: request rule broken, or max_tokens_exceeded"
+
+[[error]]
+source = "jev"
+name = "Unauthorized"
+http = 401
+kind = "Authentication"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "api/errors"
+
+[[error]]
+source = "jev"
+name = "PaymentRequired"
+http = 402
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "not in api/errors; observed 2026-12-05 as billing_error (F-08)"
+
+[[error]]
+source = "jev"
+name = "PayloadTooLarge"
+http = 413
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "api/errors: body over 32 MiB"
+
+[[error]]
+source = "jev"
+name = "UnsupportedMediaType"
+http = 415
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "api/errors: Content-Encoding"
+
+[[error]]
+source = "jev"
+name = "UnprocessableEntity"
+http = 422
+kind = "Remote"
+certainty = "RemoteRejected"
+retry = "never"
+cite = "api/errors; OpenAPI HTTPValidationError"
+
+[[error]]
+source = "jev"
+name = "TooManyRequests"
+http = 429
+kind = "RateLimited"
+certainty = "RemoteRejected"
+retry = "eligible"
+cite = "api/errors: back off and retry"
+
+[[error]]
+source = "jev"
+name = "Overloaded"
+http = 529
+kind = "RateLimited"
+certainty = "RemoteRejected"
+retry = "eligible"
+cite = "api/errors: temporarily overloaded, retry after a short delay"
+
+[[error]]
+source = "jev"
+name = "ServerError"
+http = "5xx"
+kind = "Remote"
+certainty = "Unknown"
+retry = "policy"
+cite = "not documented; no execution guarantee"

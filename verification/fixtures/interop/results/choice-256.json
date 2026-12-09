@@ -1,0 +1,10 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-choice-256",
+ "error": {
+  "kind": "Validation",
+  "certainty": "NotTransmitted",
+  "refusal": "choice_criteria_count",
+  "body": ""
+ }
+}

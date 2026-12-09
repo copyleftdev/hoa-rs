@@ -1,0 +1,17 @@
+{
+ "name": "schema-not-a-string",
+ "message": {
+  "messageId": "m-schema-not-a-string",
+  "role": "ROLE_USER",
+  "parts": [
+   {
+    "data": {
+     "schema": 1,
+     "request_id": "r"
+    },
+    "mediaType": "application/json"
+   }
+  ]
+ },
+ "expect": "none"
+}

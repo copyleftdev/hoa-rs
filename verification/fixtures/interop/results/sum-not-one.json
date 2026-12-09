@@ -1,0 +1,24 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-sum-not-one",
+ "requested_model": "jev-latest",
+ "response": {
+  "model": "jev-1.14.0",
+  "answers": {
+   "tone": {
+    "type": "choice",
+    "choice": "calm",
+    "confidence": 0.7,
+    "probabilities": {
+     "angry": 0.25,
+     "calm": 0.8,
+     "excited": 0.05
+    }
+   }
+  },
+  "usage": {
+   "input_tokens": 120,
+   "output_tokens": 12
+  }
+ }
+}

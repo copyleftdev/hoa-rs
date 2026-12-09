@@ -1,0 +1,32 @@
+[package]
+name = "hoa-jev-client"
+description = "Jev System One execution over the HOA transport."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[package.metadata.hoa]
+family = "jev"
+kind = "runtime"
+
+[dependencies]
+hoa-core = { workspace = true }
+hoa-jev-types = { workspace = true }
+hoa-transport = { workspace = true, features = ["http1"] }
+hoa-codec = { workspace = true }
+rustls = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros"] }
+
+# The live smoke run (RFC-0022, HOA-056): `make qualify` runs it through tools/live_smoke.py.
+[[example]]
+name = "live_smoke"
+
+[lints]
+workspace = true

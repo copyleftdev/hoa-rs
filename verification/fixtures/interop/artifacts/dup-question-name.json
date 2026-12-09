@@ -1,0 +1,8 @@
+{
+ "name": "dup-question-name",
+ "request_hex": "7b226d6f64656c223a226a65762d6c6174657374222c227374617465223a2273222c227175657374696f6e73223a7b2271223a7b2274797065223a226e6f756c227d2c2271223a7b2274797065223a226e6f756c222c22696e737472756374696f6e73223a227365636f6e64227d7d7d",
+ "status": null,
+ "body": "",
+ "retry_after": null,
+ "artifact": "{\"artifactId\":\"req-dup-question-name\",\"name\":\"jev-inference-result\",\"parts\":[{\"data\":{\"schema\":\"urn:hoa:jev:inference-result:1\",\"request_id\":\"req-dup-question-name\",\"error\":{\"kind\":\"Validation\",\"certainty\":\"NotTransmitted\",\"refusal\":\"duplicate_key\",\"body\":\"\"}},\"mediaType\":\"application/json\"}]}"
+}

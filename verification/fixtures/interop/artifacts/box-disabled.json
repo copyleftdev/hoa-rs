@@ -1,0 +1,8 @@
+{
+ "name": "box-disabled",
+ "request_hex": "7b226d6f64656c223a20226a65762d6c6174657374222c20227374617465223a20224920776173206368617267656420747769636520666f72206d7920737562736372697074696f6e2074686973206d6f6e74682e20506c6561736520726566756e6420746865206578747261206368617267652e222c20227175657374696f6e73223a207b227768657265223a207b2274797065223a2022626f78222c2022696e737472756374696f6e73223a20224c6f636174652069742e227d7d7d",
+ "status": null,
+ "body": "",
+ "retry_after": null,
+ "artifact": "{\"artifactId\":\"req-box-disabled\",\"name\":\"jev-inference-result\",\"parts\":[{\"data\":{\"schema\":\"urn:hoa:jev:inference-result:1\",\"request_id\":\"req-box-disabled\",\"error\":{\"kind\":\"Validation\",\"certainty\":\"NotTransmitted\",\"refusal\":\"experimental_disabled\",\"body\":\"\"}},\"mediaType\":\"application/json\"}]}"
+}

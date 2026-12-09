@@ -1,0 +1,48 @@
+[package]
+name = "hoa"
+description = "Optional facade over the HOA crates, selected by feature."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[package.metadata.hoa]
+family = "facade"
+kind = "facade"
+
+[dependencies]
+hoa-core = { workspace = true, optional = true }
+hoa-jev-types = { workspace = true, optional = true }
+hoa-jev-client = { workspace = true, optional = true }
+hoa-a2a-types = { workspace = true, optional = true }
+hoa-a2a-client = { workspace = true, optional = true }
+hoa-a2a-server = { workspace = true, optional = true }
+hoa-codec = { workspace = true, optional = true }
+hoa-transport = { workspace = true, optional = true }
+hoa-interop = { workspace = true, optional = true }
+
+# RFC-0002 feature matrix. No default features: the consumer names what it links.
+# A feature of one family never compiles a crate of the other (HOA-004); only `interop` joins them.
+[features]
+default = []
+# `jev` and `a2a-client` expose hoa-transport, which their clients already link, so a consumer
+# can name the credentials, limits and targets a client is built from (#68).
+jev = ["dep:hoa-core", "dep:hoa-jev-types", "dep:hoa-jev-client", "dep:hoa-transport"]
+a2a = ["dep:hoa-core", "dep:hoa-a2a-types"]
+a2a-client = ["a2a", "dep:hoa-a2a-client", "dep:hoa-transport"]
+a2a-server = ["a2a", "dep:hoa-a2a-server"]
+http1 = ["dep:hoa-transport", "hoa-transport/http1"]
+http2 = ["dep:hoa-transport"]
+sse = ["dep:hoa-codec"]
+grpc = ["dep:hoa-transport"]
+interop = ["jev", "a2a", "dep:hoa-interop"]
+tracing = ["dep:hoa-transport", "hoa-transport/tracing"]
+simd-json = ["dep:hoa-codec"]
+experimental-box = ["jev", "hoa-jev-types/experimental-box"]
+
+[lints]
+workspace = true

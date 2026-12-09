@@ -1,0 +1,13 @@
+{
+ "name": "text-only",
+ "message": {
+  "messageId": "m-text-only",
+  "role": "ROLE_USER",
+  "parts": [
+   {
+    "text": "Example input"
+   }
+  ]
+ },
+ "expect": "none"
+}

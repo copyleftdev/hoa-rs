@@ -1,0 +1,11 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-http-401",
+ "requested_model": "jev-latest",
+ "error": {
+  "kind": "Authentication",
+  "certainty": "RemoteRejected",
+  "status": 401,
+  "body": "eyJlcnJvciI6eyJ0eXBlIjoiYXV0aGVudGljYXRpb24iLCJtZXNzYWdlIjoibm8ga2V5In19"
+ }
+}

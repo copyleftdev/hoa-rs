@@ -1,0 +1,18 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-noul",
+ "requested_model": "jev-latest",
+ "response": {
+  "model": "jev-1.14.0",
+  "answers": {
+   "billing": {
+    "type": "noul",
+    "noul": 0.98
+   }
+  },
+  "usage": {
+   "input_tokens": 120,
+   "output_tokens": 12
+  }
+ }
+}

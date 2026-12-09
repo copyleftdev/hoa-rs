@@ -1,0 +1,21 @@
+[package]
+name = "hoa-a2a-types"
+description = "A2A 1.0 objects, validation and the task lifecycle validator, built from the pinned specification."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[package.metadata.hoa]
+family = "a2a"
+kind = "types"
+
+[dependencies]
+hoa-core = { workspace = true }
+
+[lints]
+workspace = true

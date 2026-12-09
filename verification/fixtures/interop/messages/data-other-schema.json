@@ -1,0 +1,17 @@
+{
+ "name": "data-other-schema",
+ "message": {
+  "messageId": "m-data-other-schema",
+  "role": "ROLE_USER",
+  "parts": [
+   {
+    "data": {
+     "schema": "https://example.com/order/1",
+     "id": 1
+    },
+    "mediaType": "application/json"
+   }
+  ]
+ },
+ "expect": "none"
+}

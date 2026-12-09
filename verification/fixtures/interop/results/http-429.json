@@ -1,0 +1,12 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-http-429",
+ "requested_model": "jev-latest",
+ "error": {
+  "kind": "RateLimited",
+  "certainty": "RemoteRejected",
+  "status": 429,
+  "retry_after": "3",
+  "body": "eyJlcnJvciI6eyJ0eXBlIjoicmF0ZV9saW1pdCIsIm1lc3NhZ2UiOiJzbG93IGRvd24ifX0="
+ }
+}

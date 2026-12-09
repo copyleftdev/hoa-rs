@@ -1,0 +1,10 @@
+{
+ "schema": "urn:hoa:jev:inference-result:1",
+ "request_id": "req-type-unknown",
+ "error": {
+  "kind": "Validation",
+  "certainty": "NotTransmitted",
+  "refusal": "unknown_question_type",
+  "body": ""
+ }
+}
