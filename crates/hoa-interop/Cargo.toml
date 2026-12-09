@@ -29,8 +29,15 @@ hoa-a2a-server = { workspace = true }
 
 [dev-dependencies]
 hoa-codec = { workspace = true }
-hoa-transport = { workspace = true, features = ["http1"] }
+hoa-transport = { workspace = true, features = ["http1", "recorded"] }
+rustls = { workspace = true }
 tokio = { workspace = true, features = ["macros"] }
+
+# Countinghouse: an accounts-payable desk of agents on Jev and A2A. `--recorded` replays a live
+# Jev response; `cargo test` runs it that way.
+[[example]]
+name = "countinghouse"
+test = true
 
 [lints]
 workspace = true

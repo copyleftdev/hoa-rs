@@ -48,6 +48,19 @@ Everything that comes from outside has a bound, and you set it: body size, nesti
 
 Every crate is `#![forbid(unsafe_code)]`, and each one's front page on docs.rs has a worked example.
 
+## Example: Countinghouse
+
+[Countinghouse](crates/hoa-interop/examples/countinghouse) is an accounts-payable desk run by agents. A clerk sends the day's invoices to an auditor agent over A2A. The auditor asks Jev three typed questions about each one (is it a duplicate, which ledger category, how risky) and answers with an A2A artifact. A controller turns those answers into decisions with its own rules and sends what it approved to a treasurer agent, which answers with a payment run. The vendors are made up.
+
+```sh
+# Replays a recorded Jev response: no key, no network.
+cargo run -p hoa-interop --example countinghouse -- --recorded
+# Asks Jev itself, with your TypeSafe API key.
+cargo run -p hoa-interop --example countinghouse -- --live KEY_FILE /etc/ssl/certs/ca-certificates.crt
+```
+
+The agents share one process, so their A2A messages go through the server's JSON-RPC dispatch rather than over HTTP.
+
 ## Status
 
 hoa is pre-1.0. Until 1.0, a breaking change takes a minor version bump, and a SemVer check refuses a release that breaks the API without one.
