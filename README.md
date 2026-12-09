@@ -77,6 +77,22 @@ The patients, regions, rules and clinical notes are made up, and nothing in the 
 cargo run -p hoa-interop --example apothecary -- --recorded
 ```
 
+## Example: Tracewright
+
+[Tracewright](crates/hoa-interop/examples/tracewright) is an incident review by agents. It pairs Jev with [vajra](https://github.com/copyleftdev/vajra), a deterministic structural-analysis engine:
+
+- A tracer agent reviews a log corpus from a made-up outage with two MCP tool calls to `vajra-mcp`. `vajra_cascade` finds, on each component, the last event before its first failure. `vajra_drift` shows what changed between the quiet window and the incident.
+- An analyst asks Jev about every chain in one request: what part it played (root cause, propagated or unrelated), how likely it is the root cause, what kind of cause it was, and how severe the incident was.
+- The desk names the root cause by its own rule. A scribe agent streams the written review back over A2A, one section per artifact chunk, and the desk checks the stream against A2A's rules as it reads it.
+
+The corpus includes a disk alarm that fires before the real cause. Taking the earliest failure as the cause would blame it; the review rules it out.
+
+The logs, services and people are fictional. `--recorded` replays Jev's response and vajra's tool replies from a live run, so it needs no key and no vajra install; `--live` starts `vajra-mcp` and calls Jev.
+
+```sh
+cargo run -p hoa-interop --example tracewright -- --recorded
+```
+
 ## Status
 
 hoa is pre-1.0. Until 1.0, a breaking change takes a minor version bump, and a SemVer check refuses a release that breaks the API without one.

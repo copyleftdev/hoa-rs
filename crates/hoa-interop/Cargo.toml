@@ -46,5 +46,11 @@ test = true
 name = "apothecary"
 test = true
 
+# Tracewright: an incident review pairing Jev with vajra's MCP tools. `cargo test` runs it
+# recorded, with no vajra install.
+[[example]]
+name = "tracewright"
+test = true
+
 [lints]
 workspace = true
