@@ -52,5 +52,11 @@ test = true
 name = "tracewright"
 test = true
 
+# Strongroom: a bank's loan-funding round pairing Jev with agent-calc. `cargo test` runs it
+# recorded, with no agent-calc install.
+[[example]]
+name = "strongroom"
+test = true
+
 [lints]
 workspace = true

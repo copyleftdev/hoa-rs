@@ -105,6 +105,22 @@ The logs, services and people are fictional. `--recorded` replays Jev's answer a
 cargo run -p hoa-interop --example tracewright -- --recorded
 ```
 
+### Strongroom: a bank's lending round
+
+[Strongroom](crates/hoa-interop/examples/strongroom) is a made-up bank's lending desk deciding which of eight business loans to fund. It pairs Jev with [agent-calc](https://github.com/copyleftdev/agent-calc), a calculator for agents that does exact arithmetic.
+
+An intake agent hands over the applications. A quant agent asks agent-calc for each loan's monthly payment and its value to the bank at the bank's cost of funds, to the cent. An analyst then asks Jev three questions about every relationship manager's memo in one request: how likely the borrower is to fall 90 days behind, what the main risk is, and whether the memo shows signs of misrepresentation. A loan Jev flags waits with a credit committee agent (in A2A's `INPUT_REQUIRED` state) until a credit officer answers.
+
+The quant turns Jev's probability into an expected loss and takes it off each loan's value. A linear program in agent-calc then chooses the loans worth the most within the desk's limits on cash, capital and property lending. The desk doesn't trust the program's floating-point answer on its own: it checks every limit again with exact arithmetic before a scribe agent streams the minutes back.
+
+One memo reports revenue that disagrees with the audited accounts, and the gap turns out to be sales to a company owned by the CEO's brother. Jev flags it and the committee holds it. Most of the other loans earn less than their expected loss at the rates asked, so in the recorded run the desk funds two of the eight.
+
+The bank, borrowers, memos and people are fictional. `--recorded` replays Jev's answer and agent-calc's replies from a live run, so you need neither a key nor agent-calc installed; `--live` runs `agent-calc` and calls Jev.
+
+```sh
+cargo run -p hoa-interop --example strongroom -- --recorded
+```
+
 ## Status
 
 hoa hasn't reached 1.0 yet. Until it does, any change that breaks your code comes with a new minor version, and an automatic check stops a release that breaks the API without one.
