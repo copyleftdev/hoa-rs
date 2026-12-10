@@ -1,6 +1,7 @@
 //! The lending desk: collects the applications, has the quant price them, asks Jev about every
-//! memo through the analyst, holds red-flagged loans with the committee, has the quant pick the
-//! book, and has the scribe write the minutes.
+//! memo through the analyst, holds red-flagged loans with the committee, has the quant price a
+//! counter-offer for each loan worth less than its expected loss, asks Jev how each borrower will
+//! take its offer, has the quant pick the book, and has the scribe write the minutes.
 
 use std::sync::Mutex;
 
@@ -13,7 +14,7 @@ use hoa_jev_client::JevClient;
 use hoa_jev_types::{RequestOptions, Response, validate_request};
 
 use crate::agents::{Committee, Intake, Quant, Scribe};
-use crate::analyst::{self, Priced, Verdict};
+use crate::analyst::{self, Offer, Priced, Reply, Verdict};
 use crate::book::{self, Loan, ROUND};
 use crate::calc::{Calculator, Calls};
 use crate::wire::{array, encoded, object, quoted, rpc, send, state_of, stream, text};
@@ -28,10 +29,41 @@ pub(crate) const OFFICER_NOTE: &str =
 /// How the round ended for one loan.
 #[derive(Debug, Clone)]
 pub(crate) struct Fate {
+    /// The risk-adjusted value at the asked rate.
     pub(crate) risk_adjusted: String,
+    /// The counter-offer, if the loan got one.
+    pub(crate) offer: Option<Offer>,
+    /// Jev's answers about the counter-offer.
+    pub(crate) reply: Option<Reply>,
+    /// The risk-adjusted value at the offer, with Jev's new default probability.
+    pub(crate) at_offer: Option<String>,
+    /// The expected value the linear program weighed.
+    pub(crate) value: String,
     pub(crate) fund: bool,
     /// The committee task's states, if the loan was held.
     pub(crate) hold: Vec<String>,
+}
+
+/// One Jev request as answered.
+#[derive(Debug)]
+pub(crate) struct JevRun {
+    pub(crate) requested: String,
+    pub(crate) model: String,
+    pub(crate) usage: String,
+    pub(crate) raw: Vec<u8>,
+    pub(crate) questions: usize,
+}
+
+impl JevRun {
+    fn of(response: &Response, questions: usize) -> Self {
+        Self {
+            requested: response.requested().as_str().to_owned(),
+            model: response.model().as_str().to_owned(),
+            usage: encoded(&Value::Object(response.usage().clone())),
+            raw: response.raw().to_vec(),
+            questions,
+        }
+    }
 }
 
 /// The finished round.
@@ -48,10 +80,10 @@ pub(crate) struct Round {
     pub(crate) calls: usize,
     pub(crate) states: Vec<String>,
     pub(crate) document: String,
-    pub(crate) requested: String,
-    pub(crate) model: String,
-    pub(crate) usage: String,
-    pub(crate) raw: Vec<u8>,
+    /// The analyst's request about every memo.
+    pub(crate) analysis: JevRun,
+    /// The analyst's request about the counter-offers, if any were made.
+    pub(crate) offers: Option<JevRun>,
     pub(crate) calc_raw: Vec<u8>,
 }
 
@@ -68,18 +100,23 @@ fn artifact_data(task: &Object) -> Result<&Object, String> {
         .ok_or("the artifact has no data".into())
 }
 
-/// The analyst's Jev call, through the A2A inference adapter.
-async fn analyse(jev: JevClient, priced: &[Priced], max_bytes: usize) -> Result<Response, String> {
-    let raw = analyst::request(priced);
-    let request = validate_request(&raw, RequestOptions::default())
+/// One analyst Jev call, through the A2A inference adapter.
+async fn analyse(
+    jev: JevClient,
+    raw: &[u8],
+    name: &str,
+    max_bytes: usize,
+) -> Result<Response, String> {
+    let request = validate_request(raw, RequestOptions::default())
         .map_err(|r| format!("analyst request invalid: {} at {}", r.code.name(), r.at))?;
     let agent = InferenceServiceAdapter::new(jev, RequestOptions::default());
     let data = format!(
-        "{{\"schema\":{},\"request_id\":\"credit-1\",\"payload\":{}}}",
+        "{{\"schema\":{},\"request_id\":{},\"payload\":{}}}",
         quoted(REQUEST_SCHEMA),
-        String::from_utf8_lossy(&raw)
+        quoted(name),
+        String::from_utf8_lossy(raw)
     );
-    let task = send(&agent, &rpc("SendMessage", "desk-credit-1", &data)).await?;
+    let task = send(&agent, &rpc("SendMessage", &format!("desk-{name}"), &data)).await?;
     let first = array(&task, "artifacts")
         .first()
         .ok_or("the analysis has no artifact")?;
@@ -189,21 +226,87 @@ fn verdicts_json(loans: &[Loan], verdicts: &[Verdict]) -> String {
     format!("\"verdicts\":[{}]", items.join(","))
 }
 
-fn outcomes(loans: &[Loan], data: &Object, holds: Vec<Vec<String>>) -> Result<Vec<Fate>, String> {
-    let items = array(data, "loans");
+/// The quant's offer phase read back: each loan's risk-adjusted value and counter-offer.
+fn offers(loans: &[Loan], data: &Object) -> Result<Vec<(String, Option<Offer>)>, String> {
     loans
         .iter()
+        .map(|loan| {
+            let o = crate::quant::entry(data, "loans", loan)?;
+            let value = text(o, "risk_adjusted")
+                .ok_or(format!("{}: no risk-adjusted value", loan.id))?
+                .to_owned();
+            let offer = match o.get("offer") {
+                Some(Value::Object(offer)) => {
+                    let Some(Value::Number(bp)) = offer.get("rate_bp") else {
+                        return Err(format!("{}: the offer has no rate", loan.id));
+                    };
+                    let field = |k: &str| {
+                        text(offer, k)
+                            .map(str::to_owned)
+                            .ok_or(format!("{}: the offer has no {k}", loan.id))
+                    };
+                    Some(Offer {
+                        rate_bp: bp.text().parse().map_err(|_| "offer rate")?,
+                        payment: field("payment")?,
+                        margin: field("margin")?,
+                    })
+                }
+                _ => None,
+            };
+            Ok((value, offer))
+        })
+        .collect()
+}
+
+/// The terms the quant values in its allocate phase, one per loan.
+fn terms_json(
+    loans: &[Loan],
+    verdicts: &[Verdict],
+    asked: &[(String, Option<Offer>)],
+    replies: &[Option<Reply>],
+) -> String {
+    let items: Vec<String> = loans
+        .iter()
+        .zip(verdicts)
+        .zip(asked.iter().zip(replies))
+        .map(|((l, v), ((value, offer), reply))| match (offer, reply) {
+            (Some(o), Some(r)) => format!(
+                "{{\"id\":{},\"hold\":false,\"offer_bp\":{},\"accept\":{},\"default\":{}}}",
+                quoted(&l.id),
+                o.rate_bp,
+                r.accept,
+                r.default
+            ),
+            _ => format!(
+                "{{\"id\":{},\"hold\":{},\"risk_adjusted\":{}}}",
+                quoted(&l.id),
+                held(v),
+                quoted(value)
+            ),
+        })
+        .collect();
+    format!("\"terms\":[{}]", items.join(","))
+}
+
+fn outcomes(
+    loans: &[Loan],
+    data: &Object,
+    asked: Vec<(String, Option<Offer>)>,
+    replies: Vec<Option<Reply>>,
+    holds: Vec<Vec<String>>,
+) -> Result<Vec<Fate>, String> {
+    loans
+        .iter()
+        .zip(asked.into_iter().zip(replies))
         .zip(holds)
-        .map(|(loan, hold)| {
-            let o = items
-                .iter()
-                .filter_map(object)
-                .find(|o| text(o, "id") == Some(loan.id.as_str()))
-                .ok_or(format!("the allocation leaves out {}", loan.id))?;
+        .map(|((loan, ((risk_adjusted, offer), reply)), hold)| {
+            let o = crate::quant::entry(data, "loans", loan)?;
             Ok(Fate {
-                risk_adjusted: text(o, "risk_adjusted")
-                    .ok_or("no risk-adjusted value")?
-                    .to_owned(),
+                risk_adjusted,
+                offer,
+                reply,
+                at_offer: text(o, "at_offer").map(str::to_owned),
+                value: text(o, "value").ok_or("no value")?.to_owned(),
                 fund: matches!(o.get("fund"), Some(Value::Bool(true))),
                 hold,
             })
@@ -211,9 +314,29 @@ fn outcomes(loans: &[Loan], data: &Object, holds: Vec<Vec<String>>) -> Result<Ve
         .collect()
 }
 
-/// Runs the round with `jev` answering the analyst and `calculator` doing the money.
+/// Asks Jev about the counter-offers, if there are any.
+async fn ask_offers(
+    jev: JevClient,
+    priced: &[Priced],
+    asked: &[(String, Option<Offer>)],
+    max_bytes: usize,
+) -> Result<(Vec<Option<Reply>>, Option<JevRun>), String> {
+    let offers: Vec<Option<Offer>> = asked.iter().map(|(_, o)| o.clone()).collect();
+    let count = offers.iter().flatten().count();
+    if count == 0 {
+        return Ok((vec![None; offers.len()], None));
+    }
+    let raw = analyst::offers_request(priced, &offers);
+    let response = analyse(jev, &raw, "offers-1", max_bytes).await?;
+    let replies = analyst::replies(&response, &offers)?;
+    Ok((replies, Some(JevRun::of(&response, count * 2))))
+}
+
+/// Runs the round: `jev` answers the memo questions and `jev_offers` the counter-offer
+/// questions; `calculator` does the money.
 pub(crate) async fn round(
     jev: JevClient,
+    jev_offers: JevClient,
     calculator: Calculator,
     max_bytes: usize,
 ) -> Result<Round, String> {
@@ -238,10 +361,16 @@ pub(crate) async fn round(
     };
     let pricing = ask_quant(&quant, "price", &applications).await?;
     let priced = priced(&loans, &pricing)?;
-    let response = analyse(jev, &priced, max_bytes).await?;
+    let response = analyse(jev, &analyst::request(&priced), "credit-1", max_bytes).await?;
     let verdicts = analyst::verdicts(&response, loans.len())?;
     let holds = holds(&verdicts, &loans).await?;
     let rest = format!("{applications},{}", verdicts_json(&loans, &verdicts));
+    let asked = offers(&loans, &ask_quant(&quant, "offer", &rest).await?)?;
+    let (replies, offers_run) = ask_offers(jev_offers, &priced, &asked, max_bytes).await?;
+    let rest = format!(
+        "{applications},{}",
+        terms_json(&loans, &verdicts, &asked, &replies)
+    );
     let allocation = ask_quant(&quant, "allocate", &rest).await?;
     let room = allocation.get("room").and_then(object).ok_or("no room")?;
     let left = |k: &str| {
@@ -250,7 +379,7 @@ pub(crate) async fn round(
             .ok_or(format!("no {k} room"))
     };
     let mut round = Round {
-        outcomes: outcomes(&loans, &allocation, holds)?,
+        outcomes: outcomes(&loans, &allocation, asked, replies, holds)?,
         room: [left("funding")?, left("capital")?, left("property")?],
         book_value: text(&allocation, "book_value")
             .ok_or("no book value")?
@@ -259,10 +388,8 @@ pub(crate) async fn round(
         calls: quant.calls.count(),
         states: Vec::new(),
         document: String::new(),
-        requested: response.requested().as_str().to_owned(),
-        model: response.model().as_str().to_owned(),
-        usage: encoded(&Value::Object(response.usage().clone())),
-        raw: response.raw().to_vec(),
+        analysis: JevRun::of(&response, loans.len() * 3),
+        offers: offers_run,
         calc_raw: quant.calls.raw(),
         priced,
         verdicts,

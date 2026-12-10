@@ -3,7 +3,7 @@
 
 use hoa_jev_types::{Answer as Typed, Response};
 
-use crate::book::{Loan, dollars};
+use crate::book::{Loan, dollars, money, percent};
 use crate::wire::quoted;
 
 /// The main risk in a loan.
@@ -102,6 +102,86 @@ pub(crate) fn request(priced: &[Priced]) -> Vec<u8> {
         questions.join(",")
     )
     .into_bytes()
+}
+
+/// A counter-offer the quant priced: the rate, agent-calc's payment at it, and how far the
+/// risk-adjusted value clears the capital the loan uses.
+#[derive(Debug, Clone)]
+pub(crate) struct Offer {
+    pub(crate) rate_bp: u64,
+    pub(crate) payment: String,
+    pub(crate) margin: String,
+}
+
+fn offer_questions(n: usize, p: &Priced, offer: &Offer) -> String {
+    let l = &p.loan;
+    let who = format!("{} ({})", l.id, l.borrower);
+    let terms = format!(
+        "the bank declines the loan at the {} the borrower asked for and offers {} instead: a payment \
+         of {} a month instead of {}",
+        percent(l.rate_bp),
+        percent(offer.rate_bp),
+        money(&offer.payment),
+        money(&p.payment)
+    );
+    format!(
+        "\"o{n}_accept\":{{\"type\":\"noul\",\"instructions\":{}}},\
+         \"o{n}_default\":{{\"type\":\"noul\",\"instructions\":{}}}",
+        quoted(&format!(
+            "{who}: {terms}. Will the borrower accept the counter-offer?"
+        )),
+        quoted(&format!(
+            "{who}: if the borrower accepts the counter-offer at {}, will they fall more than 90 days \
+             behind on a payment before the loan is repaid?",
+            percent(offer.rate_bp)
+        )),
+    )
+}
+
+/// The second Jev request: two questions about each counter-offer, with the same state.
+pub(crate) fn offers_request(priced: &[Priced], offers: &[Option<Offer>]) -> Vec<u8> {
+    let questions: Vec<String> = priced
+        .iter()
+        .zip(offers)
+        .enumerate()
+        .filter_map(|(n, (p, o))| o.as_ref().map(|o| offer_questions(n, p, o)))
+        .collect();
+    format!(
+        "{{\"model\":\"jev-latest\",\"state\":{},\"questions\":{{{}}}}}",
+        quoted(&state(priced)),
+        questions.join(",")
+    )
+    .into_bytes()
+}
+
+/// Jev's two answers about one counter-offer.
+#[derive(Debug, Clone)]
+pub(crate) struct Reply {
+    /// The probability the borrower accepts the offer.
+    pub(crate) accept: f64,
+    /// The probability of a 90-day default at the offered payment.
+    pub(crate) default: f64,
+}
+
+/// Reads Jev's answers about the counter-offers, one per offered loan.
+pub(crate) fn replies(
+    response: &Response,
+    offers: &[Option<Offer>],
+) -> Result<Vec<Option<Reply>>, String> {
+    offers
+        .iter()
+        .enumerate()
+        .map(|(n, o)| {
+            o.as_ref()
+                .map(|_| {
+                    Ok(Reply {
+                        accept: noul(response, &format!("o{n}_accept"))?,
+                        default: noul(response, &format!("o{n}_default"))?,
+                    })
+                })
+                .transpose()
+        })
+        .collect()
 }
 
 /// Jev's three answers about one application.

@@ -106,7 +106,8 @@ impl Handler for Intake {
     }
 }
 
-/// The quant: agent-calc behind A2A. `price` values each loan; `allocate` picks the book.
+/// The quant: agent-calc behind A2A. `price` values each loan; `offer` prices counter-offers;
+/// `allocate` picks the book.
 #[derive(Debug)]
 pub(crate) struct Quant {
     pub(crate) calls: Calls,
@@ -120,9 +121,12 @@ impl Quant {
         let loans = book::from_artifact(data).map_err(|_| ErrorCode::InvalidParams)?;
         let outcome = match text(data, "phase") {
             Some("price") => quant::price(&self.calls, &loans).map(|p| ("pricing", "priced", p)),
-            Some("allocate") => quant::asks(data, &loans)
-                .and_then(|asks| quant::allocate(&self.calls, &loans, &asks))
-                .map(|a| ("allocation", "allocated", a)),
+            Some("offer") => quant::asks(data, &loans)
+                .and_then(|asks| quant::offer(&self.calls, &loans, &asks))
+                .map(|o| ("offers", "priced offers for", o)),
+            Some("allocate") => {
+                quant::allocate(&self.calls, &loans, data).map(|a| ("allocation", "allocated", a))
+            }
             _ => return Err(ErrorCode::InvalidParams),
         };
         // A failed calculation fails the task; the desk reports the reason kept here.

@@ -33,6 +33,9 @@ pub(crate) const PROPERTY: u64 = 10_000_000;
 /// The sectors that count toward `PROPERTY`.
 pub(crate) const PROPERTY_SECTORS: [&str; 2] = ["commercial real estate", "hospitality"];
 
+/// The highest yearly rate an application or a counter-offer may carry, in basis points.
+pub(crate) const MAX_RATE_BP: u64 = 5_000;
+
 /// At most this many applications in a round.
 const MAX_LOANS: usize = 16;
 
@@ -57,6 +60,14 @@ impl Loan {
     /// Whether the loan counts toward the property limit.
     pub(crate) fn property(&self) -> bool {
         PROPERTY_SECTORS.contains(&self.sector.as_str())
+    }
+
+    /// The same loan at another yearly rate.
+    pub(crate) fn at_rate(&self, rate_bp: u64) -> Self {
+        Self {
+            rate_bp,
+            ..self.clone()
+        }
     }
 }
 
@@ -87,7 +98,7 @@ pub(crate) fn loan(o: &Object) -> Result<Loan, String> {
         memo: text(o, "memo").ok_or(format!("{id}: no memo"))?.to_owned(),
     };
     let in_range = (1..=100_000_000).contains(&loan.principal)
-        && (1..=5_000).contains(&loan.rate_bp)
+        && (1..=MAX_RATE_BP).contains(&loan.rate_bp)
         && (1..=360).contains(&loan.months)
         && (1..=100).contains(&loan.lgd_pct)
         && (1..=1_250).contains(&loan.risk_weight_pct);
@@ -135,6 +146,11 @@ pub(crate) fn from_artifact(data: &Object) -> Result<Vec<Loan>, String> {
 pub(crate) fn all() -> Vec<Loan> {
     let data = json::decode(artifact_data().as_bytes(), artifact::limits()).unwrap();
     from_artifact(object(&data).unwrap()).unwrap()
+}
+
+/// A yearly rate in basis points as a percentage (`7.10%`).
+pub(crate) fn percent(bp: u64) -> String {
+    format!("{}.{:02}%", bp / 100, bp % 100)
 }
 
 /// Dollars with thousands separators.

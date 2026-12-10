@@ -23,7 +23,11 @@ const RECORDED: &str = include_str!("calc-results.ndjson");
 const MAX_REPLY_BYTES: u64 = 1 << 20;
 
 /// At most this many calls in a run.
-const MAX_CALLS: usize = 64;
+const MAX_CALLS: usize = 128;
+
+/// The IRR solver's tolerance on a monthly rate. It only seeds the offer: two exact checks then
+/// prove the offered whole basis point is the lowest that meets the target.
+const IRR_TOLERANCE: f64 = 1e-12;
 
 /// How the quant reaches agent-calc.
 #[derive(Debug, Clone)]
@@ -86,12 +90,16 @@ pub(crate) fn payment(loan: &Loan) -> String {
     cents(&op("div", &lent, &annuity(&r, loan.months)))
 }
 
+/// What one dollar a month for the loan's term is worth today at the cost of funds.
+fn factor(months: u64) -> String {
+    let c = monthly(COST_OF_FUNDS_BP);
+    op("div", &annuity(&c, months), &c)
+}
+
 /// The loan's value to the bank, to the cent: the payments discounted at the cost of funds,
 /// less the principal.
 pub(crate) fn value(loan: &Loan) -> String {
-    let c = monthly(COST_OF_FUNDS_BP);
-    let factor = op("div", &annuity(&c, loan.months), &c);
-    let present = op("mul", &payment(loan), &factor);
+    let present = op("mul", &payment(loan), &factor(loan.months));
     cents(&op("sub", &present, &int(loan.principal)))
 }
 
@@ -117,11 +125,70 @@ pub(crate) fn probability(p: f64) -> Result<String, String> {
     ))
 }
 
+/// The expected loss: `PD x LGD x P`.
+fn expected_loss(loan: &Loan, pd: &str) -> String {
+    let loss_share = op("mul", pd, &rat(&loan.lgd_pct.to_string(), "100"));
+    op("mul", &loss_share, &int(loan.principal))
+}
+
 /// The value less the expected loss, to the cent: `value - PD x LGD x P`.
 pub(crate) fn risk_adjusted(loan: &Loan, pd: &str) -> String {
-    let loss_share = op("mul", pd, &rat(&loan.lgd_pct.to_string(), "100"));
-    let loss = op("mul", &loss_share, &int(loan.principal));
-    cents(&op("sub", &value(loan), &loss))
+    cents(&op("sub", &value(loan), &expected_loss(loan, pd)))
+}
+
+/// An acceptance probability times an amount in cents, to the cent.
+pub(crate) fn expected(accept: &str, amount: &str) -> Result<String, String> {
+    Ok(cents(&op("mul", accept, &cents_of(amount)?)))
+}
+
+/// What a counter-offer must clear: the risk-adjusted value less the capital the loan uses.
+/// The offer meets the desk's target when this is not negative.
+pub(crate) fn margin(loan: &Loan, pd: &str) -> String {
+    op("sub", &risk_adjusted(loan, pd), &capital(loan))
+}
+
+/// The monthly payment that meets the target exactly: `(P + EL + capital) / factor`.
+pub(crate) fn target_payment(loan: &Loan, pd: &str) -> String {
+    let needed = op(
+        "add",
+        &op("add", &int(loan.principal), &expected_loss(loan, pd)),
+        &capital(loan),
+    );
+    op("div", &needed, &factor(loan.months))
+}
+
+/// An amount in cents (`"55000.12"`) as an exact rational.
+fn cents_of(amount: &str) -> Result<String, String> {
+    let negative = amount.starts_with('-');
+    let digits: String = amount.chars().filter(char::is_ascii_digit).collect();
+    let sign = if negative { "-" } else { "" };
+    let (_, fraction) = amount.split_once('.').unwrap_or((amount, ""));
+    (fraction.len() == 2 && !digits.is_empty())
+        .then(|| rat(&format!("{sign}{digits}"), "100"))
+        .ok_or(format!("{amount} is not an amount in cents"))
+}
+
+/// The IRR request for lending the principal and being repaid `payment` every month.
+pub(crate) fn irr(loan: &Loan, payment: &str) -> Result<String, String> {
+    let monthly_payment = cents_of(payment)?;
+    let flows: Vec<String> = core::iter::once(format!(
+        "{{\"kind\":\"integer\",\"value\":\"-{}\"}}",
+        loan.principal
+    ))
+    .chain((0..loan.months).map(|_| monthly_payment.clone()))
+    .collect();
+    Ok(format!(
+        "{{\"intent\":\"irr\",\"tolerance\":{IRR_TOLERANCE:e},\"cash_flows\":[{}]}}",
+        flows.join(",")
+    ))
+}
+
+/// A monthly rate as the yearly whole basis point at or above it: `ceil(r x 120000)`.
+pub(crate) fn yearly_bp(rate: &str) -> String {
+    format!(
+        "{{\"kind\":\"ceil\",\"value\":{}}}",
+        op("mul", rate, &int(120_000))
+    )
 }
 
 /// The capital a loan uses, in dollars: `P x RW x 8%`.
@@ -148,14 +215,7 @@ pub(crate) fn room(limit: u64, used: &[String]) -> String {
 pub(crate) fn sum_of_cents(amounts: &[String]) -> Result<String, String> {
     let terms = amounts
         .iter()
-        .map(|a| {
-            let negative = a.starts_with('-');
-            let digits: String = a.chars().filter(char::is_ascii_digit).collect();
-            let sign = if negative { "-" } else { "" };
-            (a.contains('.') && !digits.is_empty())
-                .then(|| rat(&format!("{sign}{digits}"), "100"))
-                .ok_or(format!("{a} is not an amount in cents"))
-        })
+        .map(|a| cents_of(a))
         .collect::<Result<Vec<_>, _>>()?;
     Ok(terms
         .into_iter()
@@ -278,6 +338,25 @@ impl Calls {
             .and_then(|r| text(r, "decimal"))
             .map(str::to_owned)
             .ok_or(format!("call {id}: no decimal in the reply"))
+    }
+
+    /// An exact call answered as a whole number.
+    pub(crate) fn whole(&self, id: &str, expr: &str) -> Result<u64, String> {
+        let request = format!("{{\"decimal_places\":0,\"expr\":{expr}}}");
+        let reply = self.call(id, "eval", &request, "solved")?;
+        object(&reply)
+            .and_then(|r| text(r, "decimal"))
+            .and_then(|d| d.parse().ok())
+            .ok_or(format!("call {id}: no whole number in the reply"))
+    }
+
+    /// The IRR of `request`: agent-calc's approximate monthly rate.
+    pub(crate) fn irr(&self, id: &str, request: &str) -> Result<f64, String> {
+        let reply = self.call(id, "finance", request, "irr")?;
+        match object(&reply).and_then(|r| r.get("approximate_f64")) {
+            Some(Value::Number(n)) => Ok(n.value()),
+            _ => Err(format!("call {id}: no rate in the reply")),
+        }
     }
 
     /// Every call so far, one per line, for `--save-calc`.
