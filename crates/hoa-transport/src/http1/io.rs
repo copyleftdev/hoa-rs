@@ -73,7 +73,14 @@ where
         if !conn_done {
             match conn.as_mut().poll(cx) {
                 Poll::Ready(Ok(())) => conn_done = true,
-                Poll::Ready(Err(_)) => return Poll::Ready(None),
+                // What arrived before the error still counts: a TLS server may send a whole
+                // response and then close without `close_notify`.
+                Poll::Ready(Err(_)) => {
+                    return match work.as_mut().poll(cx) {
+                        Poll::Ready(value) => Poll::Ready(Some(value)),
+                        Poll::Pending => Poll::Ready(None),
+                    };
+                }
                 Poll::Pending => return Poll::Pending,
             }
             // The connection ended cleanly; `work` now resolves from what it left behind.

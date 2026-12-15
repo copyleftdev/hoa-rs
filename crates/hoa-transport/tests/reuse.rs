@@ -36,6 +36,8 @@ mod reuse {
         Slow(Duration, &'static [u8]),
         /// Replies, then closes the connection.
         ReplyThenClose(&'static [u8]),
+        /// Replies, waits until the client has read it, then resets the connection.
+        ReplyThenReset(&'static [u8]),
         /// Reads the request and closes without a reply.
         Close,
     }
@@ -76,6 +78,12 @@ mod reuse {
                 }
                 Act::ReplyThenClose(reply) => {
                     socket.write_all(reply).await.unwrap();
+                    return;
+                }
+                Act::ReplyThenReset(reply) => {
+                    socket.write_all(reply).await.unwrap();
+                    sleep(Duration::from_millis(20)).await;
+                    socket.set_zero_linger().unwrap();
                     return;
                 }
                 Act::Close => return,
@@ -229,6 +237,27 @@ mod reuse {
             status(&got.1),
             Some(200),
             "stale_connection_failed_the_call: {:?}",
+            got.1
+        );
+        assert_eq!(seen, [["/first"], ["/second"]]);
+    }
+
+    #[tokio::test]
+    async fn an_idle_connection_the_server_reset_is_replaced_without_a_resend() {
+        let acts = [Act::ReplyThenReset(OK), Act::Reply(OK)];
+        let (got, seen) = against(&acts, |port| async move {
+            let connector = Connector::plain().pooled(pool(1, 1, 60_000));
+            let first = call(&connector, key(port), "/first").await;
+            // The server's reset arrives while nothing watches the connection.
+            sleep(Duration::from_millis(50)).await;
+            (first, call(&connector, key(port), "/second").await)
+        })
+        .await;
+        assert_eq!(status(&got.0), Some(200));
+        assert_eq!(
+            status(&got.1),
+            Some(200),
+            "reset_connection_failed_the_call: {:?}",
             got.1
         );
         assert_eq!(seen, [["/first"], ["/second"]]);

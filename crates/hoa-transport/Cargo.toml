@@ -43,6 +43,8 @@ tracing = { workspace = true, optional = true }
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["macros"] }
+# The TLS reuse test makes its server key at run time.
+aws-lc-rs = { workspace = true }
 
 [[test]]
 name = "http1"
@@ -50,6 +52,10 @@ required-features = ["http1"]
 
 [[test]]
 name = "reuse"
+required-features = ["http1"]
+
+[[test]]
+name = "reuse_tls"
 required-features = ["http1"]
 
 [[example]]
