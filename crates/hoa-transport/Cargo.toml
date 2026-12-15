@@ -48,6 +48,10 @@ tokio = { workspace = true, features = ["macros"] }
 name = "http1"
 required-features = ["http1"]
 
+[[test]]
+name = "reuse"
+required-features = ["http1"]
+
 [[example]]
 name = "cancel_oracle"
 required-features = ["http1"]

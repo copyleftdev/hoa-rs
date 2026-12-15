@@ -1,11 +1,10 @@
-//! One exchange: connect, handshake, send, read the response within every bound.
+//! One exchange: take or open a connection, send, read the response within every bound.
 
-use alloc::boxed::Box;
 use alloc::format;
 use alloc::string::String;
+use alloc::sync::Arc;
 use alloc::vec::Vec;
 use core::future::Future;
-use core::pin::Pin;
 use core::time::Duration;
 
 use hoa_core::ExecutionCertainty;
@@ -18,15 +17,17 @@ use tokio::net::TcpStream;
 use tokio::time::{Instant, timeout_at};
 use tokio_rustls::TlsConnector;
 
-use super::io::{Io, drive};
+use super::io::drive;
+use super::link::{Driven, Link, Wire};
 use super::observe::{self, Event};
+use super::reuse::Shared;
 use super::{Connector, Failure, HttpError, Limits, Method, Outgoing, Received};
 use crate::executor::Tick;
 use crate::pool::Scheme;
 use crate::timeout::{TimeoutClass, Timer};
 
 /// Milliseconds since the exchange began, on tokio's clock (which tests may pause).
-struct Clock(Instant);
+pub(super) struct Clock(Instant);
 
 impl Clock {
     fn now(&self) -> Tick {
@@ -53,7 +54,7 @@ async fn within<F: Future>(
     }
 }
 
-fn error(failure: Failure, certainty: ExecutionCertainty) -> HttpError {
+pub(super) fn error(failure: Failure, certainty: ExecutionCertainty) -> HttpError {
     HttpError {
         failure,
         certainty,
@@ -62,17 +63,27 @@ fn error(failure: Failure, certainty: ExecutionCertainty) -> HttpError {
     }
 }
 
-enum Stream {
-    Plain(TcpStream),
-    Tls(Box<tokio_rustls::client::TlsStream<TcpStream>>),
-    #[cfg(feature = "recorded")]
-    Recorded(super::recorded::Recorded),
+/// How an exchange on one connection failed.
+pub(super) enum Broken {
+    /// hyper handed the request back: the connection had closed before any byte of it was
+    /// written, so sending it on another connection is a first send, not a resend.
+    Unsent,
+    /// Anything else, with what it proved.
+    Failed(HttpError),
 }
 
-type Conn<S> = hyper::client::conn::http1::Connection<Io<S>, Full<Bytes>>;
+impl Broken {
+    fn into_error(self) -> HttpError {
+        match self {
+            Self::Unsent => error(Failure::Protocol, ExecutionCertainty::Unknown),
+            Self::Failed(e) => e,
+        }
+    }
+}
 
 impl Connector {
-    /// Sends one request on a new connection and reads the whole response.
+    /// Sends one request and reads the whole response: on a new connection, or with
+    /// [`pooled`](Self::pooled) on one kept from an earlier exchange when there is one.
     ///
     /// # Errors
     /// An [`HttpError`] naming the failure and what it proves about execution.
@@ -104,13 +115,56 @@ impl Connector {
 
     async fn run(&self, out: &Outgoing<'_>, limits: Limits) -> Result<Received, HttpError> {
         let clock = Clock(Instant::now());
-        let mut timer = Timer::start(limits.timeouts, 0);
-        match self.open(out, &clock, &mut timer).await? {
-            Stream::Plain(s) => send(Io(s), out, limits, &clock, &mut timer).await,
-            Stream::Tls(s) => send(Io(*s), out, limits, &clock, &mut timer).await,
-            #[cfg(feature = "recorded")]
-            Stream::Recorded(s) => send(Io(s), out, limits, &clock, &mut timer).await,
+        if let Some(shared) = &self.pool {
+            return self.run_pooled(shared, out, limits, &clock).await;
         }
+        let mut timer = Timer::start(limits.timeouts, 0);
+        let mut link = self.open(out, &clock, &mut timer).await?;
+        link.converse(out, limits, &clock, &mut timer)
+            .await
+            .map_err(Broken::into_error)
+    }
+
+    /// Runs on a kept connection if the pool has one for this key, else on a new one. Waiting
+    /// for a connection at a pool limit counts against the connect timeout. A lease that is
+    /// dropped without `keep` closes its connection, so every early return here does too.
+    async fn run_pooled(
+        &self,
+        shared: &Arc<Shared>,
+        out: &Outgoing<'_>,
+        limits: Limits,
+        clock: &Clock,
+    ) -> Result<Received, HttpError> {
+        let never = ExecutionCertainty::NotTransmitted;
+        // Each turn but the last discards one kept connection the server had closed.
+        for _ in 0..=shared.max_connections() {
+            let mut timer = Timer::start(limits.timeouts, 0);
+            let mut lease = within(clock, &timer, shared.lease(&out.target.key))
+                .await
+                .map_err(|class| error(Failure::Timeout(class), never))?;
+            let kept = lease.take();
+            let reused = kept.is_some();
+            let mut link = if let Some(link) = kept {
+                timer.connected(clock.now(), false);
+                // Nothing watched this connection while it was idle. Yielding once
+                // lets the runtime collect a close that has already arrived.
+                tokio::task::yield_now().await;
+                link
+            } else {
+                self.open(out, clock, &mut timer).await?
+            };
+            match link.converse(out, limits, clock, &mut timer).await {
+                Ok(got) => {
+                    if link.reusable().await {
+                        lease.keep(link);
+                    }
+                    return Ok(got);
+                }
+                Err(Broken::Unsent) if reused => {}
+                Err(broken) => return Err(broken.into_error()),
+            }
+        }
+        Err(error(Failure::Connect, never))
     }
 
     async fn open(
@@ -118,14 +172,13 @@ impl Connector {
         out: &Outgoing<'_>,
         clock: &Clock,
         timer: &mut Timer,
-    ) -> Result<Stream, HttpError> {
+    ) -> Result<Link, HttpError> {
         let never = ExecutionCertainty::NotTransmitted;
         #[cfg(feature = "recorded")]
         if let Some(response) = &self.recorded {
             timer.connected(clock.now(), false);
-            return Ok(Stream::Recorded(super::recorded::Recorded::new(
-                response.clone(),
-            )));
+            let stream = super::recorded::Recorded::new(response.clone());
+            return Wire::start(stream).await.map(Link::Recorded);
         }
         let key = &out.target.key;
         let tls = match (key.scheme, &self.tls) {
@@ -144,7 +197,7 @@ impl Connector {
         let _nodelay = tcp.set_nodelay(true);
         let Some(connector) = tls else {
             timer.connected(clock.now(), false);
-            return Ok(Stream::Plain(tcp));
+            return Wire::start(tcp).await.map(Link::Plain);
         };
         timer.connected(clock.now(), true);
         let name = ServerName::try_from(key.host.clone())
@@ -154,7 +207,7 @@ impl Connector {
             .map_err(|class| error(Failure::Timeout(class), never))?
             .map_err(|_| error(Failure::Tls, never))?;
         timer.handshaken(clock.now());
-        Ok(Stream::Tls(Box::new(stream)))
+        Wire::start(stream).await.map(Link::Tls)
     }
 }
 
@@ -194,28 +247,35 @@ fn request(out: &Outgoing<'_>) -> Option<hyper::Request<Full<Bytes>>> {
         .ok()
 }
 
-async fn send<S>(
-    io: Io<S>,
+/// Sends the request on `wire` and reads the whole response.
+pub(super) async fn send<S>(
+    wire: &mut Wire<S>,
     out: &Outgoing<'_>,
     limits: Limits,
     clock: &Clock,
     timer: &mut Timer,
-) -> Result<Received, HttpError>
+) -> Result<Received, Broken>
 where
     S: AsyncRead + AsyncWrite + Unpin + Send + 'static,
 {
     let never = ExecutionCertainty::NotTransmitted;
     let unknown = ExecutionCertainty::Unknown;
-    let req = request(out).ok_or_else(|| error(Failure::InvalidTarget, never))?;
-    let (mut sender, conn) = hyper::client::conn::http1::handshake(io)
+    let req = request(out).ok_or_else(|| Broken::Failed(error(Failure::InvalidTarget, never)))?;
+    let Wire { sender, conn } = wire;
+    let response = within(clock, timer, drive(conn, sender.try_send_request(req)))
         .await
-        .map_err(|_| error(Failure::Protocol, never))?;
-    let mut conn: Pin<Box<Conn<S>>> = Box::pin(conn);
-    let response = within(clock, timer, drive(&mut conn, sender.send_request(req)))
-        .await
-        .map_err(|class| error(Failure::Timeout(class), unknown))?
-        .and_then(Result::ok)
-        .ok_or_else(|| error(Failure::Protocol, unknown))?;
+        .map_err(|class| Broken::Failed(error(Failure::Timeout(class), unknown)))?;
+    let response = match response {
+        Some(Ok(response)) => response,
+        Some(Err(mut e)) => {
+            return Err(if e.take_message().is_some() {
+                Broken::Unsent
+            } else {
+                Broken::Failed(error(Failure::Protocol, unknown))
+            });
+        }
+        None => return Err(Broken::Failed(error(Failure::Protocol, unknown))),
+    };
     timer.headers(clock.now());
     let status = response.status().as_u16();
     observe::emit(Event::ResponseHeadersReceived { status });
@@ -231,20 +291,22 @@ where
     let max = limits.max_response_bytes.get();
     if declared.is_some_and(|d| u64::try_from(max).is_ok_and(|m| d > m)) {
         let failure = Failure::ResponseTooLarge { declared };
-        return Err(HttpError {
+        return Err(Broken::Failed(HttpError {
             failure,
             certainty: unknown,
             status: Some(status),
             partial: Vec::new(),
-        });
+        }));
     }
-    let body = read_body(&mut conn, response.into_body(), max, clock, timer)
+    let body = read_body(conn, response.into_body(), max, clock, timer)
         .await
-        .map_err(|(failure, partial)| HttpError {
-            failure,
-            certainty: unknown,
-            status: Some(status),
-            partial,
+        .map_err(|(failure, partial)| {
+            Broken::Failed(HttpError {
+                failure,
+                certainty: unknown,
+                status: Some(status),
+                partial,
+            })
         })?;
     Ok(Received {
         status,
@@ -256,7 +318,7 @@ where
 /// Reads the body frame by frame. Each data frame is a stream event for the idle timer. Stops
 /// at the first byte past `max`, keeping only the first `max` bytes.
 async fn read_body<S>(
-    conn: &mut Pin<Box<Conn<S>>>,
+    conn: &mut Driven<S>,
     mut body: Incoming,
     max: usize,
     clock: &Clock,

@@ -41,6 +41,8 @@ When a call fails, hoa tells you how far it got: never sent, unknown, rejected, 
 
 You set every limit: how big a reply can be, how deeply it can nest, how many stream events and connections to allow, and how long to wait. There are no hidden defaults or timeouts. hoa reserves room before it allocates memory, no queue grows without bound, and nothing is dropped silently.
 
+By default, every call opens its own connection. If you make many calls to the same server, turn on reuse with `Connector::pooled` and give it your limits. Requests under different credentials never share a connection.
+
 ## The libraries
 
 hoa is split into small crates, so you only compile what you use. The `hoa` crate gathers them behind features and turns none on by default.

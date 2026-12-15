@@ -75,6 +75,29 @@ impl Pool {
         self.take(self.conns.len() - 1, true)
     }
 
+    /// Closes the connection idle longest, so that a full table has a slot for `key`. Does
+    /// nothing when `key` is at its own limit, since no other key's connection stands in its way.
+    #[cfg(feature = "http1")]
+    pub(crate) fn evict_idle(&mut self, key: &PoolKey) -> Option<ConnId> {
+        let same_key = self
+            .conns
+            .iter()
+            .filter(|c| c.open && c.key.reusable_for(key))
+            .count();
+        if same_key >= self.config.max_per_key.get() {
+            return None;
+        }
+        let (i, conn) = self
+            .conns
+            .iter_mut()
+            .enumerate()
+            .filter(|(_, c)| c.open && c.idle_since.is_some())
+            .min_by_key(|(_, c)| c.idle_since)?;
+        debug_assert_eq!(conn.in_flight, 0, "an idle connection carries nothing");
+        conn.open = false;
+        Some(ConnId(i))
+    }
+
     /// Ends a use. An unfit use stops the connection taking new requests; it closes when its
     /// last request returns. The last use of a fit one starts its idle time at `now`. Returns
     /// the reason if it closed.

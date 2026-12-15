@@ -12,6 +12,9 @@
 //!   never buffered.
 //! - **Certainty.** A failure before the request reaches hyper is `NotTransmitted`;
 //!   any later failure is `Unknown`, because bytes may have been written.
+//! - **Connections.** Each exchange opens its own connection, and over HTTPS its own TLS
+//!   handshake; none is reused. [`Connector::pooled`] changes that: it keeps connections within
+//!   the caller's [`PoolLimits`] and reuses one only for the same [`PoolKey`].
 
 use alloc::string::String;
 use alloc::sync::Arc;
@@ -26,9 +29,13 @@ use crate::timeout::{TimeoutClass, Timeouts};
 
 mod exchange;
 mod io;
+mod link;
 mod observe;
 #[cfg(feature = "recorded")]
 mod recorded;
+mod reuse;
+
+pub use reuse::PoolLimits;
 
 /// Where a request goes: the pool key and the request path.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -124,6 +131,7 @@ pub struct HttpError {
 #[derive(Clone, Debug)]
 pub struct Connector {
     tls: Option<Arc<rustls::ClientConfig>>,
+    pool: Option<Arc<reuse::Shared>>,
     #[cfg(feature = "recorded")]
     recorded: Option<Arc<[u8]>>,
 }
@@ -134,6 +142,7 @@ impl Connector {
     pub const fn plain() -> Self {
         Self {
             tls: None,
+            pool: None,
             #[cfg(feature = "recorded")]
             recorded: None,
         }
@@ -144,8 +153,31 @@ impl Connector {
     pub const fn tls(config: Arc<rustls::ClientConfig>) -> Self {
         Self {
             tls: Some(config),
+            pool: None,
             #[cfg(feature = "recorded")]
             recorded: None,
+        }
+    }
+
+    /// Keeps connections and reuses them, within `limits`. Clones made from the result share
+    /// its connections; calling this again starts a separate pool.
+    ///
+    /// - A connection carries another request only for the same [`PoolKey`], and only if its
+    ///   last exchange ended cleanly. An error, a timeout, a dropped future or a
+    ///   `Connection: close` ends it.
+    /// - At a limit the exchange waits for a connection, as part of `connect` and `total`. If
+    ///   none frees in time it fails with `Timeout(Connect)` and `NotTransmitted`. An idle
+    ///   connection for another key is closed if it is in the way.
+    /// - A connection the server closed while it was idle is replaced if none of the request
+    ///   had been written. Once any byte may have been written a failure is `Unknown`, as on a
+    ///   new connection, and HOA does not send the request again.
+    /// - Nothing runs in the background, so an idle connection past `idle_expiry`
+    ///   stays open until the next exchange or until the last clone is dropped.
+    #[must_use]
+    pub fn pooled(self, limits: PoolLimits) -> Self {
+        Self {
+            pool: Some(Arc::new(reuse::Shared::new(limits))),
+            ..self
         }
     }
 
@@ -157,6 +189,7 @@ impl Connector {
     pub const fn recorded(response: Arc<[u8]>) -> Self {
         Self {
             tls: None,
+            pool: None,
             recorded: Some(response),
         }
     }

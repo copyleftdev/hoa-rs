@@ -4,7 +4,7 @@ A snapshot for this release, labelled live: each kit ran at a pinned revision ag
 
 ## a2a-tck
 
-Revision `5e6f37c2d38e`, run 2026-12-09, binding JSONRPC, status **passed**. The kit's own scores are MUST 79.5% and overall 80.2%; they count the bindings HOA does not serve as not passed.
+Revision `5e6f37c2d38e`, run 2026-12-15, binding JSONRPC, status **passed**. The kit's own scores are MUST 79.5% and overall 80.2%; they count the bindings HOA does not serve as not passed.
 
 | Transport | Passed | Failed | Skipped | Total |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ Requirements the kit could not decide, by its own classification:
 
 ## a2a-itk
 
-Revision `604239c697f0`, run 2026-12-09, status **passed**. Peers: python_v10 (a2a-python `30c76b0d25a1`), rust_v10 (a2a-rs `5276da29e476`).
+Revision `604239c697f0`, run 2026-12-15, status **passed**. Peers: python_v10 (a2a-python `a8e12763ce86`), rust_v10 (a2a-rs `199d050c9887`).
 
 | Scenario | Behaviour | Streaming | Protocols | Passed |
 |---|---|---|---|---|
@@ -31,4 +31,4 @@ Not covered: transport grpc, transport http_json, behavior push_notification, be
 
 ## Live Jev
 
-On 2026-12-09, one request with the selector `jev-latest` was answered by `jev-1.14.0` and passed validation.
+On 2026-12-15, one request with the selector `jev-latest` was answered by `jev-1.14.0` and passed validation.

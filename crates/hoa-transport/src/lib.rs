@@ -3,8 +3,9 @@
 //!
 //! The transport-independent core is the error map, the retry classifier, the executor state
 //! machine, the connection pool's bookkeeping and the timeout classes. The `http1` module (feature
-//! `http1`) drives them over HTTP/1.1 with tokio and rustls. Every bound is the caller's: there
-//! are no default limits or timeouts.
+//! `http1`) drives them over HTTP/1.1 with tokio and rustls. There each exchange opens its own
+//! connection, unless the caller turns on reuse with `Connector::pooled`. Every bound is the
+//! caller's: there are no default limits or timeouts.
 //!
 //! # Example
 //!
